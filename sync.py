@@ -740,13 +740,16 @@ def sync_posts(state):
     return new_articles
 
 def update_ticker():
-    """Update ticker headlines on all main pages with latest 8 article headlines."""
+    """Update the ticker on all main pages with the single latest headline.
+
+    The ticker carries ONE unique headline (user, 2026-11-28) — never a
+    mix of several stories. It is duplicated once only so the scroll
+    loop wraps seamlessly."""
     import glob, re
-    # Get latest 8 articles by reading stories.html cards
+    # Get the latest article headline from the first stories.html card
     sp = SITE / "stories.html"
     html = sp.read_text()
-    # Extract headlines from cards (first 8)
-    headlines = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', html)[:8]
+    headlines = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', html)[:1]
     if not headlines:
         return
     # Build ticker content (duplicated for seamless loop)
