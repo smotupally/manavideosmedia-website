@@ -49,6 +49,15 @@ def load_state():
         return json.loads(STATE_FILE.read_text())
     return {"synced_reels": [], "synced_posts": []}
 
+# Pictographic emojis (from Instagram captions) never reach the website:
+# the site is text + typography only (user, 2026-11-28).
+_EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\uFE0F\u20E3\u2705\u2728\u26A0\u26A1\u2600]")
+
+
+def strip_emojis(s):
+    return _EMOJI_RE.sub("", s)
+
+
 def save_state(state):
     STATE_FILE.write_text(json.dumps(state, indent=2))
 
@@ -623,7 +632,7 @@ def sync_reels(state):
             paras += f"<p><strong>•</strong> {esc(s)}</p>\n"
         # Reel goes in sidebar via reel_url param, not in body
         html = article_template(slug, esc(headline), te_sub, date_str, 3, "community", paras, "", reel_url=reel_url)
-        (ARTICLES_DIR / f"{slug}.html").write_text(html)
+        (ARTICLES_DIR / f"{slug}.html").write_text(strip_emojis(html))
         thumb_b64 = cover_thumb_b64(run_dir)
         new_articles.append({
             "slug": slug, "headline": headline, "te_sub": te_sub,
@@ -719,7 +728,7 @@ def sync_posts(state):
 
         related_html = get_related_stories_html(slug, category)
         html = article_template(slug, esc(headline), te_sub, post_id, 2, category, paras, extra, image_html, related_html=related_html)
-        (ARTICLES_DIR / f"{slug}.html").write_text(html)
+        (ARTICLES_DIR / f"{slug}.html").write_text(strip_emojis(html))
         new_articles.append({
             "slug": slug, "headline": headline, "te_sub": te_sub,
             "date": post_id, "read_min": 2, "category": category,
@@ -758,7 +767,7 @@ def update_ticker():
             flags=re.DOTALL
         )
         if new_phtml != phtml:
-            pp.write_text(new_phtml)
+            pp.write_text(strip_emojis(new_phtml))
     print(f"Updated ticker with {len(headlines)} headlines")
 
 
@@ -804,7 +813,7 @@ def update_reels():
     if n_subs == 0:
         print("WARNING: update_reels could not find the reels-grid section in index.html — homepage reels NOT updated")
     elif new_html != html:
-        ip.write_text(new_html)
+        ip.write_text(strip_emojis(new_html))
         print(f"Updated homepage reels: {len(latest)} latest")
 
 
@@ -834,7 +843,7 @@ def update_homepage_stories():
     new_cards = "\n".join(["        " + c for c in cards])
     new_ihtml = ihtml[:m.start(2)] + new_cards + ihtml[m.end(2):]
     if new_ihtml != ihtml:
-        ip.write_text(new_ihtml)
+        ip.write_text(strip_emojis(new_ihtml))
         print(f"Updated homepage Latest Stories: {len(cards)} articles")
 
 
@@ -857,7 +866,7 @@ def update_homepage_categories():
         m = re.search(pattern, ihtml, re.DOTALL)
         if m:
             ihtml = ihtml[:m.start(2)] + cards_html + ihtml[m.end(2):]
-    ip.write_text(ihtml)
+    ip.write_text(strip_emojis(ihtml))
     print(f"Updated homepage category sections")
 
 
@@ -933,7 +942,7 @@ def update_archive():
         flags=re.DOTALL
     )
     if new_ahtml != ahtml:
-        ap.write_text(new_ahtml)
+        ap.write_text(strip_emojis(new_ahtml))
         print(f"Updated archive.html: {len(articles)} articles in {len(by_month)} months")
 
 
@@ -1019,7 +1028,7 @@ def update_listings(new_articles):
         pos += 1
     ot = html[gs:html.find('>', gs)+1]
     html = html[:gs] + ot + '\n' + '\n'.join(_unique) + '\n</div>' + html[ge:]
-    sp.write_text(html)
+    sp.write_text(strip_emojis(html))
     print(f"Sorted {len(_unique)} cards newest-first")
 
     # Update sitemap.xml
