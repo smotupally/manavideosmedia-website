@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261127e">
+  <link rel="stylesheet" href="../styles.css?v=20261128a">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
   <meta property="og:image" content="https://manavideosmedia.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -42,12 +42,12 @@
   </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation">
+<nav class="mainnav" aria-label="Main navigation"><input type="checkbox" id="mnav-news" class="mnav-check"><input type="checkbox" id="mnav-services" class="mnav-check">
   <div class="container">
     <ul class="navlinks">
       <li><a href="../index.html">Home</a></li>
       <li class="has-dropdown" style="position:relative;">
-        <a href="../stories.html">News ▾</a>
+        <a href="../stories.html">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="../stories.html">All Stories</a></li>
           <li><a href="../stories.html?cat=community">Community News</a></li>
@@ -59,7 +59,7 @@
       </li>
       <li><a href="../channels.html">Channels</a></li>
       <li class="has-dropdown" style="position:relative;">
-        <a href="#">Services ▾</a>
+        <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="../horoscope.html">Horoscope</a></li>
           <li><a href="../matrimony.html">Matrimony</a></li>
@@ -69,7 +69,7 @@
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </div>
-</nav>
+<div class="mnav-panel mnav-panel-news"><a href="../stories.html">All Stories</a><a href="../stories.html?cat=community">Community News</a><a href="../stories.html?cat=politics">Politics</a><a href="../stories.html?cat=nri">NRI Hub</a><a href="../stories.html?cat=visa">Visa &amp; Immigration</a><a href="../archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="../horoscope.html">Horoscope</a><a href="../matrimony.html">Matrimony</a></div></nav>
 
 <main>
   <article class="article-page">
