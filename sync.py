@@ -371,7 +371,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation"><input type="checkbox" id="mnav-news" class="mnav-check"><input type="checkbox" id="mnav-services" class="mnav-check">
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
   <div class="container">
     <ul class="navlinks">
       <li><a href="../index.html">Home</a></li>
@@ -574,6 +574,11 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
     }}
   }});
 }})();
+</script>
+
+<script>
+// Mobile menu: tapping the open menu's label again closes it.
+(function(){{document.querySelectorAll('.mnav-label').forEach(function(l){{l.addEventListener('click',function(e){{var i=document.getElementById(l.getAttribute('for'));if(i&&i.checked){{e.preventDefault();i.checked=false;}}}});}});}})();
 </script>
 </body>
 </html>

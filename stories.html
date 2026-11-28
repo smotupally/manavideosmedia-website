@@ -57,7 +57,7 @@
   </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation"><input type="checkbox" id="mnav-news" class="mnav-check"><input type="checkbox" id="mnav-services" class="mnav-check">
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
   <div class="container">
         <ul class="navlinks">
       <li><a href="index.html">Home</a></li>
@@ -672,14 +672,20 @@
     return '';
   }
 
+  function normText(s) {
+    // Search is case- and hyphen-insensitive: "h1b", "H-1B" and "h 1 b"
+    // all normalize to the same string, on the query and the card text.
+    return (s || '').toLowerCase().replace(/[\s\-]+/g, '');
+  }
+  var cardTexts = cards.map(function (card) { return normText(card.textContent); });
+
   function applyFilters() {
-    var q = (search.value || '').trim().toLowerCase();
+    var q = normText(search.value);
     var selDate = dateInput ? dateInput.value : '';
     var visible = 0;
-    cards.forEach(function (card) {
+    cards.forEach(function (card, idx) {
       var catOk = (activeFilter === 'all') || (card.getAttribute('data-category') === activeFilter);
-      var text = (card.textContent || '').toLowerCase();
-      var qOk = !q || text.indexOf(q) !== -1;
+      var qOk = !q || cardTexts[idx].indexOf(q) !== -1;
       var show = catOk && qOk;
       if (show && selDate) {
         var metaEl = card.querySelector('.meta span');
@@ -956,6 +962,11 @@
   if (!new URLSearchParams(window.location.search).get('cat')) apply();
   else release();
 })();
+</script>
+
+<script>
+// Mobile menu: tapping the open menu's label again closes it.
+(function(){document.querySelectorAll('.mnav-label').forEach(function(l){l.addEventListener('click',function(e){var i=document.getElementById(l.getAttribute('for'));if(i&&i.checked){e.preventDefault();i.checked=false;}});});})();
 </script>
 </body>
 </html>
