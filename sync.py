@@ -348,7 +348,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261127e">
+  <link rel="stylesheet" href="../styles.css?v=20261128a">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
 </head>
 <body>
@@ -371,12 +371,12 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation">
+<nav class="mainnav" aria-label="Main navigation"><input type="checkbox" id="mnav-news" class="mnav-check"><input type="checkbox" id="mnav-services" class="mnav-check">
   <div class="container">
     <ul class="navlinks">
       <li><a href="../index.html">Home</a></li>
       <li class="has-dropdown" style="position:relative;">
-        <a href="../stories.html">News \u25be</a>
+        <a href="../stories.html">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="../stories.html">All Stories</a></li>
           <li><a href="../stories.html?cat=community">Community News</a></li>
@@ -388,7 +388,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
       </li>
       <li><a href="../channels.html">Channels</a></li>
       <li class="has-dropdown" style="position:relative;">
-        <a href="#">Services \u25be</a>
+        <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="../horoscope.html">Horoscope</a></li>
           <li><a href="../matrimony.html">Matrimony</a></li>
@@ -398,7 +398,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </div>
-</nav>
+<div class="mnav-panel mnav-panel-news"><a href="../stories.html">All Stories</a><a href="../stories.html?cat=community">Community News</a><a href="../stories.html?cat=politics">Politics</a><a href="../stories.html?cat=nri">NRI Hub</a><a href="../stories.html?cat=visa">Visa &amp; Immigration</a><a href="../archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="../horoscope.html">Horoscope</a><a href="../matrimony.html">Matrimony</a></div></nav>
 
 <main>
   <article class="article-page">
@@ -970,9 +970,25 @@ def update_listings(new_articles):
     from datetime import datetime as _dt
     _cards = _re.findall(r'<article class="card"[^>]*>.*?</article>', html, _re.DOTALL)
     def _d(c):
+        # Card dates are MM/DD/YYYY for roundups but YYYY-MM-DD for static
+        # posts (sync_posts sets date=post_id). Parse BOTH, anchored on the
+        # meta span: the old regex only matched roundups, so statics sorted
+        # as datetime.min and the 48-cap silently dropped every static post
+        # from Stories (caught 2026-11-27: 48/48 cards were roundups, 23
+        # newer statics missing). Never let a date format sink a card again.
+        m = _re.search(r'<div class="meta"><span>([^<]+)</span>', c)
+        ds = m.group(1).strip() if m else ""
+        for fmt in ('%m/%d/%Y', '%Y-%m-%d'):
+            try: return _dt.strptime(ds, fmt)
+            except: pass
+        # Fallback: any date-like string anywhere in the card
         m = _re.search(r'(\d{2}/\d{2}/\d{4})', c)
         if m:
             try: return _dt.strptime(m.group(1), '%m/%d/%Y')
+            except: pass
+        m = _re.search(r'(20\d\d-\d\d-\d\d)', c)
+        if m:
+            try: return _dt.strptime(m.group(1), '%Y-%m-%d')
             except: pass
         return _dt.min
     _seen, _unique = set(), []
@@ -1051,6 +1067,12 @@ def rebuild_rss():
                 date_str = f"{m2.group(1)}/{m2.group(2)}/{m2.group(3)}"
         if not date_str:
             continue
+        # Normalize MM/DD/YYYY (roundup articles) to ISO: string-sorting
+        # "11/28/2026" puts every roundup below all "2026-..." statics, so
+        # with the 50-item cap no roundup ever made the feed (found 2026-11-28).
+        m_norm = re.match(r'(\d{2})/(\d{2})/(\d{4})$', date_str)
+        if m_norm:
+            date_str = f"{m_norm.group(3)}-{m_norm.group(1)}-{m_norm.group(2)}"
         try:
             from datetime import datetime as dt
             pubdate = dt.strptime(date_str, '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0000')
@@ -1131,13 +1153,38 @@ def sanity_check():
     
     articles = set(f for f in os.listdir(SITE / "articles") if f.endswith('.html'))
     
-    # Check stories.html
+    # Check stories.html — capped at the 48 newest cards (2026-11-27 design);
+    # older stories live in archive.html, so "missing" is only a failure when
+    # stories.html is below the cap, or an article NEWER than the oldest shown
+    # card is absent. Dates come from archive.html (authoritative per-article
+    # dates); card dates parse both formats (roundups MM/DD/YYYY, statics
+    # YYYY-MM-DD) — see update_listings.
     stories_html = (SITE / "stories.html").read_text()
     story_links = set(re.findall(r'articles/([a-z0-9\-]+\.html)', stories_html))
     missing_stories = articles - story_links
     broken_stories = story_links - articles
     if missing_stories:
-        issues.append(f"{len(missing_stories)} articles missing from stories.html: {sorted(missing_stories)[:3]}")
+        if len(story_links) < 48:
+            issues.append(f"{len(missing_stories)} articles missing from stories.html: {sorted(missing_stories)[:3]}")
+        else:
+            from datetime import datetime as _dt2
+            def _card_date(card):
+                m = re.search(r'<div class="meta"><span>([^<]+)</span>', card)
+                ds = m.group(1).strip() if m else ""
+                for fmt in ('%m/%d/%Y', '%Y-%m-%d'):
+                    try: return _dt2.strptime(ds, fmt)
+                    except: pass
+                return _dt2.min
+            _cards = re.findall(r'<article class="card"[^>]*>.*?</article>', stories_html, re.DOTALL)
+            _cdates = [_card_date(c) for c in _cards]
+            oldest = min(_cdates) if _cdates else _dt2.min
+            _arch = (SITE / "archive.html").read_text()
+            _adates = dict((s, _dt2.strptime(d, '%Y-%m-%d')) for d, s in
+                           re.findall(r'<span class="archive-date">(\d{4}-\d{2}-\d{2})</span>\s*<a href="articles/([a-z0-9\-]+\.html)"', _arch))
+            newer_missing = [f for f in sorted(missing_stories)
+                             if f in _adates and _adates[f] > oldest]
+            if newer_missing:
+                issues.append(f"{len(newer_missing)} newer articles missing from stories.html: {newer_missing[:3]}")
     if broken_stories:
         issues.append(f"{len(broken_stories)} broken links in stories.html: {sorted(broken_stories)[:3]}")
     
@@ -1189,15 +1236,28 @@ def sanity_check():
         fixed.append("updated homepage Latest Reels")
         index_html = (SITE / "index.html").read_text()
 
-    # Re-verify after fixes
+    # Re-verify after fixes: the issues above were computed BEFORE the auto-fix
+    # ran, so drop the ones the fix actually repaired — verified against the
+    # current files, not assumed. (2026-11-27: the old code printed SANITY
+    # FAIL for a homepage issue the auto-fix had just repaired and pushed.)
+    # The old `ok` line also required all articles to be in stories.html,
+    # which can never hold under the intentional 48-card cap.
     if fixed:
-        stories_html = (SITE / "stories.html").read_text()
-        story_links = set(re.findall(r'articles/([a-z0-9\-]+\.html)', stories_html))
+        index_html = (SITE / "index.html").read_text()
         archive_html = (SITE / "archive.html").read_text()
         archive_links = set(re.findall(r'articles/([a-z0-9\-]+\.html)', archive_html))
-        articles = set(f for f in os.listdir(SITE / "articles") if f.endswith('.html'))
-    
-    ok = (articles == story_links == archive_links) and not broken_stories
+        _order = []
+        for m in re.finditer(r'articles/([a-z0-9\-]+\.html)', stories_html):
+            if m.group(1) not in _order:
+                _order.append(m.group(1))
+        _top6_ok = all(s in index_html for s in _order[:6])
+        _shown_reels = re.findall(r'data-instgrm-permalink="(https://www\.instagram\.com/reel/[^"]+)"', index_html)
+        issues = [i for i in issues if not (
+            (i.startswith("Homepage missing") and _top6_ok) or
+            ("missing from archive.html" in i and articles <= archive_links) or
+            (i.startswith("Homepage Latest Reels stale") and len(exp_latest) == 3 and _shown_reels[:3] == exp_latest))]
+
+    ok = not issues and not broken_stories
     return ok, issues, fixed
 
 def main():

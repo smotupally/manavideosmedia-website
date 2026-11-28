@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Today's Horoscope - Mana Videos Media</title>
 <meta name="description" content="Daily Telugu horoscope - select your rashi to watch the video prediction from @manavideos_horoscope">
-<link rel="stylesheet" href="styles.css?v=20261127e">
+<link rel="stylesheet" href="styles.css?v=20261128a">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <script async src="https://www.instagram.com/embed.js"></script>
 <style>
@@ -58,12 +58,12 @@
   </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation">
+<nav class="mainnav" aria-label="Main navigation"><input type="checkbox" id="mnav-news" class="mnav-check"><input type="checkbox" id="mnav-services" class="mnav-check">
   <div class="container">
         <ul class="navlinks">
       <li><a href="index.html">Home</a></li>
       <li class="has-dropdown" style="position:relative;">
-        <a href="stories.html">News ▾</a>
+        <a href="stories.html">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="stories.html">All Stories</a></li>
           <li><a href="stories.html?cat=community">Community News</a></li>
@@ -75,7 +75,7 @@
       </li>
       <li><a href="channels.html">Channels</a></li>
       <li class="has-dropdown" style="position:relative;">
-        <a href="#">Services ▾</a>
+        <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="horoscope.html">Horoscope</a></li>
           <li><a href="matrimony.html">Matrimony</a></li>
@@ -85,7 +85,7 @@
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </div>
-</nav>
+<div class="mnav-panel mnav-panel-news"><a href="stories.html">All Stories</a><a href="stories.html?cat=community">Community News</a><a href="stories.html?cat=politics">Politics</a><a href="stories.html?cat=nri">NRI Hub</a><a href="stories.html?cat=visa">Visa & Immigration</a><a href="archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="horoscope.html">Horoscope</a><a href="matrimony.html">Matrimony</a></div></nav>
 <main>
 <div class="horoscope-hero">
   <h1>🔮 Today's Horoscope</h1>
