@@ -660,6 +660,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
 <script>
 if ('serviceWorker' in navigator) {{ window.addEventListener('load', function () {{ navigator.serviceWorker.register('/sw.js').catch(function () {{}}); }}); }}
 </script>
+<script src="/install.js" defer></script>
 </body>
 </html>
 """
@@ -1406,6 +1407,7 @@ _TODAY_PAGE = """<!DOCTYPE html>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 </script>
 %%EMBED_SCRIPT%%
+<script src="/install.js" defer></script>
 </body>
 </html>
 """
