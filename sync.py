@@ -61,12 +61,76 @@ def strip_emojis(s):
 def save_state(state):
     STATE_FILE.write_text(json.dumps(state, indent=2))
 
+
+def article_is_live(slug):
+    """Ground-truth check: does the live site serve this article's real
+    headline? Cloudflare serves a generic fallback page for articles that
+    never reached the repo, so a missing headline means NOT live."""
+    import html as ihtml
+    import urllib.request
+    fp = ARTICLES_DIR / f"{slug}.html"
+    if not fp.exists():
+        return False
+    m1 = re.search(r'<h1[^>]*>(.*?)</h1>', fp.read_text(), re.DOTALL)
+    if not m1:
+        return False
+    headline = ihtml.unescape(re.sub(r'<[^>]+>', '', m1.group(1))).strip()
+    if not headline:
+        return False
+    try:
+        req = urllib.request.Request(
+            f"https://www.manavideosmedia.com/articles/{slug}",
+            headers={"User-Agent": "manavideos-sync-parity/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body = resp.read().decode("utf-8", "ignore")
+    except Exception:
+        return False
+    return headline[:60] in ihtml.unescape(body)
+
+
+def find_stranded_articles(state, exclude_slugs=()):
+    """PARITY CHECK (2026-11-28, user-approved reliability fix): a locally
+    built article that never reached the repo is stranded — sync_posts'
+    retry-safety skip can mark a post synced without its file ever being
+    pushed, and a run dying mid-push strands the rest. Verify every
+    not-yet-verified local article against the live site and return
+    (recovery, verified): recovery = [{'slug': ...}] to push this run;
+    verified = slugs confirmed live, recorded in state so each article
+    is checked only once."""
+    live = set(state.get("live_articles", []))
+    recovery, verified = [], []
+    for fp in sorted(ARTICLES_DIR.glob("*.html")):
+        slug = fp.stem
+        if slug in live or slug in exclude_slugs:
+            continue
+        if article_is_live(slug):
+            live.add(slug)
+            verified.append(slug)
+        else:
+            recovery.append({"slug": slug})
+    state["live_articles"] = sorted(live)
+    return recovery, verified
+
 def classify(text):
     t = text.lower()
     for cat, keywords in CATEGORY_RULES:
         if any(re.search(r'(?<![a-z0-9])' + re.escape(k) + r'(?![a-z0-9])', t) for k in keywords):
             return cat
     return "community"
+
+def classify_all(text):
+    """Every category whose keyword rules match, in CATEGORY_RULES order
+    (multi-tag support, 2026-11-28). classify() returns only the first
+    match; this returns all of them. Empty list when nothing matches —
+    callers fall back to "community"."""
+    t = text.lower()
+    cats = []
+    for cat, keywords in CATEGORY_RULES:
+        if not keywords:
+            continue
+        if any(re.search(r'(?<![a-z0-9])' + re.escape(k) + r'(?![a-z0-9])', t) for k in keywords):
+            cats.append(cat)
+    return cats
 
 def slugify(text):
     s = re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
@@ -625,6 +689,13 @@ def sync_reels(state):
         slug = f"roundup-{slug_date}-{ampm}"
         headline = f"USA Telugu News Roundup — {date_str} ({ampm.title()})"
         te_sub = "అమెరికా తెలుగు న్యూస్ రౌండప్"
+        # Multi-tag (2026-11-28): tag the card with every category its own
+        # story headlines match; "community" always first (roundup primary).
+        tags = ["community"]
+        for s in stories:
+            for c in classify_all(s):
+                if c not in tags:
+                    tags.append(c)
 
         # Body: intro + story list + reel embed
         paras = f"<p>{header}</p>\n"
@@ -638,6 +709,7 @@ def sync_reels(state):
             "slug": slug, "headline": headline, "te_sub": te_sub,
             "thumb_b64": thumb_b64, "thumb_mime": "webp",
             "date": date_str, "read_min": 3, "category": "community",
+            "categories": " ".join(tags),
             "excerpt": esc(f"{len(stories)} stories: " + "; ".join(stories[:2]) + ("..." if len(stories) > 2 else "")),
         })
         state["synced_reels"].append(run_id)
@@ -647,8 +719,19 @@ def sync_reels(state):
 def sync_posts(state):
     """Find new static post runs and create articles."""
     new_articles = []
-    for post_dir in sorted(POST_DIR.glob("20*")):
+    # 2026-11-28: was POST_DIR.glob("20*") — silently skipped the
+    # utility_* carousel folders (utility_2026-11-07/14/21/28), all
+    # published on Instagram with no website article. Scan every
+    # directory; the caption.txt + publish_result guards below filter
+    # out non-posts (dryrun_, youtube_shorts, __pycache__).
+    for post_dir in sorted(p for p in POST_DIR.iterdir() if p.is_dir()):
         post_id = post_dir.name
+        # Article date must be a parseable YYYY-MM-DD (stories sort +
+        # 48-cap recency check parse only MM/DD/YYYY and YYYY-MM-DD;
+        # a "utility_2026-11-28" date would sort as datetime.min and
+        # the card would be dropped — same trap as 2026-11-27).
+        _m = re.search(r"(\d{4}-\d{2}-\d{2})$", post_id)
+        date_str = _m.group(1) if _m else post_id
         if post_id in state["synced_posts"]:
             continue
         caption_file = post_dir / "caption.txt"
@@ -689,6 +772,9 @@ def sync_posts(state):
         if (ARTICLES_DIR / f"{slug}.html").exists():
             slug = f"{slug}-{post_id}"
         category = classify(caption)
+        # Multi-tag (2026-11-28): primary category first, then every other
+        # category the caption's keyword rules match.
+        tags = [category] + [c for c in classify_all(caption) if c != category]
         te_sub = TE_SUBS[category]
         # Body from caption paragraphs
         paras = ""
@@ -727,11 +813,12 @@ def sync_posts(state):
             extra += f'\n<p><a href="{post_url}" target="_blank" rel="noopener">View on Instagram</a></p>'
 
         related_html = get_related_stories_html(slug, category)
-        html = article_template(slug, esc(headline), te_sub, post_id, 2, category, paras, extra, image_html, related_html=related_html)
+        html = article_template(slug, esc(headline), te_sub, date_str, 2, category, paras, extra, image_html, related_html=related_html)
         (ARTICLES_DIR / f"{slug}.html").write_text(strip_emojis(html))
         new_articles.append({
             "slug": slug, "headline": headline, "te_sub": te_sub,
-            "date": post_id, "read_min": 2, "category": category,
+            "date": date_str, "read_min": 2, "category": category,
+            "categories": " ".join(tags),
             "excerpt": esc(caption.split('\n')[1][:150]) if '\n' in caption else esc(headline[:100]),
             "thumb_b64": thumb_b64, "thumb_mime": "webp",
         })
@@ -807,7 +894,7 @@ def update_reels():
     # Replace the reels-grid content (homepage markup since the 2026-10-17 rebuild;
     # the old "reels-static" pattern silently stopped matching — fixed 2026-10-22)
     new_html, n_subs = re.subn(
-        r'(<div class="grid reels-grid">\n).*?(\n      </div>)',
+        r'(<div class="grid reels-grid">\n).*?(\n\s*</div>)',
         lambda m: m.group(1) + reels_html.rstrip("\n") + m.group(2),
         html,
         count=1,
@@ -820,6 +907,26 @@ def update_reels():
         print(f"Updated homepage reels: {len(latest)} latest")
 
 
+def _grid_inner_span(html, start):
+    """Return (inner_start, inner_end) for the content of a <div> whose
+    opening tag ends at `start`, found by div-depth walking — the same
+    technique update_listings uses for the story grid. Indentation-
+    independent: the 2026-11-27 rebuild flattened the site to 1-space
+    indent, which silently broke the fixed-indent regexes that
+    update_homepage_stories / update_homepage_categories used before
+    (same failure class as the 2026-11-28 reels-grid fix)."""
+    depth, pos = 1, start
+    while pos < len(html):
+        if html[pos:pos+4] == '<div':
+            depth += 1
+        elif html[pos:pos+6] == '</div>':
+            depth -= 1
+            if depth == 0:
+                return start, pos
+        pos += 1
+    return None
+
+
 def update_homepage_stories():
     """Update homepage Latest Stories with 6 most recent articles."""
     import re
@@ -829,22 +936,18 @@ def update_homepage_stories():
     cards = re.findall(r'<article class="card"[^>]*>.*?</article>', html, re.DOTALL)[:6]
     if len(cards) < 6:
         return
-    # Update index.html - replace cards in Latest Stories grid
+    # Update index.html - replace cards in the Latest Stories grid
+    # (the grid after <h2>Latest Stories</h2>), located by depth walking.
     ip = SITE / "index.html"
     ihtml = ip.read_text()
-    # Find the Latest Stories grid (the one after <h2>Latest Stories</h2>)
-    # Pattern: <h2>Latest Stories</h2> ... <div class="grid"> ... </div>
-    pattern = r'(<h2>Latest Stories</h2>.*?<div class="grid">\n)(.*?)(\n      </div>)'
-    m = re.search(pattern, ihtml, re.DOTALL)
-    if not m:
-        # Fallback: try 8-space indent variant
-        pattern = r'(<h2>Latest Stories</h2>.*?<div class="grid">\n)(.*?)(\n        </div>)'
-        m = re.search(pattern, ihtml, re.DOTALL)
-    if not m:
-        print("WARNING: Latest Stories grid pattern not found in index.html")
+    h2 = ihtml.find('<h2>Latest Stories</h2>')
+    g = ihtml.find('<div class="grid">', h2) if h2 >= 0 else -1
+    span = _grid_inner_span(ihtml, g + len('<div class="grid">')) if g >= 0 else None
+    if not span:
+        print("WARNING: Latest Stories grid not found in index.html")
         return
     new_cards = "\n".join(["        " + c for c in cards])
-    new_ihtml = ihtml[:m.start(2)] + new_cards + ihtml[m.end(2):]
+    new_ihtml = ihtml[:span[0]] + "\n" + new_cards + "\n" + ihtml[span[1]:]
     if new_ihtml != ihtml:
         ip.write_text(strip_emojis(new_ihtml))
         print(f"Updated homepage Latest Stories: {len(cards)} articles")
@@ -858,20 +961,96 @@ def update_homepage_categories():
     full_cards = re.findall(r'(<article class="card" data-category="([^"]+)"[^>]*>.*?</article>)', html, re.DOTALL)
     by_cat = {"community": [], "politics": [], "nri": [], "visa": []}
     for full, cat in full_cards:
-        if cat in by_cat and len(by_cat[cat]) < 3:
-            by_cat[cat].append(full)
+        # Multi-tag cards (2026-11-28): data-category may hold several
+        # space-separated categories; the homepage section placement uses
+        # the first (primary) one.
+        primary = cat.split()[0] if cat.split() else cat
+        if primary in by_cat and len(by_cat[primary]) < 3:
+            by_cat[primary].append(full)
     ip = SITE / "index.html"
     ihtml = ip.read_text()
     for cat_key in by_cat:
         cards_html = "\n".join(["        " + c for c in by_cat[cat_key]])
-        # Replace cards in this category section
-        pattern = rf'(<section class="section" id="cat-{cat_key}">.*?<div class="grid">\n)(.*?)(\n      </div>)'
-        m = re.search(pattern, ihtml, re.DOTALL)
-        if m:
-            ihtml = ihtml[:m.start(2)] + cards_html + ihtml[m.end(2):]
+        # Replace cards in this category section's grid (depth-walked,
+        # indentation-independent — see _grid_inner_span)
+        sec = ihtml.find(f'<section class="section" id="cat-{cat_key}">')
+        g = ihtml.find('<div class="grid">', sec) if sec >= 0 else -1
+        span = _grid_inner_span(ihtml, g + len('<div class="grid">')) if g >= 0 else None
+        if span:
+            ihtml = ihtml[:span[0]] + "\n" + cards_html + "\n" + ihtml[span[1]:]
     ip.write_text(strip_emojis(ihtml))
     print(f"Updated homepage category sections")
 
+
+# Archive search + category filters (2026-11-28): the controls are part of
+# the block update_archive() regenerates, so every rebuild keeps them; the
+# filter script lives outside that block and update_archive() re-adds it
+# if missing. Behaviour mirrors stories.html: normText() normalization
+# (case/hyphen-insensitive) and multi-tag data-category matching.
+ARCHIVE_CONTROLS = """<div class="search-wrap">
+ <input type="search" id="archive-search" placeholder="Search the archive… (try H-1B, Dallas)" aria-label="Search archive">
+ <button type="button" id="archive-search-btn" class="search-btn">Search</button>
+ </div>
+ <div class="filters archive-filters" role="tablist" aria-label="Filter archive by category">
+ <button class="filter-btn active" data-filter="all">All</button>
+ <button class="filter-btn" data-filter="community">Community News</button>
+ <button class="filter-btn" data-filter="politics">Politics</button>
+ <button class="filter-btn" data-filter="nri">NRI Hub</button>
+ <button class="filter-btn" data-filter="visa">Visa &amp; Immigration</button>
+ </div>"""
+
+ARCHIVE_SCRIPT = """<script>
+// Archive search + category filters: mirrors stories.html behaviour —
+// normText() normalization and ANY-match on multi-tag data-category.
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.archive-list li'));
+  if (!items.length) return;
+  var search = document.getElementById('archive-search');
+  var btn = document.getElementById('archive-search-btn');
+  var buttons = document.querySelectorAll('.archive-filters .filter-btn');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.archive-month'));
+  var activeFilter = 'all';
+  var noResults = document.createElement('p');
+  noResults.className = 'no-results';
+  noResults.style.display = 'none';
+  noResults.textContent = 'No stories match your search. Try a different keyword.';
+  if (sections.length) sections[0].parentNode.insertBefore(noResults, sections[0]);
+  function normText(s) {
+    return (s || '').toLowerCase().replace(/[\\s\\-]+/g, '');
+  }
+  var itemTexts = items.map(function (li) { return normText(li.textContent); });
+  function applyFilters() {
+    var q = normText(search ? search.value : '');
+    var visible = 0;
+    items.forEach(function (li, idx) {
+      var cats = (li.getAttribute('data-category') || '').split(/\\s+/);
+      var catOk = (activeFilter === 'all') || cats.indexOf(activeFilter) !== -1;
+      var qOk = !q || itemTexts[idx].indexOf(q) !== -1;
+      var show = catOk && qOk;
+      li.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    sections.forEach(function (sec) {
+      var any = Array.prototype.some.call(sec.querySelectorAll('li'), function (li) { return li.style.display !== 'none'; });
+      sec.style.display = any ? '' : 'none';
+    });
+    noResults.style.display = visible ? 'none' : '';
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      activeFilter = b.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+  if (search) {
+    search.addEventListener('input', applyFilters);
+    search.addEventListener('keydown', function (e) { if (e.key === 'Enter') { applyFilters(); search.blur(); } });
+  }
+  if (btn) btn.addEventListener('click', function () { applyFilters(); if (search) search.blur(); });
+})();
+</script>"""
 
 def update_archive():
     """Rebuild archive.html from all articles, grouped by month."""
@@ -911,16 +1090,29 @@ def update_archive():
                 continue
         if not dt:
             continue
-        articles.append((dt, title, f"articles/{af.name}"))
+        # Multi-tag (2026-11-28): categories from the title; roundups also
+        # from their story bullets (<p><strong>•</strong> lines in the body),
+        # with "community" first as the roundup primary.
+        bullets = re.findall(r'<p><strong>•</strong>\s*(.*?)</p>', text)
+        if bullets:
+            cats = ["community"]
+            for b in bullets:
+                for c in classify_all(re.sub(r'<[^>]+>', '', b)):
+                    if c not in cats:
+                        cats.append(c)
+        else:
+            primary = classify(title)
+            cats = [primary] + [c for c in classify_all(title) if c != primary]
+        articles.append((dt, title, f"articles/{af.name}", " ".join(cats)))
     
     # Sort newest first
     articles.sort(reverse=True, key=lambda x: x[0])
     
     # Group by month
     by_month = defaultdict(list)
-    for dt, title, href in articles:
+    for dt, title, href, cats in articles:
         key = dt.strftime("%Y-%m")
-        by_month[key].append((dt, title, href))
+        by_month[key].append((dt, title, href, cats))
     
     # Build HTML
     months_html = ""
@@ -929,21 +1121,25 @@ def update_archive():
         month_name = dt0.strftime("%B %Y")
         items = by_month[key]
         lis = "\n".join([
-            f'  <li><span class="archive-date">{d.strftime("%Y-%m-%d")}</span> <a href="{h}">{t}</a></li>'
-            for d, t, h in items
+            f'  <li data-category="{c}"><span class="archive-date">{d.strftime("%Y-%m-%d")}</span> <a href="{h}">{t}</a></li>'
+            for d, t, h, c in items
         ])
         months_html += f'<section class="archive-month"><h2>{month_name} <span class="count">({len(items)})</span></h2>\n<ul class="archive-list">\n{lis}\n</ul></section>\n'
     
-    # Replace in archive.html
+    # Replace in archive.html — the search/filter controls are regenerated
+    # as part of this block so every rebuild keeps them (2026-11-28).
     ap = SITE / "archive.html"
     ahtml = ap.read_text()
     new_ahtml = re.sub(
-        r'(<main><div class="container"><h1>Archive</h1><p class="te-sub">Browse all stories by month</p>\n)(.*?)(\n</div></main>)',
-        lambda m: m.group(1) + months_html.rstrip("\n") + m.group(3),
+        r'(<main><div class="container"><h1>Archive</h1><p class="te-sub">Browse all stories by month</p>).*?(\n</div></main>)',
+        lambda m: m.group(1) + "\n" + ARCHIVE_CONTROLS + "\n" + months_html.rstrip("\n") + m.group(2),
         ahtml,
         count=1,
         flags=re.DOTALL
     )
+    # The filter script lives outside the rebuilt block; re-add if missing.
+    if "Archive search + category filters" not in new_ahtml:
+        new_ahtml = new_ahtml.replace('</body>', ARCHIVE_SCRIPT + '\n</body>', 1)
     if new_ahtml != ahtml:
         ap.write_text(strip_emojis(new_ahtml))
         print(f"Updated archive.html: {len(articles)} articles in {len(by_month)} months")
@@ -969,7 +1165,7 @@ def update_listings(new_articles):
             thumb_html = f'<img src="images/{a["thumb_file"]}" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">'
         else:
             thumb_html = cat_label.upper()
-        cards += f"""        <article class="card" data-category="{a['category']}">
+        cards += f"""        <article class="card" data-category="{a.get('categories') or a['category']}">
           <div class="thumb">{thumb_html}</div>
           <div class="body">
             <span class="pill">{cat_label}</span>
@@ -1290,16 +1486,30 @@ def main():
     new = []
     new += sync_reels(state)
     new += sync_posts(state)
-    if new:
-        update_listings(new)
+    # PARITY CHECK: recover articles built by earlier runs but never pushed
+    recovery, verified = find_stranded_articles(
+        state, exclude_slugs={a["slug"] for a in new})
+    if recovery:
+        print(f"PARITY: {len(recovery)} stranded article(s) to recover: "
+              + ", ".join(a["slug"] for a in recovery))
+    push_list = new + recovery
+    if push_list:
+        if new:
+            update_listings(new)
         rebuild_rss()
         # Push from the site dir (sync.py writes directly to SITE)
-        if push_to_github(new):
+        if push_to_github(push_list):
+            live = set(state.get("live_articles", []))
+            live.update(a["slug"] for a in push_list)
+            state["live_articles"] = sorted(live)
             save_state(state)
-            print(f"SYNC COMPLETE: {len(new)} new articles")
+            print(f"SYNC COMPLETE: {len(new)} new articles"
+                  + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
     else:
+        if verified:
+            save_state(state)
         print("SYNC: nothing new")
     
     # SANITY CHECK: validate everything is in sync (user 2026-10-19)
