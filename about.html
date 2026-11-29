@@ -37,6 +37,8 @@
  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+ <link rel="manifest" href="/manifest.json">
+ <meta name="theme-color" content="#0a1628">
 </head>
 <body>
 
@@ -60,6 +62,7 @@
 <nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
  <div class="container">
  <ul class="navlinks">
+ <li><a href="today.html">Today</a></li>
  <li><a href="index.html">Home</a></li>
  <li class="has-dropdown" style="position:relative;">
  <a href="stories.html">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
@@ -357,6 +360,9 @@
 <script>
 // Mobile menu: tapping the open menu's label again closes it.
 (function(){document.querySelectorAll('.mnav-label').forEach(function(l){l.addEventListener('click',function(e){var i=document.getElementById(l.getAttribute('for'));if(i&&i.checked){e.preventDefault();i.checked=false;}});});})();
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 </script>
 </body>
 </html>
