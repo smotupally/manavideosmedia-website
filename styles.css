@@ -570,6 +570,7 @@ body { padding-bottom: 64px; }
 
 .bottom-ticker {
   position: fixed; bottom: 0; left: 0; width: 100%;
+  transform: translateZ(0); will-change: transform;
   background: #c0392b; color: #fff; z-index: 9999;
   display: flex; align-items: center; height: 44px;
   box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
@@ -974,4 +975,20 @@ ul.navlinks .dropdown,
   .mnav-panel a { display: block; padding: 13px 20px; color: var(--text); text-decoration: none; font-size: 15px; }
   #mnav-news:checked ~ .mnav-panel-news { display: block; }
   #mnav-services:checked ~ .mnav-panel-services { display: block; }
+}
+
+/* Tablet / foldable touch sizing (2026-11-29): on iPad- and Duo-size touch
+   screens the menu panel spanned the full width with small 15px words.
+   Give it a proper dropdown width and larger, roomier rows. Phones
+   (<=768px) keep the approved full-width panel. */
+@media (min-width: 769px) and (hover: none) {
+  .mnav-panel { left: 16px; right: auto; width: 340px; max-width: calc(100vw - 32px); border: 1px solid var(--gold); border-top: none; border-radius: 0 0 10px 10px; }
+  .mnav-panel a { font-size: 17px; padding: 15px 22px; }
+  .mnav-label { font-size: 15px; }
+}
+/* Same size range with a mouse/trackpad (hover dropdowns): slightly wider
+   panel and larger option words to match. */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .navlinks .dropdown { min-width: 250px; }
+  .navlinks .dropdown a { font-size: 1rem; padding: 14px 22px; }
 }

@@ -421,7 +421,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261128a">
+  <link rel="stylesheet" href="../styles.css?v=20261129a">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0a1628">
@@ -660,6 +660,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
 <script>
 if ('serviceWorker' in navigator) {{ window.addEventListener('load', function () {{ navigator.serviceWorker.register('/sw.js').catch(function () {{}}); }}); }}
 </script>
+<script src="/navfix.js" defer></script>
 <script src="/install.js" defer></script>
 </body>
 </html>
@@ -1241,7 +1242,7 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="styles.css?v=20261128a">
+ <link rel="stylesheet" href="styles.css?v=20261129a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
  <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -1407,6 +1408,7 @@ _TODAY_PAGE = """<!DOCTYPE html>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 </script>
 %%EMBED_SCRIPT%%
+<script src="/navfix.js" defer></script>
 <script src="/install.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+/* Mana Videos Media — menu + ticker fixes (2026-11-29).
+   1) An open News/Services menu closes when tapping anywhere outside the
+      nav, or on Escape.
+   2) The bottom ticker (and the install banner) stay pinned to the visible
+      screen bottom while scrolling on iPhone/iPad, where resizing browser
+      chrome makes plain position:fixed bars ride up the page. */
+(function () {
+  function closeMenus() {
+    document.querySelectorAll('input[name="mnav"]').forEach(function (i) { i.checked = false; });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest || !e.target.closest('.mainnav')) closeMenus();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(); });
+
+  var vv = window.visualViewport;
+  if (!vv) return;
+  function pin() {
+    var delta = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    var t = document.getElementById('news-ticker');
+    if (t) t.style.bottom = delta + 'px';
+    var b = document.getElementById('mv-install');
+    if (b) b.style.bottom = (44 + delta) + 'px';
+  }
+  vv.addEventListener('resize', pin);
+  vv.addEventListener('scroll', pin);
+  window.addEventListener('load', pin);
+  setTimeout(pin, 1600);
+  setTimeout(pin, 4500);
+  pin();
+})();
