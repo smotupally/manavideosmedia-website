@@ -736,10 +736,13 @@ def sync_posts(state):
     for post_dir in sorted(p for p in POST_DIR.iterdir() if p.is_dir()):
         post_id = post_dir.name
         # Article date must be a parseable YYYY-MM-DD (stories sort +
-        # 48-cap recency check parse only MM/DD/YYYY and YYYY-MM-DD;
-        # a "utility_2026-11-28" date would sort as datetime.min and
-        # the card would be dropped — same trap as 2026-11-27).
-        _m = re.search(r"(\d{4}-\d{2}-\d{2})$", post_id)
+        # 48-cap recency check parse only MM/DD/YYYY and YYYY-MM-DD).
+        # Search ANYWHERE in the folder name: trailing dates
+        # ("utility_2026-11-28") and leading dates ("2026-12-01_amber_alert")
+        # both occur; the old $-anchored regex missed leading dates and
+        # baked the raw folder name in as the date (Dec 1, 2026: broke
+        # archive.html, rss.xml and the sanity recency check for that post).
+        _m = re.search(r"(\d{4}-\d{2}-\d{2})", post_id)
         date_str = _m.group(1) if _m else post_id
         if post_id in state["synced_posts"]:
             continue
@@ -835,21 +838,27 @@ def sync_posts(state):
         print(f"Post article: {slug}")
     return new_articles
 
-def update_ticker():
-    """Update the ticker on all main pages with the single latest headline.
+TICKER_PROMO = ("Vihatom — healthy roasted makhana in 6 yummy flavors! "
+                "Order now at www.vihatom.com • For collaborations & "
+                "promotions, email manavideosmedia@gmail.com")
 
-    The ticker carries ONE unique headline (user, 2026-11-28) — never a
-    mix of several stories. It is duplicated once only so the scroll
-    loop wraps seamlessly."""
+
+def update_ticker():
+    """Update the ticker on all main pages: latest headlines + Vihatom promo.
+
+    User decision 2026-12-03 (supersedes the 2026-11-28 single-headline
+    rule): the ticker scrolls the latest 5 headlines with the Vihatom
+    promotional line in the rotation. The full text is duplicated once
+    only so the scroll loop wraps seamlessly."""
     import glob, re
-    # Get the latest article headline from the first stories.html card
+    # Get the latest article headlines from the first stories.html cards
     sp = SITE / "stories.html"
     html = sp.read_text()
-    headlines = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', html)[:1]
+    headlines = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', html)[:5]
     if not headlines:
         return
     # Build ticker content (duplicated for seamless loop)
-    ticker_text = " • ".join(headlines)
+    ticker_text = " • ".join(headlines + [TICKER_PROMO])
     ticker_html = f"{ticker_text} &nbsp;•&nbsp; {ticker_text}"
     
     for page in ["index.html", "stories.html", "archive.html", "channels.html", "about.html", "contact.html", "today.html"]:
@@ -1463,13 +1472,14 @@ def update_today():
     else:
         post_block = coming
 
-    # Ticker: the single latest headline, same rule as update_ticker().
+    # Ticker: latest 5 headlines + Vihatom promo, same rule as update_ticker().
     ticker_html = ""
     sp = SITE / "stories.html"
     if sp.exists():
-        heads = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', sp.read_text())[:1]
+        heads = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', sp.read_text())[:5]
         if heads:
-            ticker_html = f"{heads[0]} &nbsp;•&nbsp; {heads[0]}"
+            _ttext = " • ".join(heads + [TICKER_PROMO])
+            ticker_html = f"{_ttext} &nbsp;•&nbsp; {_ttext}"
 
     page = (_TODAY_PAGE
             .replace("%%FULL_DATE%%", full_date)
