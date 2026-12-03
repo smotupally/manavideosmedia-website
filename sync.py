@@ -843,6 +843,14 @@ TICKER_PROMO = ("Vihatom — healthy roasted makhana in 6 yummy flavors! "
                 "promotions, email manavideosmedia@gmail.com")
 
 
+def _ticker_short(headline, limit=90):
+    """Trim a headline to at most ~limit chars, cutting at a word boundary."""
+    if len(headline) <= limit:
+        return headline
+    cut = headline[:limit].rsplit(" ", 1)[0]
+    return cut or headline[:limit]
+
+
 def update_ticker():
     """Update the ticker on all main pages: latest headlines + Vihatom promo.
 
@@ -857,8 +865,15 @@ def update_ticker():
     headlines = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', html)[:5]
     if not headlines:
         return
+    # Shorten each headline at a word boundary (~90 chars) so a full
+    # scroll cycle stays ~25s and every item actually passes the screen;
+    # the Vihatom promo sits after the 2nd headline so it appears early
+    # in every cycle (user reported 2026-12-03: "only one news scrolling"
+    # when full-length headlines made the cycle ~56s).
+    items = [_ticker_short(h) for h in headlines]
+    rotation = items[:2] + [TICKER_PROMO] + items[2:]
     # Build ticker content (duplicated for seamless loop)
-    ticker_text = " • ".join(headlines + [TICKER_PROMO])
+    ticker_text = " • ".join(rotation)
     ticker_html = f"{ticker_text} &nbsp;•&nbsp; {ticker_text}"
     
     for page in ["index.html", "stories.html", "archive.html", "channels.html", "about.html", "contact.html", "today.html"]:
@@ -1478,7 +1493,9 @@ def update_today():
     if sp.exists():
         heads = re.findall(r'<h3><a[^>]*>([^<]+)</a></h3>', sp.read_text())[:5]
         if heads:
-            _ttext = " • ".join(heads + [TICKER_PROMO])
+            _items = [_ticker_short(h) for h in heads]
+            _rotation = _items[:2] + [TICKER_PROMO] + _items[2:]
+            _ttext = " • ".join(_rotation)
             ticker_html = f"{_ttext} &nbsp;•&nbsp; {_ttext}"
 
     page = (_TODAY_PAGE
