@@ -1386,4 +1386,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/november-jobs-report-us-employers-cut-6-000-jobs-in-november.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/the-u-s-supreme-court-on-friday-refused-to-halt-the-firing-s.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
