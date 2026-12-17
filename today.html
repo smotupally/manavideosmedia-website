@@ -96,7 +96,7 @@
  <div class="section-head">
  <h2>Morning Roundup <span class="te">ఉదయం రౌండప్</span></h2>
  </div>
- <p class="today-coming">Coming up later today</p>
+ <div class="today-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DhDcz6sPcin/" data-instgrm-version="14"></blockquote></div>
  </div>
  </section>
 
@@ -173,7 +173,7 @@
 
 <div class="bottom-ticker" id="news-ticker">
  <span class="ticker-label">LATEST</span>
- <div class="ticker-scroll"><div class="ticker-content">BREAKING President Donald Trump vetoed a bill on Wednesday that would have forced the • USA Telugu News Roundup — 12/16/2026 (Evening) • Vihatom — healthy roasted makhana in 6 yummy flavors! Order now at www.vihatom.com • For collaborations & promotions, email manavideosmedia@gmail.com • Satheesh Reddy Elected AIAA Fellow in the US • USA Telugu News Roundup — 12/16/2026 (Morning) • BREAKING India and the European Union signed a free trade agreement on Wednesday, Reuters &nbsp;•&nbsp; BREAKING President Donald Trump vetoed a bill on Wednesday that would have forced the • USA Telugu News Roundup — 12/16/2026 (Evening) • Vihatom — healthy roasted makhana in 6 yummy flavors! Order now at www.vihatom.com • For collaborations & promotions, email manavideosmedia@gmail.com • Satheesh Reddy Elected AIAA Fellow in the US • USA Telugu News Roundup — 12/16/2026 (Morning) • BREAKING India and the European Union signed a free trade agreement on Wednesday, Reuters</div></div>
+ <div class="ticker-scroll"><div class="ticker-content">BREAKING The US House voted 405-7 on Thursday to pass legislation that would ban Chinese • USA Telugu News Roundup — 12/17/2026 (Morning) • Vihatom — healthy roasted makhana in 6 yummy flavors! Order now at www.vihatom.com • For collaborations & promotions, email manavideosmedia@gmail.com • BREAKING The House voted 415-5 on Thursday to override President Donald Trump&#x27;s veto • BREAKING President Donald Trump vetoed a bill on Wednesday that would have forced the • USA Telugu News Roundup — 12/16/2026 (Evening) &nbsp;•&nbsp; BREAKING The US House voted 405-7 on Thursday to pass legislation that would ban Chinese • USA Telugu News Roundup — 12/17/2026 (Morning) • Vihatom — healthy roasted makhana in 6 yummy flavors! Order now at www.vihatom.com • For collaborations & promotions, email manavideosmedia@gmail.com • BREAKING The House voted 415-5 on Thursday to override President Donald Trump&#x27;s veto • BREAKING President Donald Trump vetoed a bill on Wednesday that would have forced the • USA Telugu News Roundup — 12/16/2026 (Evening)</div></div>
  <button class="ticker-close" onclick="document.getElementById('news-ticker').style.display='none'">✕</button>
 </div>
 
@@ -184,7 +184,16 @@
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 </script>
-
+<script>
+(function () {
+  var loaded = false;
+  function load() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+  var t = document.querySelector('.today-embed');
+  if (!t || !('IntersectionObserver' in window)) { load(); return; }
+  var io = new IntersectionObserver(function (es) { for (var i = 0; i < es.length; i++) { if (es[i].isIntersecting) { load(); io.disconnect(); break; } } }, { rootMargin: '600px' });
+  io.observe(t); setTimeout(load, 6000);
+})();
+</script>
 <script src="/navfix.js" defer></script>
 <script src="/install.js" defer></script>
 </body>
