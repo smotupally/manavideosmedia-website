@@ -166,7 +166,7 @@
   var css = [
     '.mv-lang{display:inline-flex;flex:0 0 auto;margin-left:10px;border:1px solid #d4af37;',
     'border-radius:999px;overflow:hidden;font:600 13px "Noto Sans","Noto Sans Telugu",sans-serif}',
-    '.mv-lang button{background:transparent;border:0;color:#d4af37;padding:7px 12px;cursor:pointer;',
+    '.mv-lang button{background:transparent;border:0;color:#d4af37;padding:7px 12px;min-height:44px;cursor:pointer;',
     'font:inherit;letter-spacing:.4px}',
     '.mv-lang button[aria-pressed="true"]{background:#d4af37;color:#0a1628}',
     '@media (max-width:640px){.mv-lang{margin-left:6px}.mv-lang button{padding:7px 9px}}'

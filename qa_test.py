@@ -454,6 +454,34 @@ def test_custom_404():
     for ok, label in checks:
         result.ok(label) if ok else result.fail("custom 404", label)
 
+def test_accessibility():
+    """Test 15: a11y.js wiring — skip link, focus, contrast, targets, motion"""
+    print("\n[15] Accessibility")
+    a11y = (SITE / "a11y.js").read_text() if (SITE / "a11y.js").exists() else ""
+    navfix = (SITE / "navfix.js").read_text()
+    sync = (SITE / "sync.py").read_text()
+    checks = [
+        (bool(a11y), "a11y.js exists"),
+        ("/a11y.js?v=" in navfix, "navfix.js loads a11y.js on every page"),
+        ('"a11y.js"' in sync, "sync.py pushes a11y.js"),
+        ("mv-skip" in a11y and "Skip to content" in a11y, "skip-to-content link"),
+        (":focus-visible" in a11y, "visible keyboard focus outlines"),
+        ("prefers-reduced-motion" in a11y, "reduced-motion support"),
+        ("#f6dc8f" in a11y and "#0f7a3d" in a11y and "#145dbf" in a11y,
+         "AA contrast fixes (brand gold, share buttons)"),
+        ("min-height: 44px" in a11y, "44px tap targets"),
+        ("aria-current" in a11y and "aria-expanded" in a11y,
+         "aria-current + mobile-menu aria-expanded"),
+        ("aria-hidden" in a11y, "decorative images/logo hidden from AT"),
+        ("mv-hfix" in a11y, "heading-order fix for footer/contact titles"),
+        ("min-height:44px" in (SITE / "search.js").read_text()
+         and "min-height:44px" in (SITE / "lang.js").read_text(),
+         "search + language toggle 44px targets"),
+    ]
+    for ok, label in checks:
+        result.ok(label) if ok else result.fail("accessibility", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -473,6 +501,7 @@ def main():
     test_security_headers()
     test_no_broken_internal_links()
     test_custom_404()
+    test_accessibility()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
