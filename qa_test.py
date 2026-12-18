@@ -399,6 +399,12 @@ def test_no_broken_internal_links():
             result.fail(f"{name} stale entries", "; ".join(bad[:10]))
         else:
             result.ok(f"{name}: all {len(urls)} URLs resolve")
+    sm = (SITE / "sitemap.xml").read_text()
+    missing = [f.name for f in (SITE / "articles").glob("*.html") if f"articles/{f.name}" not in sm]
+    if missing:
+        result.fail("sitemap missing articles", "; ".join(missing[:10]))
+    else:
+        result.ok("sitemap covers every article")
     idx = _json.loads((SITE / "search-index.json").read_text())
     items = idx if isinstance(idx, list) else idx.get("articles", idx.get("items", []))
     bad = []
