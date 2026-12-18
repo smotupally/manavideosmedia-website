@@ -519,6 +519,23 @@ def test_structured_data():
         result.ok(label) if good else result.fail("structured data",label)
 
 
+def test_related_stories():
+    """Test 17: related stories — static block or related.js fallback on every article"""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    rel = (SITE / "related.js").read_text(encoding="utf-8") if (SITE / "related.js").exists() else ""
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    arts = list((SITE / "articles").glob("*.html"))
+    static = sum(1 for a in arts if 'class="related-stories"' in a.read_text(encoding="utf-8", errors="ignore"))
+    checks = [
+        ("related.js?v=" in nav, "navfix loads related.js"),
+        ("search-index.json" in rel and "related-card" in rel, "related.js builds cards from search index"),
+        ("related.js" in sync, "sync.py pushes related.js"),
+        (static > 100, f"static related blocks present ({static}/{len(arts)}), rest via related.js"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("related stories", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -540,6 +557,7 @@ def main():
     test_custom_404()
     test_accessibility()
     test_structured_data()
+    test_related_stories()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
