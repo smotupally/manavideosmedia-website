@@ -308,6 +308,28 @@ def test_language_toggle():
         else:
             result.fail("lang.js", f"missing {label}")
 
+def test_matrimony():
+    """Test 11: Matrimony polish — samples labeled, USD approx, pricing unchanged"""
+    print("\n[11] Matrimony Page (samples, pricing, form, Telugu chrome)")
+    html = (SITE / "matrimony.html").read_text()
+    checks = [
+        ("How It Works" in html, "how-it-works steps present"),
+        (html.count("SAMPLE") >= 3 and "illustrative only" in html, "sample profiles clearly labeled SAMPLE"),
+        ("₹4,999" in html and "₹14,999" in html and "₹0" in html, "plan rupee amounts unchanged"),
+        ("approx. $54" in html and "approx. $162" in html and "₹92 = $1" in html, "USD approx equivalents with stated rate"),
+        ("Common Questions" in html, "FAQ present"),
+        ("mailto:manavideosmedia@gmail.com" in html, "form still mailto existing address"),
+        ("mat-consent" in html, "consent checkbox present"),
+    ]
+    for ok, label in checks:
+        result.ok(label) if ok else result.fail("matrimony", label)
+    lang = (SITE / "lang.js").read_text()
+    if "How It Works" in lang and ".mat-section" in lang:
+        result.ok("Telugu toggle covers matrimony chrome")
+    else:
+        result.fail("matrimony lang", "lang.js missing matrimony strings/scope")
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -323,6 +345,7 @@ def main():
     test_no_duplicate_articles()
     test_search()
     test_language_toggle()
+    test_matrimony()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
