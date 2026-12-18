@@ -330,6 +330,29 @@ def test_matrimony():
         result.fail("matrimony lang", "lang.js missing matrimony strings/scope")
 
 
+def test_security_headers():
+    """Test 12: Security headers in _headers, CSP covers site dependencies"""
+    print("\n[12] Security Headers (_headers / CSP)")
+    h = (SITE / "_headers").read_text()
+    checks = [
+        ("Cache-Control: no-cache, must-revalidate" in h, "no-cache preserved"),
+        ("Strict-Transport-Security: max-age=31536000" in h, "HSTS present"),
+        ("X-Content-Type-Options: nosniff" in h, "nosniff present"),
+        ("X-Frame-Options: SAMEORIGIN" in h and "frame-ancestors 'self'" in h, "frame protection present"),
+        ("Referrer-Policy: strict-origin-when-cross-origin" in h, "referrer policy present"),
+        ("Permissions-Policy:" in h and "camera=()" in h, "permissions policy present"),
+        ("Content-Security-Policy:" in h and "default-src 'self'" in h and "object-src 'none'" in h, "CSP present, default self, no objects"),
+        ("https://cloud.umami.is" in h, "CSP allows Umami"),
+        ("https://fonts.googleapis.com" in h and "https://fonts.gstatic.com" in h, "CSP allows Google Fonts"),
+        ("https://www.instagram.com" in h and "frame-src https://www.instagram.com" in h, "CSP allows Instagram embeds"),
+        ("img-src 'self' data:" in h, "CSP allows inline data images"),
+        ("https://formsubmit.co" in h and "mailto:" in h, "CSP allows contact/matrimony forms"),
+        ('"_headers"' in (SITE / "sync.py").read_text(), "sync.py push list includes _headers"),
+    ]
+    for ok, label in checks:
+        result.ok(label) if ok else result.fail("security headers", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -346,6 +369,7 @@ def main():
     test_search()
     test_language_toggle()
     test_matrimony()
+    test_security_headers()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
