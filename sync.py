@@ -1728,6 +1728,79 @@ def rebuild_rss():
     (SITE / "rss.xml").write_text(rss)
     print(f"RSS rebuilt: {len(items)} articles")
 
+def build_search_index():
+    """Rebuild search-index.json from every article on disk (2026-12-18).
+
+    Powers the header search (search.js, loaded via navfix.js on every
+    page). Runs on every sync so new articles become searchable with no
+    manual step. Returns True only when the file content changed, so a
+    no-op sync never pushes. No generated-at timestamp: it would churn
+    the file (and trigger a push) on every hourly run.
+    """
+    def _text(fragment):
+        fragment = re.sub(r'<script.*?</script>', ' ', fragment, flags=re.S)
+        fragment = re.sub(r'<style.*?</style>', ' ', fragment, flags=re.S)
+        fragment = re.sub(r'<[^>]+>', ' ', fragment)
+        return re.sub(r'\s+', ' ', htmlmod.unescape(fragment)).strip()
+
+    entries = []
+    for fp in sorted(ARTICLES_DIR.glob("*.html")):
+        content = fp.read_text()
+        h = re.search(r'<h1[^>]*>(.*?)</h1>', content, re.S)
+        if not h:
+            continue
+        title = _text(h.group(1))
+        te = re.search(r'class="te-sub">(.*?)</div>', content, re.S)
+        category = _text(te.group(1)) if te else ""
+        # Date: meta line carries YYYY-MM-DD (statics) or MM/DD/YYYY
+        # (roundups); normalize to ISO so sorting is chronological.
+        date_str = ""
+        m = re.search(r'class="meta"[^>]*>\s*(?:<span>)?\s*'
+                      r'(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})', content)
+        if not m:
+            m = re.search(r'article:published_time" content="([^"]+)"', content)
+        if not m:  # oldest hand-built articles: <span>Oct 15, 2026</span>
+            m = re.search(r'class="meta"[^>]*>\s*<span>'
+                          r'([A-Z][a-z]{2} \d{1,2}, \d{4})</span>', content)
+        if m:
+            date_str = m.group(1).strip()
+            mn = re.match(r'(\d{2})/(\d{2})/(\d{4})$', date_str)
+            if mn:
+                date_str = f"{mn.group(3)}-{mn.group(1)}-{mn.group(2)}"
+            else:
+                try:
+                    date_str = datetime.strptime(
+                        date_str, "%b %d, %Y").strftime("%Y-%m-%d")
+                except ValueError:
+                    pass
+        # Keywords: article body text (roundup bodies carry every story
+        # headline, so a keyword finds the right roundup too), minus the
+        # share/follow boilerplate every article ends with.
+        body = ""
+        bm = re.search(r'<div class="article-body">(.*?)(?:<div class="ad-slot">'
+                       r'|<div class="share|</article>)', content, re.S)
+        if not bm:  # oldest hand-built articles have no .article-body
+            bm = re.search(r'<article[^>]*>(.*?)</article>', content, re.S)
+        if bm:
+            body = _text(bm.group(1))
+        body = re.sub(r'Follow @manavideos_media.*$', '', body).strip()
+        entries.append({
+            "t": title,
+            "u": f"/articles/{fp.stem}",
+            "d": date_str,
+            "c": category,
+            "k": body[:900],
+        })
+    entries.sort(key=lambda e: (e["d"], e["t"]), reverse=True)
+    payload = json.dumps({"articles": entries}, ensure_ascii=False,
+                         separators=(",", ":"))
+    index_file = SITE / "search-index.json"
+    if index_file.exists() and index_file.read_text() == payload:
+        return False
+    index_file.write_text(payload)
+    print(f"Search index rebuilt: {len(entries)} articles")
+    return True
+
 def push_to_github(new_articles=None):
     """Push only changed files to GitHub."""
     files = []
@@ -1736,7 +1809,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "navfix.js"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
@@ -1911,6 +1984,10 @@ def main():
     # its publish_result.txt lands, and the date header rolls at
     # midnight CT even on a run with no new articles.
     today_changed = update_today()
+    # SEARCH INDEX (2026-12-18): rebuilt every run from articles on disk
+    # so the header search always covers the newest article. Only counts
+    # as a change when the payload actually differs (see function).
+    search_changed = build_search_index()
     if push_list:
         # Push from the site dir (sync.py writes directly to SITE)
         if push_to_github(push_list):
@@ -1922,13 +1999,13 @@ def main():
                   + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
-    elif today_changed:
-        # Nothing new to publish, but the Today page changed — push it
-        # (and the sitemap entry) on its own.
+    elif today_changed or search_changed:
+        # Nothing new to publish, but the Today page and/or the search
+        # index changed — push them (and the sitemap entry) on their own.
         if push_to_github():
-            print("SYNC: today page updated and pushed")
+            print("SYNC: today page / search index updated and pushed")
         else:
-            print("SYNC: today page push failed (will retry next run)")
+            print("SYNC: today/search push failed (will retry next run)")
         if verified:
             save_state(state)
     else:

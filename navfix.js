@@ -29,3 +29,14 @@
   setTimeout(pin, 4500);
   pin();
 })();
+
+/* Site-wide header search (2026-12-18): navfix.js is the one script every
+   page (root + articles) already loads, so it pulls in search.js — the
+   Search button appears in the header everywhere without editing 320+
+   article files. Bump the ?v= when search.js changes. */
+(function () {
+  var s = document.createElement('script');
+  s.src = '/search.js?v=20261218a';
+  s.defer = true;
+  document.head.appendChild(s);
+})();

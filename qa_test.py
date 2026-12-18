@@ -244,6 +244,51 @@ def test_no_duplicate_articles():
     else:
         result.ok(f"No duplicates in {len(seen_titles)} articles")
 
+def test_search():
+    """Test 9: Header search wired on every page + index covers all articles"""
+    print("\n[9] Header Search (search.js via navfix.js + search-index.json)")
+    import json as _json
+    navfix = (SITE / "navfix.js").read_text()
+    if "/search.js?v=" in navfix and (SITE / "search.js").exists():
+        result.ok("navfix.js loads versioned search.js")
+    else:
+        result.fail("search loader", "navfix.js does not load /search.js?v=...")
+    # Every root page + article must load navfix.js (the search carrier)
+    pages = [p for p in SITE.glob("*.html")
+             if not p.name.startswith("google")] + \
+            list((SITE / "articles").glob("*.html"))
+    missing = [p.name for p in pages if "/navfix.js" not in p.read_text()]
+    if not missing:
+        result.ok(f"all {len(pages)} pages load navfix.js (header search)")
+    else:
+        result.fail("search coverage", f"{len(missing)} pages lack navfix.js: {missing[:3]}")
+    try:
+        index = _json.loads((SITE / "search-index.json").read_text())["articles"]
+    except Exception as e:
+        result.fail("search-index.json", str(e))
+        return
+    articles = {f.stem for f in (SITE / "articles").glob("*.html")}
+    indexed = {a["u"].rsplit("/", 1)[-1] for a in index}
+    if indexed == articles and all(a["t"] and a["d"] for a in index):
+        result.ok(f"search-index.json: all {len(index)} articles, titled + dated")
+    else:
+        result.fail("search index sync",
+                    f"indexed={len(indexed)} articles={len(articles)} "
+                    f"missing={sorted(articles - indexed)[:3]}")
+    # Sample queries must find stories (same AND-of-terms logic as search.js)
+    def _norm(s):
+        return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ",
+                      (s or "").lower().replace("-", " "))).strip()
+    for q in ("H-1B", "recall", "Dallas"):
+        terms = _norm(q).split()
+        hits = [a for a in index
+                if all(t in _norm(a["t"] + " " + a["c"] + " " + a["k"])
+                       for t in terms)]
+        if hits:
+            result.ok(f"search '{q}': {len(hits)} results")
+        else:
+            result.fail(f"search '{q}'", "no results")
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -257,6 +302,7 @@ def main():
     test_mobile_css()
     test_reel_embeds()
     test_no_duplicate_articles()
+    test_search()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
