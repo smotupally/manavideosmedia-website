@@ -421,6 +421,39 @@ def test_no_broken_internal_links():
         result.ok(f"search-index: all {len(items)} entries resolve")
 
 
+
+def test_custom_404():
+    """Test 14: branded 404.html — absolute paths, search, latest, sync wiring"""
+    print("\n[14] Custom 404 Page")
+    import json as _json
+    page = (SITE / "404.html").read_text() if (SITE / "404.html").exists() else ""
+    m = re.search(r"LATEST-404:START -->(.*?)<!-- LATEST-404:END", page, re.S)
+    latest = re.findall(r'href="(/articles/[^"]+)"', m.group(1)) if m else []
+    idx = _json.loads((SITE / "search-index.json").read_text())["articles"]
+    newest = max(e["d"] for e in idx)
+    checks = [
+        (bool(page), "404.html exists at root (Cloudflare Pages serves it with 404 status)"),
+        ('name="robots" content="noindex"' in page, "404 is noindex"),
+        ('href="/styles.css?v=' in page and 'src="/navfix.js"' in page,
+         "absolute asset paths (404 serves at any URL depth)"),
+        ('class="mainnav"' in page and 'href="/today"' in page and 'href="/stories"' in page,
+         "header/nav with Home/Today/Stories links"),
+        ('action="/" method="get"' in page and 'name="q"' in page,
+         "search prompt deep-links to header search (?q=)"),
+        (len(latest) == 5, f"latest stories list has 5 entries ({len(latest)})"),
+        (bool(latest) and all((SITE / (u.lstrip("/") + ".html")).exists() for u in latest),
+         "latest story links resolve to articles"),
+        (newest in (m.group(1) if m else ""), f"latest list is current (newest date {newest})"),
+        ('"404.html"' in (SITE / "sync.py").read_text()
+         and "update_404_latest" in (SITE / "sync.py").read_text(),
+         "sync.py refreshes 404 latest list and pushes 404.html"),
+        ("Page Not Found" in (SITE / "lang.js").read_text()
+         and ".not-found" in (SITE / "lang.js").read_text(),
+         "Telugu toggle covers 404 chrome"),
+    ]
+    for ok, label in checks:
+        result.ok(label) if ok else result.fail("custom 404", label)
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -439,6 +472,7 @@ def main():
     test_matrimony()
     test_security_headers()
     test_no_broken_internal_links()
+    test_custom_404()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

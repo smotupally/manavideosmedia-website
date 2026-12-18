@@ -1801,6 +1801,46 @@ def build_search_index():
     print(f"Search index rebuilt: {len(entries)} articles")
     return True
 
+def update_404_latest():
+    """Refresh the Latest Stories list on 404.html (2026-12-18).
+
+    Cloudflare Pages serves /404.html (with a real 404 status) for any
+    unknown URL. The list between the LATEST-404 markers is rebuilt
+    from search-index.json on every sync so it never goes stale.
+    Returns True only when the block actually changed.
+    """
+    page_file = SITE / "404.html"
+    index_file = SITE / "search-index.json"
+    if not page_file.exists() or not index_file.exists():
+        return False
+    try:
+        entries = json.loads(index_file.read_text()).get("articles", [])
+    except (ValueError, AttributeError):
+        return False
+    # Newest date first; within a day the evening roundup outranks the
+    # morning one (index order is date + title, which reverses them).
+    entries = sorted(
+        entries,
+        key=lambda e: (e.get("d", ""), 1 if "(Evening)" in e.get("t", "") else 0),
+        reverse=True)[:5]
+    items = "\n".join(
+        f' <li><a href="{esc(e["u"])}"><span class="t">{esc(e["t"])}</span>'
+        f'<span class="d">{esc(e.get("d", ""))}</span></a></li>'
+        for e in entries)
+    page = page_file.read_text()
+    new_page, n = re.subn(
+        r"(<!-- LATEST-404:START -->).*?(<!-- LATEST-404:END -->)",
+        lambda m: f"{m.group(1)}\n{items}\n {m.group(2)}",
+        page, flags=re.S)
+    if not n:
+        print("404: LATEST-404 markers missing, latest list not refreshed")
+        return False
+    if new_page == page:
+        return False
+    page_file.write_text(new_page)
+    print(f"404 latest stories refreshed: {len(entries)} stories")
+    return True
+
 def push_to_github(new_articles=None):
     """Push only changed files to GitHub."""
     files = []
@@ -1809,7 +1849,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "matrimony.html", "_headers"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "matrimony.html", "_headers", "404.html"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
@@ -1988,6 +2028,9 @@ def main():
     # so the header search always covers the newest article. Only counts
     # as a change when the payload actually differs (see function).
     search_changed = build_search_index()
+    # 404 LATEST (2026-12-18): keep the branded 404 page's Latest
+    # Stories list current from the just-rebuilt search index.
+    notfound_changed = update_404_latest()
     if push_list:
         # Push from the site dir (sync.py writes directly to SITE)
         if push_to_github(push_list):
@@ -1999,13 +2042,13 @@ def main():
                   + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
-    elif today_changed or search_changed:
-        # Nothing new to publish, but the Today page and/or the search
-        # index changed — push them (and the sitemap entry) on their own.
+    elif today_changed or search_changed or notfound_changed:
+        # Nothing new to publish, but the Today page, search index
+        # and/or 404 latest list changed — push them on their own.
         if push_to_github():
-            print("SYNC: today page / search index updated and pushed")
+            print("SYNC: today page / search index / 404 updated and pushed")
         else:
-            print("SYNC: today/search push failed (will retry next run)")
+            print("SYNC: today/search/404 push failed (will retry next run)")
         if verified:
             save_state(state)
     else:

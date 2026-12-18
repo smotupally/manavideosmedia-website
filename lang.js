@@ -142,6 +142,10 @@
       'చదువు, కుటుంబం, ఎక్కడ స్థిరపడ్డారు, మీకు ఏది ముఖ్యం — మంచి సంబంధం చూడటానికి సహాయపడేది ఏదైనా రాయండి.',
     'I agree that Mana Videos Media may contact me about matches and share my details with a suitable family only after asking me first.':
       'సంబంధాల గురించి మన వీడియోస్ మీడియా నన్ను సంప్రదించవచ్చని, నా వివరాలు సరిపోయే కుటుంబానికి నన్ను ముందు అడిగాకే ఇవ్వాలని నేను ఒప్పుకుంటున్నాను.',
+    'Page Not Found': 'పేజీ దొరకలేదు',
+    'Sorry, this page has moved or no longer exists. Try searching for the story, or head to today’s news.':
+      'క్షమించండి, ఈ పేజీ మారిపోయింది లేదా ఇప్పుడు లేదు. వార్తను వెతికి చూడండి, లేదా ఈరోజు వార్తలు చదవండి.',
+    'Go to Home': 'హోమ్‌కు వెళ్లండి', 'Today’s News': 'ఈరోజు వార్తలు',
     'Submitting opens your email app with the details filled in — nothing is sent until you press send there. Your information is completely private. We never spam.':
       'పంపితే మీ వివరాలతో మీ ఇమెయిల్ యాప్ తెరుచుకుంటుంది — అక్కడ పంపే బటన్ నొక్కేవరకు ఏదీ వెళ్లదు. మీ సమాచారం పూర్తిగా మీదే. మేము స్పామ్ చేయం.',
   };
@@ -172,7 +176,7 @@
      and known-label buttons are handled by exact-text match below. */
   var SCOPE = 'header,.topbar,.mainnav,footer,.kicker,.mv-search-panel,.mv-search-btn,' +
     '#mv-install,.section-head,.more,.share-label,.share-btn,.ticker-label,' +
-    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section';
+    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found';
   var originals = new WeakMap();
 
   function translateNode(node) {
