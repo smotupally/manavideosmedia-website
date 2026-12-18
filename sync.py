@@ -618,112 +618,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   }});
 }})();
 </script>
-<script>
-(function () {{
-  var teDays = ['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
-  var now = new Date();
-  var opts = {{ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }};
-  var dateStr = now.toLocaleDateString('en-US', opts) + ' | ' + teDays[now.getDay()];
-  document.querySelectorAll('.topbar .date').forEach(function (el) {{
-    el.textContent = dateStr;
-  }});
-}})();
-</script>
-<script>
-// Dropdown: hover on desktop, tap on mobile
-(function() {{
-  var isMobile = function() {{ return window.innerWidth <= 768 || window.matchMedia('(hover: none)').matches; }};
-  
-  document.querySelectorAll('.has-dropdown').forEach(function(item) {{
-    var dropdown = item.querySelector('.dropdown');
-    var link = item.querySelector(':scope > a');
-    if (!dropdown || !link) return;
-    
-    // Make it clear this is tappable
-    link.style.cursor = 'pointer';
-    link.setAttribute('aria-haspopup', 'true');
-    
-    // Desktop hover
-    var hideTimer = null;
-    function showDropdown() {{
-      if (!isMobile()) {{
-        clearTimeout(hideTimer);
-        var rect = item.getBoundingClientRect();
-        dropdown.style.position = 'fixed';
-        dropdown.style.top = rect.bottom + 'px';
-        dropdown.style.left = rect.left + 'px';
-        dropdown.style.display = 'block';
-      }}
-    }}
-    function hideDropdown() {{
-      if (!isMobile()) {{
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(function() {{ dropdown.style.display = 'none'; }}, 200);
-      }}
-    }}
-    item.addEventListener('mouseenter', showDropdown);
-    item.addEventListener('mouseleave', hideDropdown);
-    
-    // Mobile: tap toggles (use touchstart for instant iOS response + click fallback)
-    var lastTouchToggle = 0;
-    function toggleDropdown(e) {{
-      if (!isMobile()) return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.type === 'click' && Date.now() - lastTouchToggle < 700) return;
-      if (e.type === 'touchstart') lastTouchToggle = Date.now();
-      
-      var isOpen = dropdown.classList.contains('mobile-open');
-      document.querySelectorAll('.has-dropdown .dropdown').forEach(function(d) {{
-        d.style.removeProperty('display');
-        d.classList.remove('mobile-open');
-      }});
-      if (!isOpen) {{
-        // Mobile/tablet: fixed overlay panel under the item, clamped so
-        // the 220px panel never overflows the right edge of the screen.
-        // position:fixed (not absolute) is required: .navlinks is a
-        // horizontal scroll box (overflow-x:auto), which clips an
-        // absolutely-positioned panel below the nav to invisibility.
-        var liRect = item.getBoundingClientRect();
-        var panelLeft = Math.max(8, Math.min(liRect.left, window.innerWidth - 236));
-        dropdown.style.position = 'fixed';
-        dropdown.style.top = liRect.bottom + 'px';
-        dropdown.style.left = panelLeft + 'px';
-        dropdown.style.setProperty('display', 'block', 'important');
-        dropdown.classList.add('mobile-open');
-      }}
-    }}
-    link.addEventListener('touchstart', toggleDropdown, {{passive: false}});
-    link.addEventListener('click', toggleDropdown);
-  }});
-  
-  // Close on tap elsewhere
-  document.addEventListener('touchstart', function(e) {{
-    if (isMobile() && !e.target.closest('.has-dropdown')) {{
-      document.querySelectorAll('.has-dropdown .dropdown').forEach(function(d) {{
-        d.style.removeProperty('display');
-        d.classList.remove('mobile-open');
-      }});
-    }}
-  }}, {{passive: true}});
-  document.addEventListener('click', function(e) {{
-    if (isMobile() && !e.target.closest('.has-dropdown')) {{
-      document.querySelectorAll('.has-dropdown .dropdown').forEach(function(d) {{
-        d.style.removeProperty('display');
-        d.classList.remove('mobile-open');
-      }});
-    }}
-  }});
-}})();
-</script>
 
-<script>
-// Mobile menu: tapping the open menu's label again closes it.
-(function(){{document.querySelectorAll('.mnav-label').forEach(function(l){{l.addEventListener('click',function(e){{var i=document.getElementById(l.getAttribute('for'));if(i&&i.checked){{e.preventDefault();i.checked=false;}}}});}});}})();
-</script>
-<script>
-if ('serviceWorker' in navigator) {{ window.addEventListener('load', function () {{ navigator.serviceWorker.register('/sw.js').catch(function () {{}}); }}); }}
-</script>
 <script src="/navfix.js" defer></script>
 <script src="/install.js" defer></script>
 </body>
@@ -1475,17 +1370,6 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <div class="copy">© 2026 Mana Videos Media • manavideosmedia.com • All rights reserved.</div>
  </div>
 </footer>
-<script>
-(function () {
-  var teDays = ['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
-  var now = new Date();
-  var opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-  var dateStr = now.toLocaleDateString('en-US', opts) + ' | ' + teDays[now.getDay()];
-  document.querySelectorAll('.topbar .date').forEach(function (el) {
-    el.textContent = dateStr;
-  });
-})();
-</script>
 
 <div class="bottom-ticker" id="news-ticker">
  <span class="ticker-label">LATEST</span>
@@ -1493,13 +1377,6 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <button class="ticker-close" onclick="document.getElementById('news-ticker').style.display='none'">✕</button>
 </div>
 
-<script>
-// Mobile menu: tapping the open menu's label again closes it.
-(function(){document.querySelectorAll('.mnav-label').forEach(function(l){l.addEventListener('click',function(e){var i=document.getElementById(l.getAttribute('for'));if(i&&i.checked){e.preventDefault();i.checked=false;}});});})();
-</script>
-<script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
-</script>
 %%EMBED_SCRIPT%%
 <script src="/navfix.js" defer></script>
 <script src="/install.js" defer></script>
@@ -1895,7 +1772,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "matrimony.html", "_headers", "404.html"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "chrome.js", "llms.txt", "matrimony.html", "_headers", "404.html"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})

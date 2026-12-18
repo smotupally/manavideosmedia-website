@@ -206,7 +206,8 @@ def test_mobile_css():
         result.ok("Stylesheet link is versioned (forces fresh CSS on phones)")
     else:
         result.fail("Stylesheet versioning", "index.html links styles.css without a ?v= version")
-    if ('.dropdown.mobile-open' in styles_css and 'mobile-open' in index_html
+    chrome_js = (SITE / "chrome.js").read_text(encoding="utf-8") if (SITE / "chrome.js").exists() else ""
+    if ('.dropdown.mobile-open' in styles_css and 'mobile-open' in chrome_js
             and 'position: static !important' not in index_html):
         result.ok("Nav dropdown has mobile CSS")
     else:
@@ -621,6 +622,33 @@ def test_saved_bookmarks():
         result.ok(label) if good else result.fail("saved bookmarks", label)
 
 
+def test_consolidated_chrome():
+    """Test 22: duplicate inline scripts consolidated into chrome.js"""
+    print("\n[22] Consolidated Chrome (chrome.js, SW shell, llms.txt)")
+    chrome = (SITE / "chrome.js").read_text(encoding="utf-8") if (SITE / "chrome.js").exists() else ""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    sw = (SITE / "sw.js").read_text(encoding="utf-8")
+    llms = (SITE / "llms.txt").read_text(encoding="utf-8")
+    root = [p for p in SITE.glob("*.html") if not p.name.startswith("google")]
+    dupes = [p.name for p in root if any(m in p.read_text(encoding="utf-8")
+             for m in ("var teDays", "function startTicker", "Dropdown: hover"))]
+    checks = [
+        ("chrome.js?v=" in nav, "navfix loads chrome.js on every page"),
+        (all(m in chrome for m in ("teDays", "startTicker", "has-dropdown", "read-progress", "serviceWorker")),
+         "chrome.js carries date/ticker/dropdown/progress/SW"),
+        ("back-to-top" not in chrome, "no dead inline back-to-top in chrome.js (top.js owns it)"),
+        ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
+        (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
+        ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
+        ("mvm-shell-v2" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+         "SW shell refreshed (cache v2, current CSS/JS)"),
+        ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("consolidated chrome", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -647,6 +675,7 @@ def main():
     test_reading_time_share()
     test_print_stylesheet()
     test_saved_bookmarks()
+    test_consolidated_chrome()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

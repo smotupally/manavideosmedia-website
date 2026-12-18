@@ -1,13 +1,24 @@
-// Mana Videos Media service worker (2026-11-28).
+// Mana Videos Media service worker (shell refreshed 2026-12-18).
 // Minimal and safe: cache-first (with background refresh) for the static
 // shell, network-first with cache fallback for pages. Cross-origin
 // requests — Instagram embeds, Google Fonts, analytics — are never
 // intercepted, and nothing here touches the hourly sync.
-var CACHE = 'mvm-shell-v1';
+var CACHE = 'mvm-shell-v2';
 var SHELL = [
   '/',
   '/index.html',
-  '/styles.css?v=20261128a',
+  '/styles.css?v=20261129a',
+  '/navfix.js',
+  '/chrome.js?v=20261218a',
+  '/a11y.js?v=20261218a',
+  '/lang.js?v=20261218f',
+  '/search.js?v=20261218b',
+  '/related.js?v=20261218a',
+  '/top.js?v=20261218a',
+  '/share.js?v=20261218a',
+  '/print.js?v=20261218a',
+  '/saved.js?v=20261218a',
+  '/install.js',
   '/manifest.json',
   '/apple-touch-icon.png'
 ];
@@ -35,7 +46,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // embeds/fonts/analytics pass through
   var isShell = url.pathname === '/' || url.pathname === '/index.html' ||
-    url.pathname.indexOf('/styles.css') === 0;
+    /\.(css|js)$/.test(url.pathname);
   if (isShell) {
     // Cache-first, refreshed in the background for the next visit.
     e.respondWith(caches.match(req).then(function (hit) {
