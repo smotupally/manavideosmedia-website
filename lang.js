@@ -29,7 +29,8 @@
     'Follow on Instagram': 'ఇన్‌స్టాగ్రామ్‌లో ఫాలో అవ్వండి',
     'Explore Channels': 'చానళ్లు చూడండి', 'Get in Touch': 'మమ్మల్ని సంప్రదించండి',
     'Meet all our channels →': 'మన చానళ్లన్నీ చూడండి →',
-    'Reach out →': 'మాట్లాడండి →', 'Related Stories': 'ఇంకా వార్తలు',
+    'Reach out →': 'మాట్లాడండి →', 'Related Stories': 'ఇంకా వార్తలు', 'Saved Stories': 'సేవ్ చేసిన వార్తలు',
+    'Browse all stories →': 'అన్ని వార్తలు చూడండి →',
     'Share this story:': 'ఈ వార్తను షేర్ చేయండి:', 'Copy Link': 'లింక్ కాపీ చేయండి',
     'All': 'అన్నీ', 'Filter by date:': 'తేదీ ప్రకారం చూడండి:',
     'About Mana Videos Media': 'మన వీడియోస్ మీడియా గురించి',
@@ -177,7 +178,7 @@
      and known-label buttons are handled by exact-text match below. */
   var SCOPE = 'header,.topbar,.mainnav,footer,.kicker,.mv-search-panel,.mv-search-btn,' +
     '#mv-install,.section-head,.more,.share-label,.share-btn,.ticker-label,' +
-    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found';
+    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found,.saved-page';
   var originals = new WeakMap();
 
   function translateNode(node) {

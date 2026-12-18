@@ -597,6 +597,30 @@ def test_print_stylesheet():
         result.ok(label) if good else result.fail("print stylesheet", label)
 
 
+def test_saved_bookmarks():
+    """Test 21: save/bookmark articles — button, header link, saved page"""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    sv = (SITE / "saved.js").read_text(encoding="utf-8") if (SITE / "saved.js").exists() else ""
+    page = (SITE / "saved.html").read_text(encoding="utf-8") if (SITE / "saved.html").exists() else ""
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    lang = (SITE / "lang.js").read_text(encoding="utf-8")
+    checks = [
+        ("saved.js?v=" in nav, "navfix loads saved.js on every page"),
+        ("mvSaved" in sv and "localStorage" in sv, "saved list in localStorage, no account"),
+        (".share-buttons" in sv and "articleButtons" in sv, "bookmark button in article share rows"),
+        ("cardButtons" in sv and ".card" in sv, "bookmark button on story cards"),
+        ("mv-saved-link" in sv and "mv-saved-count" in sv, "header Saved link with count"),
+        ("aria-pressed" in sv and "min-height:44px" in sv, "44px toggle with aria-pressed"),
+        ("mv-saved-remove" in sv and "mv-saved-clear" in sv, "remove + clear-all on saved page"),
+        ("సేవ్" in sv, "Telugu save labels"),
+        ('id="mv-saved-list"' in page and "Saved Stories" in page, "saved page renders list host"),
+        ('"saved.js"' in sync and '"saved.html"' in sync, "sync.py pushes saved.js + saved.html"),
+        ("Saved Stories" in lang, "Telugu dictionary covers saved page"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("saved bookmarks", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -622,6 +646,7 @@ def main():
     test_back_to_top()
     test_reading_time_share()
     test_print_stylesheet()
+    test_saved_bookmarks()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
