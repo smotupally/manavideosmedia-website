@@ -536,6 +536,25 @@ def test_related_stories():
         result.ok(label) if good else result.fail("related stories", label)
 
 
+def test_back_to_top():
+    """Test 18: back-to-top button — shared top.js on every page"""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    top = (SITE / "top.js").read_text(encoding="utf-8") if (SITE / "top.js").exists() else ""
+    lang = (SITE / "lang.js").read_text(encoding="utf-8")
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    checks = [
+        ("top.js?v=" in nav, "navfix loads top.js on every page"),
+        ("mv-back-to-top" in top and "scrollY > 600" in top, "button appears after scroll"),
+        ("width:48px" in top and "height:48px" in top, "48px tap target (>=44px)"),
+        ("prefers-reduced-motion" in top and "behavior: reduced ? 'auto' : 'smooth'" in top,
+         "smooth scroll, reduced-motion respected"),
+        ("'Back to top':" in lang and "పైకి వెళ్లండి" in top, "aria-label EN/Telugu"),
+        ('"top.js"' in sync, "sync.py pushes top.js"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("back to top", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -558,6 +577,7 @@ def main():
     test_accessibility()
     test_structured_data()
     test_related_stories()
+    test_back_to_top()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

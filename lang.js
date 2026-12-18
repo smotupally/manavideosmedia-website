@@ -158,7 +158,8 @@
     'e.g. Software Engineer': 'ఉదా. సాఫ్ట్‌వేర్ ఇంజనీర్',
     "Tell us about yourself and what you're looking for...": 'మీ గురించి, మీకు కావాల్సిన సంబంధం గురించి చెప్పండి...'
   };
-  var ARIA = { 'Search all stories': 'అన్ని వార్తలు వెతకండి', 'Close': 'మూసివేయండి' };
+  var ARIA = { 'Search all stories': 'అన్ని వార్తలు వెతకండి', 'Close': 'మూసివేయండి',
+    'Back to top': 'పైకి వెళ్లండి' };
 
   var lang = 'en';
   try { if (localStorage.getItem('mvLang') === 'te') lang = 'te'; } catch (e) {}
