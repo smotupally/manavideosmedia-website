@@ -136,6 +136,18 @@ def slugify(text):
     s = re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
     return s[:60]
 
+def _norm_headline(text):
+    """Full-headline identity key (2026-12-18 slug-collision fix).
+
+    Retry-safety must compare the WHOLE headline, never the 60-char
+    truncated slug: different headlines sharing a 60-char prefix
+    (China quake toll 39 vs toll 61) slugify identically, so the old
+    slug comparison silently skipped the newer post as a 'duplicate'
+    and it never got an article. Alphanumeric-only, entity-decoded.
+    """
+    import html as _html
+    return re.sub(r'[^a-z0-9]+', '', _html.unescape(text).lower())
+
 def parse_reel_caption(caption):
     """Extract story bullets from a reel caption. Returns (title_date, stories)."""
     lines = caption.strip().split('\n')
@@ -243,13 +255,19 @@ def get_reel_url(run_dir):
     return None
 
 def get_post_url(post_dir):
-    pr = post_dir / "publish_result.txt"
-    if pr.exists():
-        text = pr.read_text()
-        m = re.search(r'https://www\.instagram\.com/p/[\w-]+/?', text)
-        if m:
-            return m.group(0)
-    # Try memory log or caption for URL
+    # publish_result.txt is the canonical marker, but the daily-post job
+    # stopped writing it on 2026-12-11 (Dec 11-15 statics were live on
+    # Instagram yet silently skipped here). Fall back to the other
+    # publish-evidence files that job does write: publish_manifest.json
+    # (state live + url) and verify_raw.txt (post-publish verification
+    # fetch containing the live post URL).
+    for name in ("publish_result.txt", "publish_manifest.json", "verify_raw.txt"):
+        pr = post_dir / name
+        if pr.exists():
+            text = pr.read_text(errors="ignore")
+            m = re.search(r'https://www\.instagram\.com/p/[\w-]+/?', text)
+            if m:
+                return m.group(0)
     return None
 
 
@@ -772,7 +790,7 @@ def sync_posts(state):
             except Exception:
                 continue
             m1 = re.search(r'<h1[^>]*>(.*?)</h1>', atext, re.DOTALL)
-            if m1 and slugify(re.sub(r'<[^>]+>', '', m1.group(1)).strip()) == slug:
+            if m1 and _norm_headline(re.sub(r'<[^>]+>', '', m1.group(1))) == _norm_headline(headline):
                 existing_article = af.name
                 break
         if existing_article:
@@ -780,9 +798,14 @@ def sync_posts(state):
                 state["synced_posts"].append(post_id)
             print(f"Post {post_id}: article already exists as {existing_article}, skipping")
             continue
-        # Avoid overwriting an existing article with the same headline
+        # Slug collision with a DIFFERENT headline (same 60-char prefix):
+        # mint a unique slug from the post folder id, never overwrite.
         if (ARTICLES_DIR / f"{slug}.html").exists():
             slug = f"{slug}-{post_id}"
+            _n = 2
+            while (ARTICLES_DIR / f"{slug}.html").exists():
+                slug = f"{slug}-{_n}"
+                _n += 1
         category = classify(caption)
         # Multi-tag (2026-11-28): primary category first, then every other
         # category the caption's keyword rules match.
@@ -1217,14 +1240,14 @@ def _today_post_slot(date_iso):
         headline = re.sub(r'[^\w\s\-–—.,!?\'"()]', '', headline).strip()
     slot = {"ig_url": ig_url, "headline": headline, "href": None, "img_src": None}
     if headline:
-        want = slugify(headline)
+        want = _norm_headline(headline)
         for af in ARTICLES_DIR.glob("*.html"):
             try:
                 text = af.read_text()
             except Exception:
                 continue
             m1 = re.search(r'<h1[^>]*>(.*?)</h1>', text, re.DOTALL)
-            if m1 and slugify(re.sub(r'<[^>]+>', '', m1.group(1)).strip()) == want:
+            if m1 and _norm_headline(re.sub(r'<[^>]+>', '', m1.group(1))) == want:
                 slot["href"] = f"articles/{af.name}"
                 slot["headline"] = re.sub(r'<[^>]+>', '', m1.group(1)).strip()
                 mi = re.search(r'<div class="article-image"><img src="([^"]+)"', text)
@@ -1759,7 +1782,7 @@ def sanity_check():
     # dates); card dates parse both formats (roundups MM/DD/YYYY, statics
     # YYYY-MM-DD) — see update_listings.
     stories_html = (SITE / "stories.html").read_text()
-    story_links = set(re.findall(r'articles/([a-z0-9\-]+\.html)', stories_html))
+    story_links = set(re.findall(r'articles/([a-z0-9_\-]+\.html)', stories_html))
     missing_stories = articles - story_links
     broken_stories = story_links - articles
     if missing_stories:
@@ -1779,7 +1802,7 @@ def sanity_check():
             oldest = min(_cdates) if _cdates else _dt2.min
             _arch = (SITE / "archive.html").read_text()
             _adates = dict((s, _dt2.strptime(d, '%Y-%m-%d')) for d, s in
-                           re.findall(r'<span class="archive-date">(\d{4}-\d{2}-\d{2})</span>\s*<a href="articles/([a-z0-9\-]+\.html)"', _arch))
+                           re.findall(r'<span class="archive-date">(\d{4}-\d{2}-\d{2})</span>\s*<a href="articles/([a-z0-9_\-]+\.html)"', _arch))
             newer_missing = [f for f in sorted(missing_stories)
                              if f in _adates and _adates[f] > oldest]
             if newer_missing:
@@ -1789,7 +1812,7 @@ def sanity_check():
     
     # Check archive.html
     archive_html = (SITE / "archive.html").read_text()
-    archive_links = set(re.findall(r'articles/([a-z0-9\-]+\.html)', archive_html))
+    archive_links = set(re.findall(r'articles/([a-z0-9_\-]+\.html)', archive_html))
     missing_archive = articles - archive_links
     if missing_archive:
         issues.append(f"{len(missing_archive)} articles missing from archive.html")
@@ -1801,7 +1824,7 @@ def sanity_check():
     index_html = (SITE / "index.html").read_text()
     # Get first 6 story slugs from stories.html (in order)
     story_order = []
-    for m in re.finditer(r'articles/([a-z0-9\-]+\.html)', stories_html):
+    for m in re.finditer(r'articles/([a-z0-9_\-]+\.html)', stories_html):
         slug = m.group(1)
         if slug not in story_order:
             story_order.append(slug)
@@ -1844,9 +1867,9 @@ def sanity_check():
     if fixed:
         index_html = (SITE / "index.html").read_text()
         archive_html = (SITE / "archive.html").read_text()
-        archive_links = set(re.findall(r'articles/([a-z0-9\-]+\.html)', archive_html))
+        archive_links = set(re.findall(r'articles/([a-z0-9_\-]+\.html)', archive_html))
         _order = []
-        for m in re.finditer(r'articles/([a-z0-9\-]+\.html)', stories_html):
+        for m in re.finditer(r'articles/([a-z0-9_\-]+\.html)', stories_html):
             if m.group(1) not in _order:
                 _order.append(m.group(1))
         _top6_ok = all(s in index_html for s in _order[:6])

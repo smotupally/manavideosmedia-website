@@ -104,10 +104,10 @@ def test_content_sync():
     articles = set(f.name for f in (SITE/"articles").glob("*.html"))
     
     stories_html = (SITE/"stories.html").read_text()
-    story_links = set(re.findall(r'articles/([a-z0-9\-\.]+\.html)', stories_html))
+    story_links = set(re.findall(r'articles/([a-z0-9_\-\.]+\.html)', stories_html))
     
     archive_html = (SITE/"archive.html").read_text()
-    archive_links = set(re.findall(r'articles/([a-z0-9\-\.]+\.html)', archive_html))
+    archive_links = set(re.findall(r'articles/([a-z0-9_\-\.]+\.html)', archive_html))
     
     # 2026-11-27 design: stories.html carries only the newest 48 cards;
     # archive.html is the complete index (checked just below).
@@ -116,6 +116,31 @@ def test_content_sync():
         result.ok(f"stories.html: {len(story_links)} newest cards (cap 48), 0 broken")
     else:
         result.fail("stories.html sync", f"cards={len(story_links)}, broken={len(extra)}")
+
+    # Recency (2026-11-27): the cap must hold the TRUE newest 48. The old
+    # sort parsed only MM/DD/YYYY (roundups), so static posts (YYYY-MM-DD)
+    # sank to datetime.min and were silently dropped — 48/48 cards were
+    # roundups. Fail if any article newer than the oldest shown card is absent.
+    from datetime import datetime as _dt
+    def _card_date(card):
+        m = re.search(r'<div class="meta"><span>([^<]+)</span>', card)
+        ds = m.group(1).strip() if m else ""
+        for fmt in ('%m/%d/%Y', '%Y-%m-%d'):
+            try: return _dt.strptime(ds, fmt)
+            except: pass
+        return _dt.min
+    _cards = re.findall(r'<article class="card"[^>]*>.*?</article>', stories_html, re.DOTALL)
+    _cdates = [_card_date(c) for c in _cards]
+    if _cards and _cdates:
+        _oldest = min(_cdates)
+        _adates = dict((s, _dt.strptime(d, '%Y-%m-%d')) for d, s in
+                       re.findall(r'<span class="archive-date">(\d{4}-\d{2}-\d{2})</span>\s*<a href="articles/([a-z0-9_\-\.]+\.html)"', archive_html))
+        _newer_missing = [f for f in sorted(articles - story_links)
+                          if f in _adates and _adates[f] > _oldest]
+        if _newer_missing:
+            result.fail("stories.html recency", f"{len(_newer_missing)} newer articles missing: {_newer_missing[:3]} (oldest shown {_oldest.date()})")
+        else:
+            result.ok(f"stories.html recency: all articles newer than oldest shown card ({_oldest.date()}) present")
     
     if articles == archive_links:
         result.ok(f"archive.html: {len(articles)} articles")
@@ -128,7 +153,7 @@ def test_homepage_latest():
     print("\n[4] Homepage Latest Stories")
     stories_html = (SITE/"stories.html").read_text()
     story_order = []
-    for m in re.finditer(r'articles/([a-z0-9\-\.]+\.html)', stories_html):
+    for m in re.finditer(r'articles/([a-z0-9_\-\.]+\.html)', stories_html):
         if m.group(1) not in story_order:
             story_order.append(m.group(1))
     
@@ -139,7 +164,7 @@ def test_homepage_latest():
         result.fail("Homepage", "Latest Stories section not found")
         return
     ls_section = index_html[ls_start:ls_start+60000]  # cards carry inline thumbs (~7 KB each) since 2026-11-27
-    homepage_links = re.findall(r'articles/([a-z0-9\-\.]+\.html)', ls_section)
+    homepage_links = re.findall(r'articles/([a-z0-9_\-\.]+\.html)', ls_section)
     
     # Top 3 from stories should be in homepage Latest Stories
     for slug in story_order[:3]:
