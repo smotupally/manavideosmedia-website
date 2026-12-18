@@ -289,6 +289,25 @@ def test_search():
         else:
             result.fail(f"search '{q}'", "no results")
 
+def test_language_toggle():
+    """Test 10: EN | Telugu UI toggle wired on every page via navfix.js"""
+    print("\n[10] Telugu UI Toggle (lang.js via navfix.js)")
+    navfix = (SITE / "navfix.js").read_text()
+    lang = SITE / "lang.js"
+    if "/lang.js?v=" in navfix and lang.exists():
+        result.ok("navfix.js loads versioned lang.js")
+    else:
+        result.fail("lang loader", "navfix.js does not load /lang.js?v=...")
+        return
+    src = lang.read_text()
+    for needle, label in [("mvLang", "persists choice in localStorage"),
+                          ("తెలుగు", "Telugu toggle label"),
+                          ("article-body", "article body excluded from translation")]:
+        if needle in src:
+            result.ok(label)
+        else:
+            result.fail("lang.js", f"missing {label}")
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -303,6 +322,7 @@ def main():
     test_reel_embeds()
     test_no_duplicate_articles()
     test_search()
+    test_language_toggle()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
