@@ -353,6 +353,68 @@ def test_security_headers():
         result.ok(label) if ok else result.fail("security headers", label)
 
 
+def test_no_broken_internal_links():
+    """Test 13: every internal href/src, sitemap, RSS and search-index URL resolves"""
+    print("\n[13] Broken-Link Audit (internal links/assets/sitemap/rss/search)")
+    import html as _html, json as _json, urllib.parse as _up
+    files = {str(f.relative_to(SITE)) for f in SITE.rglob("*") if f.is_file() and "__pycache__" not in str(f)}
+    def exists(path):
+        return (path == "" or path in files or path + ".html" in files
+                or path.rstrip("/") + "/index.html" in files)
+    pages = [f.name for f in SITE.glob("*.html")] + [f"articles/{f.name}" for f in (SITE / "articles").glob("*.html")]
+    attr = re.compile(r"""(?:href|src|action|poster)\s*=\s*["']([^"']*)["']""", re.I)
+    broken, checked = [], 0
+    for page in pages:
+        text = (SITE / page).read_text(errors="ignore")
+        for u in attr.findall(text):
+            u = _html.unescape(u.strip())
+            if not u or u.startswith(("#", "data:", "javascript:", "mailto:", "tel:")):
+                continue
+            if u.startswith(("http://", "https://", "//")):
+                parsed = _up.urlparse(u if not u.startswith("//") else "https:" + u)
+                if parsed.netloc not in ("manavideosmedia.com", "www.manavideosmedia.com", "manavideos.com"):
+                    continue
+                path = _up.unquote(parsed.path).lstrip("/")
+            else:
+                parsed = _up.urlparse(u)
+                path = _up.unquote(parsed.path)
+                if not path:
+                    continue
+                if not path.startswith("/"):
+                    base = str(Path(page).parent)
+                    path = os.path.normpath(os.path.join(base, path)) if base != "." else os.path.normpath(path)
+                else:
+                    path = path.lstrip("/")
+            checked += 1
+            if not exists(path):
+                broken.append(f"{page} -> {u}")
+    if broken:
+        result.fail("broken internal links", "; ".join(broken[:10]))
+    else:
+        result.ok(f"all {checked} internal links/assets resolve ({len(pages)} pages)")
+    for name in ("sitemap.xml", "rss.xml"):
+        urls = re.findall(r"https://manavideosmedia\.com([^<\s\"]*)", (SITE / name).read_text())
+        bad = [u for u in urls if not exists(_up.unquote(u).lstrip("/"))]
+        if bad:
+            result.fail(f"{name} stale entries", "; ".join(bad[:10]))
+        else:
+            result.ok(f"{name}: all {len(urls)} URLs resolve")
+    idx = _json.loads((SITE / "search-index.json").read_text())
+    items = idx if isinstance(idx, list) else idx.get("articles", idx.get("items", []))
+    bad = []
+    for it in items:
+        u = it.get("url") or it.get("href") or it.get("slug", "")
+        path = _up.urlparse(u).path.lstrip("/") if "://" in u else u.lstrip("/")
+        if path and not path.startswith("articles/"):
+            path = "articles/" + path
+        if not exists(path):
+            bad.append(u)
+    if bad:
+        result.fail("search-index stale entries", "; ".join(bad[:10]))
+    else:
+        result.ok(f"search-index: all {len(items)} entries resolve")
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -370,6 +432,7 @@ def main():
     test_language_toggle()
     test_matrimony()
     test_security_headers()
+    test_no_broken_internal_links()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
