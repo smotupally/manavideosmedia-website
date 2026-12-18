@@ -31,6 +31,15 @@
     'Meet all our channels →': 'మన చానళ్లన్నీ చూడండి →',
     'Reach out →': 'మాట్లాడండి →', 'Related Stories': 'ఇంకా వార్తలు', 'Saved Stories': 'సేవ్ చేసిన వార్తలు',
     'Browse all stories →': 'అన్ని వార్తలు చూడండి →',
+    'stories': 'వార్తలు',
+    'H-1B, H-4, green card, PERM and USCIS updates that affect Telugu families in the USA, newest first.':
+      'అమెరికాలోని తెలుగు కుటుంబాలను ప్రభావితం చేసే H-1B, H-4, గ్రీన్ కార్డ్, PERM, USCIS వార్తలు — తాజావి ముందు.',
+    'Events, achievements, safety updates and stories from the Telugu community across America, newest first.':
+      'అమెరికా అంతటా తెలుగువారి కార్యక్రమాలు, విజయాలు, భద్రతా వార్తలు — తాజావి ముందు.',
+    'Congress, elections, bills and policy changes that matter to Telugu America, newest first.':
+      'తెలుగు అమెరికాకు ముఖ్యమైన కాంగ్రెస్, ఎన్నికలు, బిల్లులు, విధాన మార్పుల వార్తలు — తాజావి ముందు.',
+    'India-US travel, flights, consular updates and diaspora news for Telugu families, newest first.':
+      'తెలుగు కుటుంబాల కోసం భారత్-అమెరికా ప్రయాణం, విమానాలు, కాన్సులేట్ వార్తలు — తాజావి ముందు.',
     'Share this story:': 'ఈ వార్తను షేర్ చేయండి:', 'Copy Link': 'లింక్ కాపీ చేయండి',
     'All': 'అన్నీ', 'Filter by date:': 'తేదీ ప్రకారం చూడండి:',
     'About Mana Videos Media': 'మన వీడియోస్ మీడియా గురించి',
@@ -178,7 +187,7 @@
      and known-label buttons are handled by exact-text match below. */
   var SCOPE = 'header,.topbar,.mainnav,footer,.kicker,.mv-search-panel,.mv-search-btn,' +
     '#mv-install,.section-head,.more,.share-label,.share-btn,.ticker-label,' +
-    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found,.saved-page';
+    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found,.saved-page,.category-intro,.category-count';
   var originals = new WeakMap();
 
   function translateNode(node) {

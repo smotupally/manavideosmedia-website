@@ -162,5 +162,17 @@
   })();
   }
 
+// Category landing pages (2026-12-18): existing articles still carry
+// stories.html?cat=... nav links; point them at /visa, /community,
+// /politics, /nri-hub without editing 321 article files.
+(function () {
+  var map = { community: '/community', politics: '/politics',
+              nri: '/nri-hub', visa: '/visa' };
+  document.querySelectorAll('a[href*="?cat="]').forEach(function (a) {
+    var m = /[?&]cat=(community|politics|nri|visa)\b/.exec(a.getAttribute('href') || '');
+    if (m) a.setAttribute('href', map[m[1]]);
+  });
+})();
+
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 })();

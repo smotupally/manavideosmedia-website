@@ -649,6 +649,55 @@ def test_consolidated_chrome():
         result.ok(label) if good else result.fail("consolidated chrome", label)
 
 
+def test_category_pages():
+    """Test 23: category landing pages /visa /community /politics /nri-hub"""
+    print("\n[23] Category Landing Pages")
+    import json as _json
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    chrome = (SITE / "chrome.js").read_text(encoding="utf-8")
+    lang = (SITE / "lang.js").read_text(encoding="utf-8")
+    pages = {"visa": "Visa &amp; Immigration", "community": "Community News",
+             "politics": "Politics", "nri-hub": "NRI Hub"}
+    checks = []
+    for slug, label in pages.items():
+        fp = SITE / f"{slug}.html"
+        page = fp.read_text(encoding="utf-8") if fp.exists() else ""
+        checks.append((bool(page) and f"<h1>{label}</h1>" in page,
+                       f"/{slug} exists with category h1"))
+        checks.append((f'rel="canonical" href="https://manavideosmedia.com/{slug}"' in page
+                       and 'name="description"' in page,
+                       f"/{slug} canonical + meta description"))
+        checks.append(('"CollectionPage"' in page and '"ItemList"' in page
+                       and '"BreadcrumbList"' in page,
+                       f"/{slug} CollectionPage/ItemList/Breadcrumb schema"))
+        try:
+            m = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            _json.loads(m.group(1)); schema_ok = True
+        except Exception:
+            schema_ok = False
+        checks.append((schema_ok, f"/{slug} JSON-LD parses"))
+        cards = page.count('class="card"')
+        checks.append((cards >= 10 and 'href="/articles/' in page,
+                       f"/{slug} lists article cards ({cards})"))
+        checks.append((f"<loc>https://manavideosmedia.com/{slug}</loc>" in sitemap,
+                       f"/{slug} in sitemap"))
+        checks.append((f'"{slug}.html"' in sync, f"sync.py pushes {slug}.html"))
+    checks += [
+        ("build_category_pages" in sync and "category_changed = build_category_pages()" in sync,
+         "sync.py regenerates category pages every run"),
+        ("?cat=" in chrome and "'/nri-hub'" in chrome,
+         "chrome.js rewrites legacy ?cat= links on existing articles"),
+        (".category-intro" in lang and "వార్తలు" in lang,
+         "Telugu chrome for category intro/count"),
+        (all(f'href="/{s}"' in (SITE / "index.html").read_text(encoding="utf-8")
+             for s in pages),
+         "homepage nav/footer link to category pages"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("category pages", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -676,6 +725,7 @@ def main():
     test_print_stylesheet()
     test_saved_bookmarks()
     test_consolidated_chrome()
+    test_category_pages()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

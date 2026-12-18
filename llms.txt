@@ -15,6 +15,10 @@ Mana Videos Media (@manavideos_media) is a Telugu news outlet serving the Telugu
 - Today's News: https://manavideosmedia.com/today
 - RSS Feed: https://manavideosmedia.com/rss.xml
 - Search: https://manavideosmedia.com/?q=H-1B
+- Visa & Immigration: https://manavideosmedia.com/visa
+- Community News: https://manavideosmedia.com/community
+- Politics: https://manavideosmedia.com/politics
+- NRI Hub: https://manavideosmedia.com/nri-hub
 
 ## Key Topics
 US immigration policy, H-1B visas, Telugu community news, India-US relations, consular updates, Dallas/Houston/Chicago Telugu events.

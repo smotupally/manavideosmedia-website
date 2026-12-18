@@ -44,6 +44,39 @@ TE_SUBS = {
     "community": "కమ్యూనిటీ వార్తలు",
 }
 
+# Category landing pages (2026-12-18): indexable /visa, /community,
+# /politics, /nri-hub pages (nav/footer used to point at the Stories
+# filter, stories.html?cat=... — not indexable per category).
+# build_category_pages() regenerates them on every sync from the same
+# multi-tag classification update_archive() uses, so membership always
+# matches the Stories/Archive filters.
+CATEGORY_PAGES = {
+    "visa": {
+        "slug": "visa",
+        "title": "Visa & Immigration News for Telugu America",
+        "description": "H-1B, H-4, green card, PERM and USCIS updates that affect Telugu families in the USA — latest visa and immigration news from Mana Videos Media.",
+        "intro": "H-1B, H-4, green card, PERM and USCIS updates that affect Telugu families in the USA, newest first.",
+    },
+    "community": {
+        "slug": "community",
+        "title": "Telugu Community News in the USA",
+        "description": "Telugu community news across America — events, achievements, safety updates and stories from our people, from Mana Videos Media.",
+        "intro": "Events, achievements, safety updates and stories from the Telugu community across America, newest first.",
+    },
+    "politics": {
+        "slug": "politics",
+        "title": "US Politics News for Telugu America",
+        "description": "US politics that matters to Telugu America — Congress, elections, bills and policy changes, explained plainly by Mana Videos Media.",
+        "intro": "Congress, elections, bills and policy changes that matter to Telugu America, newest first.",
+    },
+    "nri": {
+        "slug": "nri-hub",
+        "title": "NRI Hub — India-US News for Telugu Families",
+        "description": "India-US travel, flights, consular updates and diaspora news for Telugu families, from Mana Videos Media.",
+        "intro": "India-US travel, flights, consular updates and diaspora news for Telugu families, newest first.",
+    },
+}
+
 def load_state():
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text())
@@ -520,10 +553,10 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
         <a href="../stories.html">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
           <li><a href="../stories.html">All Stories</a></li>
-          <li><a href="../stories.html?cat=community">Community News</a></li>
-          <li><a href="../stories.html?cat=politics">Politics</a></li>
-          <li><a href="../stories.html?cat=nri">NRI Hub</a></li>
-          <li><a href="../stories.html?cat=visa">Visa &amp; Immigration</a></li>
+          <li><a href="../community.html">Community News</a></li>
+          <li><a href="../politics.html">Politics</a></li>
+          <li><a href="../nri-hub.html">NRI Hub</a></li>
+          <li><a href="../visa.html">Visa &amp; Immigration</a></li>
           <li><a href="../archive.html">Archive</a></li>
         </ul>
       </li>
@@ -539,7 +572,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </div>
-<div class="mnav-panel mnav-panel-news"><a href="../stories.html">All Stories</a><a href="../stories.html?cat=community">Community News</a><a href="../stories.html?cat=politics">Politics</a><a href="../stories.html?cat=nri">NRI Hub</a><a href="../stories.html?cat=visa">Visa &amp; Immigration</a><a href="../archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="../horoscope.html">Horoscope</a><a href="../matrimony.html">Matrimony</a></div></nav>
+<div class="mnav-panel mnav-panel-news"><a href="../stories.html">All Stories</a><a href="../community.html">Community News</a><a href="../politics.html">Politics</a><a href="../nri-hub.html">NRI Hub</a><a href="../visa.html">Visa &amp; Immigration</a><a href="../archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="../horoscope.html">Horoscope</a><a href="../matrimony.html">Matrimony</a></div></nav>
 
 <main>
   <article class="article-page">
@@ -1273,10 +1306,10 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <a href="stories.html">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
  <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
  <li><a href="stories.html">All Stories</a></li>
- <li><a href="stories.html?cat=community">Community News</a></li>
- <li><a href="stories.html?cat=politics">Politics</a></li>
- <li><a href="stories.html?cat=nri">NRI Hub</a></li>
- <li><a href="stories.html?cat=visa">Visa & Immigration</a></li>
+ <li><a href="community.html">Community News</a></li>
+ <li><a href="politics.html">Politics</a></li>
+ <li><a href="nri-hub.html">NRI Hub</a></li>
+ <li><a href="visa.html">Visa & Immigration</a></li>
  <li><a href="archive.html">Archive</a></li>
  </ul>
  </li>
@@ -1292,7 +1325,7 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <li><a href="contact.html">Contact</a></li>
  </ul>
  </div>
-<div class="mnav-panel mnav-panel-news"><a href="stories.html">All Stories</a><a href="stories.html?cat=community">Community News</a><a href="stories.html?cat=politics">Politics</a><a href="stories.html?cat=nri">NRI Hub</a><a href="stories.html?cat=visa">Visa & Immigration</a><a href="archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="horoscope.html">Horoscope</a><a href="matrimony.html">Matrimony</a></div></nav>
+<div class="mnav-panel mnav-panel-news"><a href="stories.html">All Stories</a><a href="community.html">Community News</a><a href="politics.html">Politics</a><a href="nri-hub.html">NRI Hub</a><a href="visa.html">Visa & Immigration</a><a href="archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="horoscope.html">Horoscope</a><a href="matrimony.html">Matrimony</a></div></nav>
 
 <main>
  <section class="page-hero">
@@ -1764,6 +1797,274 @@ def update_404_latest():
     print(f"404 latest stories refreshed: {len(entries)} stories")
     return True
 
+def build_category_pages():
+    """Regenerate the category landing pages (2026-12-18).
+
+    /visa, /community, /politics, /nri-hub — indexable pages listing
+    every article in the category (cards: headline + date), with their
+    own title/meta/canonical and CollectionPage + ItemList schema.
+    Membership uses the same multi-tag classification as
+    update_archive(), so it matches the Stories/Archive filters.
+    Also ensures the four URLs are in sitemap.xml. Returns True only
+    when a page or the sitemap actually changed (no timestamp churn:
+    sitemap lastmod moves only when that page's content changed).
+    """
+    from collections import defaultdict
+    by_cat = defaultdict(list)
+    for af in (SITE / "articles").glob("*.html"):
+        try:
+            text = af.read_text()
+        except Exception:
+            continue
+        tm = re.search(r'<title>([^<]+)</title>', text)
+        title_tag = tm.group(1).split('|')[0].strip() if tm else af.stem
+        hm = re.search(r'<h1[^>]*>(.*?)</h1>', text, re.S)
+        headline = re.sub(r'<[^>]+>', '', hm.group(1)).strip() if hm else title_tag
+        headline = htmlmod.unescape(headline)
+        date_str = None
+        m = re.search(r'<span class="date">([^<]+)</span>', text)
+        if m:
+            date_str = m.group(1).strip()
+        else:
+            m2 = re.search(r'<div class="meta"><span>([^<]+)</span>', text)
+            if m2:
+                date_str = m2.group(1).strip()
+        if not date_str:
+            continue
+        clean_date = re.sub(r'^[A-Za-z]+,\s*', '', date_str).split('|')[0].strip()
+        dt = None
+        for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%B %d, %Y"):
+            try:
+                dt = datetime.strptime(clean_date, fmt)
+                break
+            except Exception:
+                continue
+        if not dt:
+            continue
+        bullets = re.findall(r'<p><strong>•</strong>\s*(.*?)</p>', text)
+        if bullets:
+            cats = ["community"]
+            for b in bullets:
+                for c in classify_all(re.sub(r'<[^>]+>', '', b)):
+                    if c not in cats:
+                        cats.append(c)
+        else:
+            primary = classify(title_tag)
+            cats = [primary] + [c for c in classify_all(title_tag) if c != primary]
+        for c in cats:
+            by_cat[c].append((dt, headline, af.stem))
+
+    nav_cats = "".join(
+        f' <li><a href="/{CATEGORY_PAGES[c]["slug"]}">{esc(CATEGORY_LABELS[c])}</a></li>\n'
+        for c in ("community", "politics", "nri", "visa"))
+    mnav_cats = "".join(
+        f'<a href="/{CATEGORY_PAGES[c]["slug"]}">{esc(CATEGORY_LABELS[c])}</a>'
+        for c in ("community", "politics", "nri", "visa"))
+
+    changed = False
+    changed_slugs = []
+    for cat, page in CATEGORY_PAGES.items():
+        items = sorted(by_cat.get(cat, []), key=lambda x: (x[0], x[1]), reverse=True)
+        label = CATEGORY_LABELS[cat]
+        url = f"https://manavideosmedia.com/{page['slug']}"
+        cards = "\n".join(
+            f'''        <article class="card" data-category="{cat}">
+          <div class="body">
+            <span class="pill">{esc(label)}</span>
+            <h3><a href="/articles/{stem}">{esc(headline)}</a></h3>
+            <div class="te-sub">{TE_SUBS[cat]}</div>
+            <div class="meta"><span>{dt.strftime("%Y-%m-%d")}</span></div>
+          </div>
+        </article>'''
+            for dt, headline, stem in items)
+        schema = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "CollectionPage", "@id": url + "#page",
+                 "url": url, "name": page["title"],
+                 "description": page["description"],
+                 "inLanguage": ["en", "te"],
+                 "isPartOf": {"@type": "WebSite", "name": "Mana Videos Media",
+                              "url": "https://manavideosmedia.com/"},
+                 "about": label,
+                 "mainEntity": {"@id": url + "#list"}},
+                {"@type": "ItemList", "@id": url + "#list",
+                 "name": page["title"], "numberOfItems": len(items),
+                 "itemListElement": [
+                     {"@type": "ListItem", "position": i + 1,
+                      "name": headline,
+                      "url": f"https://manavideosmedia.com/articles/{stem}"}
+                     for i, (dt, headline, stem) in enumerate(items[:50])]},
+                {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home",
+                     "item": "https://manavideosmedia.com/"},
+                    {"@type": "ListItem", "position": 2, "name": "All Stories",
+                     "item": "https://manavideosmedia.com/stories"},
+                    {"@type": "ListItem", "position": 3, "name": label,
+                     "item": url}]},
+            ],
+        }
+        html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>{esc(page['title'])} — Mana Videos Media</title>
+ <meta name="description" content="{esc(page['description'])}">
+ <link rel="canonical" href="{url}">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="{esc(page['title'])} — Mana Videos Media">
+ <meta property="og:description" content="{esc(page['description'])}">
+ <meta property="og:url" content="{url}">
+ <meta property="og:site_name" content="Mana Videos Media">
+ <meta property="og:image" content="https://manavideosmedia.com/og-image.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">
+ {json.dumps(schema, ensure_ascii=False)}
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/styles.css?v=20261129a">
+ <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
+ <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
+ <link rel="icon" type="image/x-icon" href="/favicon.ico">
+ <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+ <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+ <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+ <link rel="manifest" href="/manifest.json">
+ <meta name="theme-color" content="#0a1628">
+</head>
+<body>
+
+<div class="topbar">
+ <div class="container">
+ <span class="date"></span>
+ <span class="social">
+ <a href="https://www.instagram.com/manavideos_media" target="_blank" rel="noopener">Instagram</a>
+ <a href="/contact">Contact</a>
+ </span>
+ </div>
+</div>
+
+<header class="brandbar">
+ <div class="container">
+ <div class="logo"><span class="brand-logo-img"></span>MANA VIDEOS <span class="gold">MEDIA</span></div>
+ <div class="tagline">USA Telugu News, Every Morning &amp; Evening &nbsp;•&nbsp; <span class="te">అమెరికా తెలుగు వార్తలు</span></div>
+ </div>
+</header>
+
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
+ <div class="container">
+ <ul class="navlinks">
+ <li><a href="/today">Today</a></li>
+ <li><a href="/">Home</a></li>
+ <li class="has-dropdown" style="position:relative;">
+ <a href="/stories">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
+ <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+ <li><a href="/stories">All Stories</a></li>
+{nav_cats} <li><a href="/archive">Archive</a></li>
+ </ul>
+ </li>
+ <li><a href="/channels">Channels</a></li>
+ <li class="has-dropdown" style="position:relative;">
+ <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
+ <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+ <li><a href="/horoscope">Horoscope</a></li>
+ <li><a href="/matrimony">Matrimony</a></li>
+ </ul>
+ </li>
+ <li><a href="/about">About</a></li>
+ <li><a href="/contact">Contact</a></li>
+ </ul>
+ </div>
+<div class="mnav-panel mnav-panel-news"><a href="/stories">All Stories</a>{mnav_cats}<a href="/archive">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="/horoscope">Horoscope</a><a href="/matrimony">Matrimony</a></div></nav>
+
+<main>
+ <section class="category-page">
+ <div class="container">
+ <h1>{esc(label)}</h1>
+ <p class="te-sub">{TE_SUBS[cat]}</p>
+ <p class="category-intro">{esc(page['intro'])}</p>
+ <p class="category-count"><span>{len(items)}</span> <span>stories</span></p>
+ <div class="grid" id="category-grid">
+{cards}
+ </div>
+ </div>
+ </section>
+</main>
+
+<footer>
+ <div class="container">
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <div class="logo"><span class="brand-logo-img"></span>MANA VIDEOS <span class="gold">MEDIA</span></div>
+ <p>Helping our people grow every day with the knowledge we give — genuine, honest day-to-day info for the Telugu diaspora.</p>
+ </div>
+ <div>
+ <h4>Explore</h4>
+ <ul>
+ <li><a href="/">Home</a></li>
+ <li><a href="/stories">Stories</a></li>
+ <li><a href="/channels">Channels</a></li>
+ <li><a href="/horoscope">Horoscope</a></li>
+ <li><a href="/matrimony">Matrimony</a></li>
+ <li><a href="/about">About</a></li>
+ </ul>
+ </div>
+ <div>
+ <h4>Categories</h4>
+ <ul>
+{nav_cats} </ul>
+ </div>
+ <div>
+ <h4>Connect</h4>
+ <ul>
+ <li><a href="https://www.instagram.com/manavideos_media" target="_blank" rel="noopener">Instagram</a></li>
+ <li><a href="/contact">Contact Us</a></li>
+ <li><a href="mailto:manavideosmedia@gmail.com">manavideosmedia@gmail.com</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="copy">© 2026 Mana Videos Media • manavideosmedia.com • All rights reserved.</div>
+ </div>
+</footer>
+<script src="/navfix.js" defer></script>
+</body>
+</html>
+"""
+        fp = SITE / f"{page['slug']}.html"
+        if not fp.exists() or fp.read_text() != html:
+            fp.write_text(strip_emojis(html))
+            changed = True
+            changed_slugs.append(page['slug'])
+            print(f"Category page rebuilt: /{page['slug']} ({len(items)} stories)")
+
+    # Sitemap: ensure the four category URLs are present; lastmod moves
+    # only for pages whose content changed this run.
+    smp = SITE / "sitemap.xml"
+    if smp.exists():
+        sm = smp.read_text()
+        today = datetime.now().strftime("%Y-%m-%d")
+        for page in CATEGORY_PAGES.values():
+            loc = f"https://manavideosmedia.com/{page['slug']}"
+            if f"<loc>{loc}</loc>" not in sm:
+                entry = (f"  <url>\n    <loc>{loc}</loc>\n"
+                         f"    <lastmod>{today}</lastmod>\n"
+                         f"    <changefreq>daily</changefreq>\n"
+                         f"    <priority>0.9</priority>\n  </url>\n")
+                sm = sm.replace('</urlset>', entry + '</urlset>')
+                changed = True
+            elif page['slug'] in changed_slugs:
+                sm = re.sub(
+                    r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)[^<]+(</lastmod>)",
+                    lambda m: m.group(1) + today + m.group(2), sm)
+        if sm != smp.read_text():
+            smp.write_text(sm)
+            changed = True
+    return changed
+
+
 def push_to_github(new_articles=None):
     """Push only changed files to GitHub."""
     files = []
@@ -1772,7 +2073,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "chrome.js", "llms.txt", "matrimony.html", "_headers", "404.html"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "chrome.js", "llms.txt", "matrimony.html", "_headers", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
@@ -1954,6 +2255,9 @@ def main():
     # 404 LATEST (2026-12-18): keep the branded 404 page's Latest
     # Stories list current from the just-rebuilt search index.
     notfound_changed = update_404_latest()
+    # CATEGORY PAGES (2026-12-18): /visa, /community, /politics,
+    # /nri-hub regenerated from articles on disk + sitemap ensured.
+    category_changed = build_category_pages()
     if push_list:
         # Push from the site dir (sync.py writes directly to SITE)
         if push_to_github(push_list):
@@ -1965,13 +2269,13 @@ def main():
                   + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
-    elif today_changed or search_changed or notfound_changed:
+    elif today_changed or search_changed or notfound_changed or category_changed:
         # Nothing new to publish, but the Today page, search index
         # and/or 404 latest list changed — push them on their own.
         if push_to_github():
-            print("SYNC: today page / search index / 404 updated and pushed")
+            print("SYNC: today page / search index / 404 / category pages updated and pushed")
         else:
-            print("SYNC: today/search/404 push failed (will retry next run)")
+            print("SYNC: today/search/404/category push failed (will retry next run)")
         if verified:
             save_state(state)
     else:
