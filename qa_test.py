@@ -554,6 +554,25 @@ def test_back_to_top():
     for good, label in checks:
         result.ok(label) if good else result.fail("back to top", label)
 
+def test_reading_time_share():
+    """Test 19: reading time computed + share row on every article"""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    share = (SITE / "share.js").read_text(encoding="utf-8") if (SITE / "share.js").exists() else ""
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    arts = list((SITE / "articles").glob("*.html"))
+    with_share = sum(1 for a in arts if 'share-btn whatsapp' in a.read_text(encoding="utf-8", errors="ignore"))
+    with_read = sum(1 for a in arts if 'min read' in a.read_text(encoding="utf-8", errors="ignore"))
+    checks = [
+        ("share.js?v=" in nav, "navfix loads share.js on every page"),
+        ("words / 200" in share and "నిమిషాల చదువు" in share, "reading time computed from body, EN/Telugu"),
+        ("navigator.share" in share, "native share button where supported"),
+        ('"share.js"' in sync and "def reading_minutes" in sync, "sync.py pushes share.js + computes read_min"),
+        (with_share == len(arts), f"share row on all articles ({with_share}/{len(arts)})"),
+        (with_read == len(arts), f"reading time on all articles ({with_read}/{len(arts)})"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("reading time/share", label)
+
 
 def main():
     print("=" * 60)
@@ -578,6 +597,7 @@ def main():
     test_structured_data()
     test_related_stories()
     test_back_to_top()
+    test_reading_time_share()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

@@ -392,6 +392,11 @@ def article_structured_data(slug, headline, date_str, cat_label):
                      "@graph": [art, crumb]}, ensure_ascii=False)
 
 
+def reading_minutes(text):
+    """Reading time from actual body words (~200 wpm), min 1."""
+    words = len(re.findall(r"\S+", re.sub(r"<[^>]+>", " ", text or "")))
+    return max(1, round(words / 200))
+
 def article_template(slug, headline, te_sub, date_str, read_min, category, body_paras, extra_html="", image_html="", reel_url=None, related_html=""):
     cat_label = CATEGORY_LABELS[category]
     import json as _js
@@ -770,13 +775,13 @@ def sync_reels(state):
         for s in stories:
             paras += f"<p><strong>•</strong> {esc(s)}</p>\n"
         # Reel goes in sidebar via reel_url param, not in body
-        html = article_template(slug, esc(headline), te_sub, date_str, 3, "community", paras, "", reel_url=reel_url)
+        html = article_template(slug, esc(headline), te_sub, date_str, reading_minutes(paras), "community", paras, "", reel_url=reel_url)
         (ARTICLES_DIR / f"{slug}.html").write_text(strip_emojis(html))
         thumb_b64 = cover_thumb_b64(run_dir)
         new_articles.append({
             "slug": slug, "headline": headline, "te_sub": te_sub,
             "thumb_b64": thumb_b64, "thumb_mime": "webp",
-            "date": date_str, "read_min": 3, "category": "community",
+            "date": date_str, "read_min": reading_minutes(paras), "category": "community",
             "categories": " ".join(tags),
             "excerpt": esc(f"{len(stories)} stories: " + "; ".join(stories[:2]) + ("..." if len(stories) > 2 else "")),
         })
@@ -889,11 +894,11 @@ def sync_posts(state):
             extra += f'\n<p><a href="{post_url}" target="_blank" rel="noopener">View on Instagram</a></p>'
 
         related_html = get_related_stories_html(slug, category)
-        html = article_template(slug, esc(headline), te_sub, date_str, 2, category, paras, extra, image_html, related_html=related_html)
+        html = article_template(slug, esc(headline), te_sub, date_str, reading_minutes(paras), category, paras, extra, image_html, related_html=related_html)
         (ARTICLES_DIR / f"{slug}.html").write_text(strip_emojis(html))
         new_articles.append({
             "slug": slug, "headline": headline, "te_sub": te_sub,
-            "date": date_str, "read_min": 2, "category": category,
+            "date": date_str, "read_min": reading_minutes(paras), "category": category,
             "categories": " ".join(tags),
             "excerpt": esc(caption.split('\n')[1][:150]) if '\n' in caption else esc(headline[:100]),
             "thumb_b64": thumb_b64, "thumb_mime": "webp",
@@ -1890,7 +1895,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "matrimony.html", "_headers", "404.html"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "matrimony.html", "_headers", "404.html"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})

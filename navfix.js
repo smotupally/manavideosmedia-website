@@ -35,7 +35,7 @@
    Search button + EN | తెలుగు toggle appear in the header everywhere
    without editing 320+ article files. Bump the ?v= when either changes. */
 (function () {
-  ['/a11y.js?v=20261218a', '/lang.js?v=20261218e', '/search.js?v=20261218b', '/related.js?v=20261218a', '/top.js?v=20261218a'].forEach(function (src) {
+  ['/a11y.js?v=20261218a', '/lang.js?v=20261218e', '/search.js?v=20261218b', '/related.js?v=20261218a', '/top.js?v=20261218a', '/share.js?v=20261218a'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src;
     s.defer = true;
