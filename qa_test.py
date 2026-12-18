@@ -574,6 +574,29 @@ def test_reading_time_share():
         result.ok(label) if good else result.fail("reading time/share", label)
 
 
+def test_print_stylesheet():
+    """Test 20: print stylesheet — clean articles via shared print.js"""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    pr = (SITE / "print.js").read_text(encoding="utf-8") if (SITE / "print.js").exists() else ""
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    checks = [
+        ("print.js?v=" in nav, "navfix loads print.js on every page"),
+        ("@media print" in pr and "background:#fff" in pr and "color:#000" in pr,
+         "black-on-white print rules"),
+        (all(x in pr for x in [".mainnav", "#news-ticker", ".share",
+                               ".related-stories", ".mv-top", "#mv-install"]),
+         "nav/ticker/share/related/back-to-top/install hidden in print"),
+        ('a[href^="http"]:not([href*="manavideosmedia.com"])::after' in pr,
+         "external link URLs shown in print"),
+        ("mv-print-attribution" in pr and "Mana Videos Media" in pr,
+         "print attribution footer with URL"),
+        ("break-inside:avoid" in pr and "orphans:3" in pr, "sensible page breaks"),
+        ('"print.js"' in sync, "sync.py pushes print.js"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("print stylesheet", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -598,6 +621,7 @@ def main():
     test_related_stories()
     test_back_to_top()
     test_reading_time_share()
+    test_print_stylesheet()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
