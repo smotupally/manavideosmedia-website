@@ -3,7 +3,7 @@
 // shell, network-first with cache fallback for pages. Cross-origin
 // requests — Instagram embeds, Google Fonts, analytics — are never
 // intercepted, and nothing here touches the hourly sync.
-var CACHE = 'mvm-shell-v2';
+var CACHE = 'mvm-shell-v3';
 var SHELL = [
   '/',
   '/index.html',
@@ -11,13 +11,14 @@ var SHELL = [
   '/navfix.js',
   '/chrome.js?v=20261218a',
   '/a11y.js?v=20261218a',
-  '/lang.js?v=20261218f',
+  '/lang.js?v=20261218g',
   '/search.js?v=20261218b',
   '/related.js?v=20261218a',
   '/top.js?v=20261218a',
   '/share.js?v=20261218a',
   '/print.js?v=20261218a',
   '/saved.js?v=20261218a',
+  '/fontsize.js?v=20261218a',
   '/install.js',
   '/manifest.json',
   '/apple-touch-icon.png'

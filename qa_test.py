@@ -641,7 +641,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v2" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v3" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -698,6 +698,31 @@ def test_category_pages():
         result.ok(label) if good else result.fail("category pages", label)
 
 
+def test_font_size_toggle():
+    """Test 24: A-/A+ article text-size toggle (fontsize.js)"""
+    print("\n[24] Font-Size Toggle")
+    js = (SITE / "fontsize.js").read_text(encoding="utf-8") if (SITE / "fontsize.js").exists() else ""
+    nav = (SITE / "navfix.js").read_text(encoding="utf-8")
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    sw = (SITE / "sw.js").read_text(encoding="utf-8")
+    checks = [
+        ("fontsize.js?v=" in nav, "navfix loads fontsize.js on every page"),
+        ("mvFontScale" in js and "[90, 100, 110, 120, 130]" in js,
+         "steps 90-130% persisted in localStorage mvFontScale"),
+        ("--mv-font-scale" in js and ".article-body{font-size:calc(16px" in js,
+         "scales article body only (16px base = unchanged at 100%)"),
+        ("mv-font-body" in js, "fallback for oldest articles without .article-body"),
+        ("min-width:44px" in js and "min-height:44px" in js, "44px tap targets"),
+        ("Decrease text size" in js and "అక్షరాలు పెద్దవి చేయండి" in js
+         and "అక్షరాల పరిమాణం" in js, "EN + Telugu aria labels"),
+        ("aria-live" in js and "disabled" in js, "aria-live % + disabled at step ends"),
+        ('"fontsize.js"' in sync, "sync.py pushes fontsize.js"),
+        ("fontsize.js" in sw, "service worker shell precaches fontsize.js"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("font-size toggle", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -726,6 +751,7 @@ def main():
     test_saved_bookmarks()
     test_consolidated_chrome()
     test_category_pages()
+    test_font_size_toggle()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
