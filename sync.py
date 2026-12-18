@@ -352,10 +352,51 @@ def get_related_stories_html(current_slug, category, limit=3):
 {cards}        </div>
       </div>"""
 
+def article_structured_data(slug, headline, date_str, cat_label):
+    """JSON-LD graph (NewsArticle + BreadcrumbList) for article pages."""
+    import json as _j
+    from datetime import datetime as _dt
+    iso_date = None
+    for _fmt in ("%Y-%m-%d", "%m/%d/%Y"):
+        try:
+            iso_date = _dt.strptime(str(date_str).strip(), _fmt).strftime("%Y-%m-%d")
+            break
+        except Exception:
+            pass
+    url = f"https://manavideosmedia.com/articles/{slug}"
+    org = {"@type": "NewsMediaOrganization",
+           "@id": "https://manavideosmedia.com/#organization",
+           "name": "Mana Videos Media", "url": "https://manavideosmedia.com/",
+           "logo": {"@type": "ImageObject",
+                    "url": "https://manavideosmedia.com/og-image.png"},
+           "sameAs": ["https://www.instagram.com/manavideos_media"]}
+    art = {"@type": "NewsArticle", "@id": url + "#article",
+           "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+           "headline": headline[:110], "url": url,
+           "author": {"@type": "Organization", "name": "Mana Videos Media",
+                      "url": "https://manavideosmedia.com/"},
+           "publisher": org,
+           "image": ["https://manavideosmedia.com/og-image.png"],
+           "inLanguage": ["en", "te"], "articleSection": cat_label}
+    if iso_date:
+        art["datePublished"] = iso_date
+        art["dateModified"] = iso_date
+    crumb = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home",
+         "item": "https://manavideosmedia.com/"},
+        {"@type": "ListItem", "position": 2, "name": "All Stories",
+         "item": "https://manavideosmedia.com/stories"},
+        {"@type": "ListItem", "position": 3, "name": headline[:110],
+         "item": url}]}
+    return _j.dumps({"@context": "https://schema.org",
+                     "@graph": [art, crumb]}, ensure_ascii=False)
+
+
 def article_template(slug, headline, te_sub, date_str, read_min, category, body_paras, extra_html="", image_html="", reel_url=None, related_html=""):
     cat_label = CATEGORY_LABELS[category]
     import json as _js
     headline_json = _js.dumps(headline)
+    structured_json = article_structured_data(slug, headline, date_str, cat_label)
     # Build article body section - with reel sidebar for roundups, related stories for static posts
     # Ad banner HTML for roundups (inside article column, below stories)
     ad_banner_html = """
@@ -434,7 +475,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   <meta property="og:image" content="https://manavideosmedia.com/og-image.png">
   <meta property="article:published_time" content="{date_str}">
   <script type="application/ld+json">
-  {{"@context":"https://schema.org","@type":"NewsArticle","headline":{headline_json},"datePublished":"{date_str}","author":{{"@type":"Organization","name":"Mana Videos Media"}}}}
+  {structured_json}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
