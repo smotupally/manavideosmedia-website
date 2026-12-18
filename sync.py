@@ -2065,6 +2065,111 @@ def build_category_pages():
     return changed
 
 
+# IndexNow (2026-12-18): instant indexing ping for Bing/Yandex/etc.
+# No signup — ownership is proven by the self-hosted key file below
+# (the key is public by design; it only authorizes pings for this host).
+INDEXNOW_KEY = "b1b4a1761faf39e4197f93828c7957ce"
+INDEXNOW_HOST = "manavideosmedia.com"
+
+
+def ensure_indexnow_key_file():
+    """Write the IndexNow key file (<key>.txt) if missing/wrong.
+
+    Returns True only when the file changed, so a no-op sync never
+    pushes. The file must be live at
+    https://manavideosmedia.com/<key>.txt before pings verify.
+    """
+    fp = SITE / f"{INDEXNOW_KEY}.txt"
+    if fp.exists() and fp.read_text().strip() == INDEXNOW_KEY:
+        return False
+    fp.write_text(INDEXNOW_KEY + "\n")
+    print("IndexNow key file written")
+    return True
+
+
+def build_news_sitemap():
+    """Rebuild news-sitemap.xml: articles from the last 48 hours (2026-12-18).
+
+    Google News sitemap format (news:publication / publication_date /
+    title), sourced from search-index.json (rebuilt earlier in the run,
+    so it always covers the newest article). Articles carry date-only
+    timestamps, so the 48h window is by calendar date in Chicago time:
+    an article dated the cutoff day is kept (its evening edition is
+    inside 48h) and Google drops anything it judges too old. Returns
+    True only when content changed — no timestamp churn on no-op runs.
+    """
+    from xml.sax.saxutils import escape as xesc
+    from datetime import datetime as _dt, timedelta as _td
+    try:
+        from zoneinfo import ZoneInfo
+        now = _dt.now(ZoneInfo("America/Chicago"))
+    except Exception:
+        now = _dt.now()
+    cutoff = (now - _td(hours=48)).strftime("%Y-%m-%d")
+    index_file = SITE / "search-index.json"
+    entries = []
+    if index_file.exists():
+        try:
+            entries = json.loads(index_file.read_text()).get("articles", [])
+        except Exception:
+            entries = []
+    recent = [e for e in entries
+              if e.get("d", "") >= cutoff and e.get("u") and e.get("t")][:1000]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+           '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
+    for e in recent:
+        out += ["  <url>",
+                f"    <loc>https://manavideosmedia.com{xesc(e['u'])}</loc>",
+                "    <news:news>",
+                "      <news:publication>",
+                "        <news:name>Mana Videos Media</news:name>",
+                "        <news:language>en</news:language>",
+                "      </news:publication>",
+                f"      <news:publication_date>{xesc(e['d'])}</news:publication_date>",
+                f"      <news:title>{xesc(e['t'])}</news:title>",
+                "    </news:news>",
+                "  </url>"]
+    out.append("</urlset>")
+    payload = "\n".join(out) + "\n"
+    fp = SITE / "news-sitemap.xml"
+    if fp.exists() and fp.read_text() == payload:
+        return False
+    fp.write_text(payload)
+    print(f"News sitemap rebuilt: {len(recent)} articles (cutoff {cutoff})")
+    return True
+
+
+def ping_indexnow(urls):
+    """Ping IndexNow for new/changed URLs. Non-blocking, never raises.
+
+    Called only after a successful GitHub push, so the URLs (and the
+    key file) are on their way live. Logs the HTTP status; a failed
+    ping is harmless — search engines still find pages via sitemaps.
+    """
+    urls = list(dict.fromkeys(u for u in urls if u))[:10000]
+    if not urls:
+        return False
+    try:
+        import urllib.request
+        body = json.dumps({
+            "host": INDEXNOW_HOST,
+            "key": INDEXNOW_KEY,
+            "keyLocation": f"https://{INDEXNOW_HOST}/{INDEXNOW_KEY}.txt",
+            "urlList": urls,
+        }).encode()
+        req = urllib.request.Request(
+            "https://api.indexnow.org/indexnow", data=body,
+            headers={"Content-Type": "application/json; charset=utf-8"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            print(f"IndexNow ping: HTTP {resp.status} for {len(urls)} URL(s)")
+            return resp.status in (200, 202)
+    except Exception as exc:
+        print(f"IndexNow ping failed (non-blocking): {exc}")
+        return False
+
+
+
 def push_to_github(new_articles=None):
     """Push only changed files to GitHub."""
     files = []
@@ -2073,7 +2178,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
@@ -2258,6 +2363,10 @@ def main():
     # CATEGORY PAGES (2026-12-18): /visa, /community, /politics,
     # /nri-hub regenerated from articles on disk + sitemap ensured.
     category_changed = build_category_pages()
+    # NEWS SITEMAP + INDEXNOW (2026-12-18): last-48h Google News
+    # sitemap from the search index; key file ensured for pings.
+    news_changed = build_news_sitemap()
+    key_changed = ensure_indexnow_key_file()
     if push_list:
         # Push from the site dir (sync.py writes directly to SITE)
         if push_to_github(push_list):
@@ -2265,14 +2374,24 @@ def main():
             live.update(a["slug"] for a in push_list)
             state["live_articles"] = sorted(live)
             save_state(state)
+            ping_indexnow(
+                [f"https://manavideosmedia.com/articles/{a['slug']}" for a in push_list]
+                + ["https://manavideosmedia.com/", "https://manavideosmedia.com/today"])
             print(f"SYNC COMPLETE: {len(new)} new articles"
                   + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
-    elif today_changed or search_changed or notfound_changed or category_changed:
+    elif today_changed or search_changed or notfound_changed or category_changed or news_changed or key_changed:
         # Nothing new to publish, but the Today page, search index
         # and/or 404 latest list changed — push them on their own.
         if push_to_github():
+            changed_urls = []
+            if today_changed:
+                changed_urls.append("https://manavideosmedia.com/today")
+            if category_changed:
+                changed_urls += [f"https://manavideosmedia.com/{p['slug']}"
+                                 for p in CATEGORY_PAGES.values()]
+            ping_indexnow(changed_urls)
             print("SYNC: today page / search index / 404 / category pages updated and pushed")
         else:
             print("SYNC: today/search/404/category push failed (will retry next run)")

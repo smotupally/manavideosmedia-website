@@ -723,6 +723,62 @@ def test_font_size_toggle():
         result.ok(label) if good else result.fail("font-size toggle", label)
 
 
+def test_news_sitemap_indexnow():
+    """Test 25: Google News sitemap (48h) + IndexNow ping on sync"""
+    print("\n[25] News Sitemap + IndexNow")
+    import xml.etree.ElementTree as ET
+    from datetime import datetime as _dt, timedelta as _td
+    sync = (SITE / "sync.py").read_text(encoding="utf-8")
+    robots = (SITE / "robots.txt").read_text(encoding="utf-8")
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+          "news": "http://www.google.com/schemas/sitemap-news/0.9"}
+    urls, dates, titles_ok = [], [], True
+    try:
+        root = ET.parse(SITE / "news-sitemap.xml").getroot()
+        for u in root.findall("sm:url", ns):
+            urls.append(u.findtext("sm:loc", "", ns))
+            dates.append(u.findtext("news:news/news:publication_date", "", ns))
+            if not u.findtext("news:news/news:title", "", ns):
+                titles_ok = False
+            if u.findtext("news:news/news:publication/news:name", "", ns) != "Mana Videos Media":
+                titles_ok = False
+            if u.findtext("news:news/news:publication/news:language", "", ns) != "en":
+                titles_ok = False
+        xml_ok = True
+    except Exception:
+        xml_ok = False
+    try:
+        from zoneinfo import ZoneInfo
+        cutoff = (_dt.now(ZoneInfo("America/Chicago")) - _td(hours=48)).strftime("%Y-%m-%d")
+    except Exception:
+        cutoff = (_dt.now() - _td(hours=48)).strftime("%Y-%m-%d")
+    m = re.search(r'INDEXNOW_KEY = "([0-9a-f]{32})"', sync)
+    key = m.group(1) if m else ""
+    key_file = SITE / f"{key}.txt" if key else None
+    checks = [
+        (xml_ok and len(urls) >= 1, f"news-sitemap.xml parses with {len(urls)} recent articles"),
+        (all(u.startswith("https://manavideosmedia.com/articles/") for u in urls),
+         "news sitemap URLs are article URLs"),
+        (bool(dates) and all(d >= cutoff for d in dates),
+         f"all publication_dates inside 48h window (cutoff {cutoff})"),
+        (titles_ok, "news:title + publication name/language on every entry"),
+        ("Sitemap: https://manavideosmedia.com/news-sitemap.xml" in robots,
+         "robots.txt points at news sitemap"),
+        ("build_news_sitemap" in sync and "news_changed = build_news_sitemap()" in sync,
+         "sync.py regenerates news sitemap every run"),
+        ('"news-sitemap.xml"' in sync and '"robots.txt"' in sync,
+         "sync.py pushes news-sitemap.xml + robots.txt"),
+        (bool(key) and key_file.exists() and key_file.read_text().strip() == key,
+         "IndexNow key file self-hosted and matches sync.py key"),
+        ("ping_indexnow" in sync and "api.indexnow.org/indexnow" in sync
+         and "keyLocation" in sync, "sync.py pings IndexNow with keyLocation"),
+        ("timeout=10" in sync and "non-blocking" in sync,
+         "IndexNow ping is timeout-bounded and non-blocking"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("news sitemap/indexnow", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -752,6 +808,7 @@ def main():
     test_consolidated_chrome()
     test_category_pages()
     test_font_size_toggle()
+    test_news_sitemap_indexnow()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

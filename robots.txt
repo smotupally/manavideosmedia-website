@@ -17,3 +17,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://manavideosmedia.com/sitemap.xml
+Sitemap: https://manavideosmedia.com/news-sitemap.xml
