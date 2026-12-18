@@ -5,6 +5,7 @@ Tests: HTML validity, CSS syntax, mobile responsiveness, content sync, links, im
 Usage: python3 qa_test.py [--live] [--verbose]
 """
 import re
+import json
 import os
 import sys
 from pathlib import Path
@@ -482,6 +483,42 @@ def test_accessibility():
         result.ok(label) if ok else result.fail("accessibility", label)
 
 
+def test_structured_data():
+    """Test 16: JSON-LD structured data parses and covers articles/home/FAQ"""
+    print("\n[16] Structured data")
+    def graphs(path):
+        out=[]
+        for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                            path.read_text(errors="ignore"), re.DOTALL):
+            d=json.loads(m)
+            out += d.get("@graph",[d])
+        return out
+    arts=sorted((SITE/"articles").glob("*.html"))
+    ok=0
+    for fp in arts:
+        try:
+            nodes=graphs(fp)
+            na=[n for n in nodes if n.get("@type")=="NewsArticle"]
+            bc=[n for n in nodes if n.get("@type")=="BreadcrumbList"]
+            if na and bc and na[0].get("headline") and na[0].get("publisher"):
+                ok+=1
+        except Exception:
+            pass
+    checks=[
+        (ok==len(arts) and len(arts)>0, f"all {len(arts)} articles NewsArticle+BreadcrumbList ({ok})"),
+        (any(n.get("@type")=="WebSite" and n.get("potentialAction",{}).get("@type")=="SearchAction"
+             for n in graphs(SITE/"index.html")), "homepage WebSite SearchAction"),
+        (any(n.get("@type")=="NewsMediaOrganization" for n in graphs(SITE/"index.html")),
+         "homepage NewsMediaOrganization"),
+        (any(n.get("@type")=="FAQPage" and len(n.get("mainEntity",[]))>=1
+             for n in graphs(SITE/"matrimony.html")), "matrimony FAQPage"),
+        ("article_structured_data" in (SITE/"sync.py").read_text(),
+         "sync.py template emits structured data"),
+    ]
+    for good,label in checks:
+        result.ok(label) if good else result.fail("structured data",label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -502,6 +539,7 @@ def main():
     test_no_broken_internal_links()
     test_custom_404()
     test_accessibility()
+    test_structured_data()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
