@@ -345,6 +345,8 @@ def test_security_headers():
         ("Permissions-Policy:" in h and "camera=()" in h, "permissions policy present"),
         ("Content-Security-Policy:" in h and "default-src 'self'" in h and "object-src 'none'" in h, "CSP present, default self, no objects"),
         ("https://cloud.umami.is" in h, "CSP allows Umami"),
+        ("connect-src" in h and "https://gateway.umami.is" in h.split("connect-src")[1].split(";")[0],
+         "CSP connect-src allows Umami gateway (event posts, 2026-12-19)"),
         ("https://fonts.googleapis.com" in h and "https://fonts.gstatic.com" in h, "CSP allows Google Fonts"),
         ("https://www.instagram.com" in h and "frame-src https://www.instagram.com" in h, "CSP allows Instagram embeds"),
         ("img-src 'self' data:" in h, "CSP allows inline data images"),
@@ -641,7 +643,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v4" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v5" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -807,11 +809,14 @@ def test_mobile_nav_single_row():
         ("matchMedia('(max-width: 768px)')" in lang
          and "'.topbar .container'" in lang,
          "language toggle moves to topbar on phones, nav on desktop"),
-        ("/a11y.js?v=20261218b" in nav and "/lang.js?v=20261218h" in nav,
+        ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261218h" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v4" in sw and "a11y.js?v=20261218b" in sw
+        ("mvm-shell-v5" in sw and "a11y.js?v=20261219a" in sw
          and "lang.js?v=20261218h" in sw,
-         "service worker shell v4 precaches bumped scripts"),
+         "service worker shell v5 precaches bumped scripts"),
+        (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
+         and ".section-head .more { flex: 0 0 auto; }" in a11y,
+         "section-head shrinks/wraps at 360px (no View-all overflow)"),
     ]
     for good, label in checks:
         result.ok(label) if good else result.fail("mobile nav", label)
