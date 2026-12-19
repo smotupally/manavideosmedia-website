@@ -35,6 +35,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://manavideosmedia.com/articles/breaking-the-trump-administration-has-cleared-the-way-to-beg</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18</news:publication_date>
+      <news:title>BREAKING The Trump administration has cleared the way to begin deporting more than 4,400 Somali nationals admitted to t</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/breaking-luigi-mangione-has-been-sentenced-to-just-over-35-y</loc>
     <news:news>
       <news:publication>
@@ -98,61 +109,6 @@
       </news:publication>
       <news:publication_date>2026-12-17</news:publication_date>
       <news:title>BREAKING The House voted 415-5 on Thursday to override President Donald Trump's veto of a bill to force the release of</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-16-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/16/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-16-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/16/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/satheesh-reddy-elected-aiaa-fellow-in-the-us</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16</news:publication_date>
-      <news:title>Satheesh Reddy Elected AIAA Fellow in the US</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-president-donald-trump-vetoed-a-bill-on-wednesday-t</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16</news:publication_date>
-      <news:title>BREAKING President Donald Trump vetoed a bill on Wednesday that would have forced the release of more records related t</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-india-and-the-european-union-signed-a-free-trade-ag</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16</news:publication_date>
-      <news:title>BREAKING India and the European Union signed a free trade agreement on Wednesday, Reuters reported, liberalising a mark</news:title>
     </news:news>
   </url>
 </urlset>
