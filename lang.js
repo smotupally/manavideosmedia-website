@@ -265,7 +265,24 @@
     wrap.innerHTML =
       '<button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">EN</button>' +
       '<button type="button" data-lang="te" aria-pressed="' + (lang === 'te') + '">తెలుగు</button>';
-    container.appendChild(wrap);
+    /* Phones: the toggle lives in the topbar (date row) so the nav
+       row stays a single scrollable line of links + compact icons;
+       desktop keeps it in the nav. Moves live on resize/rotate. */
+    var mq = window.matchMedia('(max-width: 768px)');
+    function place() {
+      var top = document.querySelector('.topbar .container');
+      var host = (mq.matches && top) ? top : container;
+      if (wrap.parentElement !== host) {
+        /* Desktop order stays toggle, search, saved even if this
+           script happens to load after search.js/saved.js. */
+        var before = host === container &&
+          container.querySelector('.mv-search-btn,.mv-saved-link');
+        if (before) container.insertBefore(wrap, before);
+        else host.appendChild(wrap);
+      }
+    }
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place);
     wrap.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-lang]');
       if (b) setLang(b.dataset.lang);

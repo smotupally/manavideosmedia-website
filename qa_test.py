@@ -641,7 +641,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v3" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v4" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -779,6 +779,44 @@ def test_news_sitemap_indexnow():
         result.ok(label) if good else result.fail("news sitemap/indexnow", label)
 
 
+
+def test_mobile_nav_single_row():
+    """Test 26: mobile nav single row (2026-12-18 user screenshot).
+
+    The a11y 44px tap-target rule (.mainnav .navlinks a display:
+    inline-flex) outranked styles.css hiding the desktop News/Services
+    link on mobile, so link + .mnav-label both showed stacked in two
+    rows and EN/Telugu + search + saved squeezed the links. Guard the
+    override, the compact controls, and the toggle's topbar placement.
+    """
+    print("\n[26] Mobile Nav Single Row (no duplicate News/Services)")
+    a11y = (SITE / "a11y.js").read_text()
+    lang = (SITE / "lang.js").read_text()
+    nav = (SITE / "navfix.js").read_text()
+    sw = (SITE / "sw.js").read_text()
+    checks = [
+        (".navlinks .has-dropdown > a { display: none !important; }" in a11y,
+         "desktop dropdown link hidden again on mobile/touch (no duplicate)"),
+        (".mainnav .navlinks { flex: 1 1 auto; min-width: 0;" in a11y
+         and "flex-wrap: nowrap" in a11y,
+         "nav links are one shrinkable scroll row"),
+        (".mv-search-btn, .mv-saved-link" in a11y and "min-width: 38px" in a11y,
+         "search + saved compact 38px circles on mobile"),
+        (".topbar .social { display: none; }" in a11y,
+         "topbar social links hidden on mobile (room for language toggle)"),
+        ("matchMedia('(max-width: 768px)')" in lang
+         and "'.topbar .container'" in lang,
+         "language toggle moves to topbar on phones, nav on desktop"),
+        ("/a11y.js?v=20261218b" in nav and "/lang.js?v=20261218h" in nav,
+         "navfix loads bumped a11y/lang versions"),
+        ("mvm-shell-v4" in sw and "a11y.js?v=20261218b" in sw
+         and "lang.js?v=20261218h" in sw,
+         "service worker shell v4 precaches bumped scripts"),
+    ]
+    for good, label in checks:
+        result.ok(label) if good else result.fail("mobile nav", label)
+
+
 def main():
     print("=" * 60)
     print("MANAVIDEOSMEDIA.COM — END-TO-END QA TEST SUITE")
@@ -809,6 +847,7 @@ def main():
     test_category_pages()
     test_font_size_toggle()
     test_news_sitemap_indexnow()
+    test_mobile_nav_single_row()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")
