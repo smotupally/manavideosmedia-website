@@ -624,35 +624,39 @@
     $("#watch-next").addEventListener("click", function () { go(1); restartAuto(); });
     $("#watch-prev").addEventListener("click", function () { go(-1); restartAuto(); });
 
-    /* Auto-play loop: advance by itself, wrap to the first reel.
-       Instagram embeds do not report "ended", so each reel gets a
-       fixed window; tap Auto to cycle 30s -> 15s -> 45s -> off. */
-    var autoSecs = 0, autoTimer = null, autoLeft = 0;
+    /* Auto-play: tap Auto and the whole list plays through by itself,
+       wrapping to the first reel. Instagram embeds do not report
+       "ended", so each reel gets a fixed internal window (20s);
+       no countdown is shown. Tap again to stop. */
+    var autoOn = false, autoTimer = null;
+    var AUTO_WINDOW_MS = 20000;
     var autoBtn = $("#watch-auto"), autoLabel = $("#watch-auto-label");
     function paintAuto() {
       if (!autoBtn) return;
-      autoBtn.classList.toggle("on", autoSecs > 0);
-      autoBtn.setAttribute("aria-pressed", autoSecs > 0 ? "true" : "false");
-      autoLabel.textContent = autoSecs ? "Auto " + autoLeft + "s" : "Auto";
+      autoBtn.classList.toggle("on", autoOn);
+      autoBtn.setAttribute("aria-pressed", autoOn ? "true" : "false");
+      autoLabel.textContent = autoOn ? "Auto ON" : "Auto";
     }
-    function stopAutoTimer() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+    function stopAutoTimer() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
     function restartAuto() {
       stopAutoTimer();
-      if (!autoSecs) { paintAuto(); return; }
-      autoLeft = autoSecs; paintAuto();
-      autoTimer = setInterval(function () {
-        if (document.hidden) return;
-        autoLeft--;
-        if (autoLeft <= 0) {
-          idx = idx + 1 >= items.length ? 0 : idx + 1;
-          update(true);
-          autoLeft = autoSecs;
-        }
-        paintAuto();
-      }, 1000);
+      paintAuto();
+      if (!autoOn) return;
+      autoTimer = setTimeout(function () {
+        if (document.hidden) { restartAuto(); return; }
+        idx = idx + 1 >= items.length ? 0 : idx + 1;
+        update(true);
+        restartAuto();
+      }, AUTO_WINDOW_MS);
     }
     if (autoBtn) autoBtn.addEventListener("click", function () {
-      autoSecs = autoSecs === 0 ? 30 : autoSecs === 30 ? 15 : autoSecs === 15 ? 45 : 0;
+      autoOn = !autoOn;
+      if (autoOn) {
+        /* start right away: fresh embed for the current reel */
+        var f = track.querySelector("iframe");
+        if (f) f.remove();
+        syncEmbed();
+      }
       restartAuto();
     });
     document.addEventListener("keydown", function (e) {
