@@ -45,19 +45,19 @@
     '.mv-recent{padding:26px 0 6px}',
     '.mv-recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px}',
     '.mv-recent-head h2{margin:0}',
-    '.mv-recent-clear{background:transparent;border:1px solid #2a3f63;color:#8fa3c4;',
+    '.mv-recent-clear{background:transparent;border:1px solid var(--border);color:var(--muted);',
     'border-radius:999px;padding:7px 14px;min-height:40px;font:600 13px "Noto Sans",sans-serif;cursor:pointer}',
     '.mv-recent-clear:hover{border-color:#d4af37;color:#d4af37}',
     '.mv-recent-row{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 18px;',
     '-webkit-overflow-scrolling:touch;scrollbar-width:thin}',
-    '.mv-recent-card{position:relative;flex:0 0 240px;max-width:78vw;background:#101f38;',
-    'border:1px solid #1b2c4a;border-radius:10px;padding:14px 34px 14px 14px}',
-    '.mv-recent-card a{color:#e6ecf5;text-decoration:none;font:600 15px/1.45 "Noto Sans","Noto Sans Telugu",sans-serif;display:block}',
+    '.mv-recent-card{position:relative;flex:0 0 240px;max-width:78vw;background:var(--card);',
+    'border:1px solid var(--border);border-radius:10px;padding:14px 34px 14px 14px}',
+    '.mv-recent-card a{color:var(--text);text-decoration:none;font:600 15px/1.45 "Noto Sans","Noto Sans Telugu",sans-serif;display:block}',
     '.mv-recent-card a:hover{color:#d4af37}',
     '.mv-recent-date{display:block;color:#d4af37;font:400 12.5px "Noto Sans",sans-serif;margin-top:6px}',
     '.mv-recent-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;',
-    'background:transparent;color:#8fa3c4;font-size:18px;cursor:pointer;border-radius:50%}',
-    '.mv-recent-x:hover{color:#fff;background:#1b2c4a}'
+    'background:transparent;color:var(--muted);font-size:18px;cursor:pointer;border-radius:50%}',
+    '.mv-recent-x:hover{color:#fff;background:var(--border)}'
   ].join('');
   var style = document.createElement('style');
   style.textContent = css;

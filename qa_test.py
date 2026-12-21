@@ -643,7 +643,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v7" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v8" in sw and "styles.css?v=20261221a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -811,9 +811,9 @@ def test_mobile_nav_single_row():
          "language toggle moves to topbar on phones, nav on desktop"),
         ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221a" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v7" in sw and "a11y.js?v=20261219a" in sw
+        ("mvm-shell-v8" in sw and "a11y.js?v=20261219a" in sw
          and "lang.js?v=20261221a" in sw,
-         "service worker shell v7 precaches bumped scripts"),
+         "service worker shell v8 precaches bumped scripts"),
         (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
          and ".section-head .more { flex: 0 0 auto; }" in a11y,
          "section-head shrinks/wraps at 360px (no View-all overflow)"),
@@ -859,8 +859,8 @@ def test_enhancements_20261221():
     ok = "mv-chip" in search and "mv-search-sort" in search and "activeCat" in search
     (result.ok if ok else result.fail)("search category chips + sort")
     sw = (SITE / "sw.js").read_text()
-    (result.ok if "mvm-shell-v7" in sw and "recent.js" in sw else result.fail)(
-        "service worker shell v7 includes recent.js")
+    (result.ok if "mvm-shell-v8" in sw and "recent.js" in sw else result.fail)(
+        "service worker shell v8 includes recent.js")
 
 
 def test_enhancements_batch2_20261221():
@@ -902,6 +902,55 @@ def test_enhancements_batch2_20261221():
                                    "build_events_page", "build_corrections_page"))
     (result.ok if ok else result.fail)("batch-2 builders folded into sync.py")
 
+def test_enhancements_batch3_20261221():
+    """Batch 3 (2026-12-21): TL;DR, dark/light, category RSS,
+    weather strip, lightbox, lite mode."""
+    print("\n--- Enhancements batch 3 (2026-12-21) ---")
+    navfix = (SITE / "navfix.js").read_text()
+    article = (SITE / "article.js").read_text() if (SITE / "article.js").exists() else ""
+    ok = ("mv-tldr" in article and "Key Points" in article
+          and "ముఖ్యాంశాలు" in article and "article.js" in navfix)
+    (result.ok if ok else result.fail)("TL;DR extractive key-points wired")
+    ok = ("mv-lightbox" in article and "Escape" in article
+          and "aria-modal" in article)
+    (result.ok if ok else result.fail)("image lightbox with Esc/aria")
+    theme = (SITE / "theme.js").read_text() if (SITE / "theme.js").exists() else ""
+    index = (SITE / "index.html").read_text()
+    styles = (SITE / "styles.css").read_text()
+    ok = ("mvTheme" in theme and "prefers-color-scheme" in index
+          and "dataset.theme" in index and 'html[data-theme="light"]' in styles
+          and "styles.css?v=20261221a" in index and "theme.js" in navfix)
+    (result.ok if ok else result.fail)("dark/light toggle + early script + light CSS")
+    ok = ("mvLite" in theme and "mv-lite" in theme and "mv-lite" in index)
+    (result.ok if ok else result.fail)("lite text-only mode persisted")
+    import xml.etree.ElementTree as ET
+    feeds_ok = True
+    for cat, page in [("visa", "visa.html"), ("community", "community.html"),
+                      ("politics", "politics.html"), ("nri", "nri-hub.html")]:
+        fp = SITE / f"rss-{cat}.xml"
+        try:
+            items = ET.parse(fp).getroot().findall(".//item")
+            feeds_ok = feeds_ok and len(items) >= 5 and \
+                items[0].find("description") is not None and \
+                f"rss-{cat}.xml" in (SITE / page).read_text()
+        except Exception:
+            feeds_ok = False
+    (result.ok if feeds_ok else result.fail)("category RSS feeds parse + autodiscovery")
+    weather = (SITE / "weather.js").read_text() if (SITE / "weather.js").exists() else ""
+    headers = (SITE / "_headers").read_text()
+    ok = ("api.open-meteo.com" in weather and "Hyderabad" in weather
+          and "mvWeather" in weather and "weather.js" in navfix
+          and "https://api.open-meteo.com" in headers)
+    (result.ok if ok else result.fail)("weather strip + CSP connect-src")
+    sw = (SITE / "sw.js").read_text()
+    ok = ("mvm-shell-v8" in sw and "theme.js" in sw and "article.js" in sw
+          and "weather.js" in sw)
+    (result.ok if ok else result.fail)("SW shell v8 precaches batch-3 JS")
+    sync = (SITE / "sync.py").read_text()
+    ok = ("rss-{cat}.xml" in sync and "mvTheme" in sync
+          and "styles.css?v=20261221a" in sync)
+    (result.ok if ok else result.fail)("batch-3 folded into sync.py")
+
 
 def main():
     print("=" * 60)
@@ -936,6 +985,7 @@ def main():
     test_mobile_nav_single_row()
     test_enhancements_20261221()
     test_enhancements_batch2_20261221()
+    test_enhancements_batch3_20261221()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

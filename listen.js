@@ -50,12 +50,12 @@
   var css = [
     '.mv-listen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}',
     '.mv-listen button{min-height:44px;padding:8px 16px;border-radius:999px;',
-    'border:1px solid #d4af37;background:transparent;color:#f6dc8f;',
+    'border:1px solid #d4af37;background:transparent;color:var(--gold-light);',
     'font:600 14px "Noto Sans","Noto Sans Telugu",sans-serif;cursor:pointer}',
     '.mv-listen button[aria-pressed="true"]{background:#d4af37;color:#0a1628}',
     '.mv-listen select{min-height:44px;border-radius:999px;border:1px solid #d4af37;',
-    'background:#0a1628;color:#f6dc8f;padding:8px 10px;font:600 14px sans-serif}',
-    '.mv-listen button:focus-visible,.mv-listen select:focus-visible{outline:3px solid #f6dc8f;outline-offset:2px}',
+    'background:var(--card);color:var(--gold-light);padding:8px 10px;font:600 14px sans-serif}',
+    '.mv-listen button:focus-visible,.mv-listen select:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}',
     '@media print{.mv-listen{display:none}}'
   ].join('');
   var style = document.createElement('style');

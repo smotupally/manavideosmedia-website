@@ -518,7 +518,8 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261129a">
+  <script>try{{var _t=localStorage.getItem('mvTheme');if(_t!=='dark'&&_t!=='light')_t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=_t;if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261221a">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0a1628">
@@ -1255,7 +1256,8 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="styles.css?v=20261129a">
+ <script>try{{var _t=localStorage.getItem('mvTheme');if(_t!=='dark'&&_t!=='light')_t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=_t;if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{}}</script>
+ <link rel="stylesheet" href="styles.css?v=20261221a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
  <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -1653,39 +1655,65 @@ def rebuild_rss():
         img_url = (f"https://manavideosmedia.com/images/{fp.stem}.webp"
                    if img.exists() else
                    "https://manavideosmedia.com/og-image.png")
-        items.append((date_str, title, fp.stem, desc, category, img_url))
+        bullets = re.findall(r'<p><strong>•</strong>\s*(.*?)</p>', content, re.S)
+        if bullets:
+            cats = ["community"]
+            for b in bullets:
+                for c in classify_all(_txt(b)):
+                    if c not in cats:
+                        cats.append(c)
+        else:
+            primary = classify(title)
+            cats = [primary] + [c for c in classify_all(title) if c != primary]
+        items.append((date_str, title, fp.stem, desc, category, img_url, cats))
     items.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    rss = """<?xml version="1.0" encoding="UTF-8"?>
+
+    def _feed(feed_items, feed_title, feed_desc, feed_file, page_url):
+        rss = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
-  <title>Mana Videos Media</title>
-  <link>https://manavideosmedia.com/</link>
-  <description>USA Telugu News, Every Morning &amp; Evening</description>
+  <title>{xesc(feed_title)}</title>
+  <link>{page_url}</link>
+  <description>{xesc(feed_desc)}</description>
   <language>en</language>
-  <atom:link href="https://manavideosmedia.com/rss.xml" rel="self" type="application/rss+xml" />
+  <atom:link href="https://manavideosmedia.com/{feed_file}" rel="self" type="application/rss+xml" />
 """
-    for date_str, title, stem, desc, category, img_url in items[:50]:
-        try:
-            from datetime import datetime as dt
-            pubdate = dt.strptime(date_str, '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0000')
-        except Exception:
-            pubdate = date_str
-        rss += f"""  <item>
-    <title>{xesc(title)}</title>
-    <link>https://manavideosmedia.com/articles/{stem}.html</link>
-    <guid isPermaLink="true">https://manavideosmedia.com/articles/{stem}.html</guid>
-    <pubDate>{pubdate}</pubDate>
-"""
-        if desc:
-            rss += f"    <description>{xesc(desc)}</description>\n"
-        if category:
-            rss += f"    <category>{xesc(category)}</category>\n"
-        rss += (f'    <media:content url="{xesc(img_url)}" medium="image" />\n'
-                f'    <enclosure url="{xesc(img_url)}" type="image/'
-                f'{"webp" if img_url.endswith(".webp") else "png"}" />\n'
-                "  </item>\n")
-    rss += "</channel>\n</rss>\n"
-    (SITE / "rss.xml").write_text(rss)
+        for date_str, title, stem, desc, category, img_url, cats in feed_items[:50]:
+            try:
+                from datetime import datetime as dt
+                pubdate = dt.strptime(date_str, '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0000')
+            except Exception:
+                pubdate = date_str
+            rss += f"""  <item>
+        <title>{xesc(title)}</title>
+        <link>https://manavideosmedia.com/articles/{stem}.html</link>
+        <guid isPermaLink="true">https://manavideosmedia.com/articles/{stem}.html</guid>
+        <pubDate>{pubdate}</pubDate>
+    """
+            if desc:
+                rss += f"    <description>{xesc(desc)}</description>\n"
+            if category:
+                rss += f"    <category>{xesc(category)}</category>\n"
+            rss += (f'    <media:content url="{xesc(img_url)}" medium="image" />\n'
+                    f'    <enclosure url="{xesc(img_url)}" type="image/'
+                    f'{"webp" if img_url.endswith(".webp") else "png"}" />\n'
+                    "  </item>\n")
+        rss += "</channel>\n</rss>\n"
+        (SITE / feed_file).write_text(rss)
+        return len(feed_items[:50])
+
+    _feed(items, "Mana Videos Media",
+          "USA Telugu News, Every Morning & Evening",
+          "rss.xml", "https://manavideosmedia.com/")
+    # Category feeds (2026-12-21 batch 3): same enriched format,
+    # membership = same multi-tag classification as category pages.
+    for cat in ("visa", "community", "politics", "nri"):
+        n = _feed([it for it in items if cat in it[6]],
+                  f"Mana Videos Media — {CATEGORY_LABELS[cat]}",
+                  f"{CATEGORY_LABELS[cat]} news for Telugu America — Mana Videos Media",
+                  f"rss-{cat}.xml",
+                  f"https://manavideosmedia.com/{CATEGORY_PAGES[cat]['slug']}")
+        print(f"RSS rss-{cat}.xml: {n} items")
     print(f"RSS rebuilt: {len(items)} articles")
 
 def build_search_index():
@@ -1929,9 +1957,11 @@ def build_category_pages():
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="/styles.css?v=20261129a">
+ <script>try{{var _t=localStorage.getItem('mvTheme');if(_t!=='dark'&&_t!=='light')_t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=_t;if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{}}</script>
+ <link rel="stylesheet" href="/styles.css?v=20261221a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
+ <link rel="alternate" type="application/rss+xml" title="Mana Videos Media — {esc(label)} RSS" href="/rss-{cat}.xml">
  <link rel="icon" type="image/x-icon" href="/favicon.ico">
  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -2128,7 +2158,8 @@ def _page_shell(slug, title, description, h1, te_sub, intro, body_html, schema):
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="/styles.css?v=20261129a">
+ <script>try{{var _t=localStorage.getItem('mvTheme');if(_t!=='dark'&&_t!=='light')_t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=_t;if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{}}</script>
+ <link rel="stylesheet" href="/styles.css?v=20261221a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
  <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -2741,7 +2772,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "listen.js", "visa-help.html", "topic-h1b.html", "topic-opt.html", "topic-houston.html", "reels.html", "events.html", "corrections.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "listen.js", "theme.js", "article.js", "weather.js", "rss-visa.xml", "rss-community.xml", "rss-politics.xml", "rss-nri.xml", "styles.css", "visa-help.html", "topic-h1b.html", "topic-opt.html", "topic-houston.html", "reels.html", "events.html", "corrections.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})

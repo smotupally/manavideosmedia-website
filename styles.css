@@ -992,3 +992,38 @@ ul.navlinks .dropdown,
   .navlinks .dropdown { min-width: 250px; }
   .navlinks .dropdown a { font-size: 1rem; padding: 14px 22px; }
 }
+
+
+/* ---------- Light theme (2026-12-21, batch 3) ----------
+   Brand default stays dark navy; html[data-theme="light"] flips
+   the variables + hardcoded white headings. Early inline script
+   in <head> sets data-theme before first paint (no flash). */
+html[data-theme="light"] {
+  --navy: #f7f4ec; --navy-2: #ffffff; --navy-3: #efe8d8;
+  --gold: #9a7b24; --gold-light: #7d621a;
+  --text: #1c2433; --muted: #55617a; --border: #ddd2ba; --card: #ffffff;
+}
+html[data-theme="light"] body { background: var(--navy); color: var(--text); }
+html[data-theme="light"] .topbar { background: #efe8d8; }
+html[data-theme="light"] .hero {
+  background: radial-gradient(1200px 500px at 50% -10%, #f3e9cf 0%, var(--navy) 60%);
+}
+html[data-theme="light"] .hero h1, html[data-theme="light"] .section-head h2,
+html[data-theme="light"] .card h3, html[data-theme="light"] .card h3 a,
+html[data-theme="light"] .chan h3, html[data-theme="light"] .chan h3 a,
+html[data-theme="light"] .field label, html[data-theme="light"] .share-label,
+html[data-theme="light"] .about-hero h1, html[data-theme="light"] .page-hero h1,
+html[data-theme="light"] .archive-month h2, html[data-theme="light"] .trending-card h3,
+html[data-theme="light"] .foot-grid h4, html[data-theme="light"] .foot-brand .logo,
+html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3 {
+  color: var(--text);
+}
+html[data-theme="light"] footer, html[data-theme="light"] .trending { background: #efe8d8; }
+html[data-theme="light"] .date-label { color: var(--muted); }
+html[data-theme="light"] .search-wrap input[type="date"]::-webkit-datetime-edit { color: var(--text); }
+html[data-theme="light"] .conv-box input { color: var(--text); }
+html[data-theme="light"] .dropdown, html[data-theme="light"] .mnav-panel {
+  background: #ffffff; color: var(--text);
+}
+html[data-theme="light"] input, html[data-theme="light"] select,
+html[data-theme="light"] textarea { color: var(--text); }

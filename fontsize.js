@@ -35,13 +35,13 @@
     '.mv-fontsize{display:inline-flex;align-items:center;gap:0;margin-left:12px;',
     'border:1px solid #d4af37;border-radius:999px;overflow:hidden;vertical-align:middle}',
     '.mv-fontsize button{min-width:44px;min-height:44px;padding:7px 12px;border:0;',
-    'background:transparent;color:#f6dc8f;cursor:pointer;',
+    'background:transparent;color:var(--gold-light);cursor:pointer;',
     'font:700 15px "Noto Sans","Noto Sans Telugu",sans-serif;line-height:1}',
     '.mv-fontsize button[data-step="1"]{font-size:19px}',
     '.mv-fontsize button[disabled]{opacity:.35;cursor:default}',
     '.mv-fontsize button:not([disabled]):hover{background:rgba(212,175,55,.18)}',
-    '.mv-fontsize button:focus-visible{outline:3px solid #f6dc8f;outline-offset:-3px}',
-    '.mv-fontsize .mv-fontsize-pct{min-width:48px;text-align:center;color:#f6dc8f;',
+    '.mv-fontsize button:focus-visible{outline:3px solid var(--gold-light);outline-offset:-3px}',
+    '.mv-fontsize .mv-fontsize-pct{min-width:48px;text-align:center;color:var(--gold-light);',
     'font:600 13px "Noto Sans","Noto Sans Telugu",sans-serif}',
     /* Body-only scaling; headings inside the body scale in em so the
        hierarchy holds at every step without touching page chrome. */

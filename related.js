@@ -33,10 +33,10 @@
       var older = pos < items.length - 1 ? items[pos + 1] : null;
       var st = document.createElement('style');
       st.textContent = '.mv-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}' +
-        '.mv-prevnext a{display:block;background:#101f38;border:1px solid #1b2c4a;border-radius:10px;padding:14px;text-decoration:none}' +
+        '.mv-prevnext a{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-decoration:none}' +
         '.mv-prevnext a:hover{border-color:#d4af37}' +
         '.mv-pn-label{display:block;color:#d4af37;font:700 12px "Noto Sans","Noto Sans Telugu",sans-serif;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}' +
-        '.mv-pn-title{display:block;color:#e6ecf5;font:600 15px/1.45 "Noto Sans","Noto Sans Telugu",sans-serif}' +
+        '.mv-pn-title{display:block;color:var(--text);font:600 15px/1.45 "Noto Sans","Noto Sans Telugu",sans-serif}' +
         '.mv-pn-older{text-align:right}.mv-pn-empty{visibility:hidden}' +
         '@media (max-width:640px){.mv-prevnext{grid-template-columns:1fr}.mv-pn-older{text-align:left}.mv-pn-empty{display:none}}';
       document.head.appendChild(st);
