@@ -1737,8 +1737,8 @@
       });}
 
     /* ---- india usa time: live clocks + optional call planner ---- */
-    var TC_ZONES=[["India (IST)","Asia/Kolkata"],["Houston / Dallas / Chicago","America/Chicago"],
-      ["New York / Atlanta","America/New_York"],["California","America/Los_Angeles"]];
+    var TC_ZONES=[["India (IST)","Asia/Kolkata"],["Texas (CST)","America/Chicago"],
+      ["Eastern (EST)","America/New_York"],["Pacific (PST)","America/Los_Angeles"]];
     var tcCard=function(label,t,highlight){
       return '<div class="phrase-card" style="cursor:default;'+(highlight?"border-color:var(--gold)":"")+
         '"><span><strong>'+label+'</strong><br><span style="color:var(--muted)">'+t+"</span></span></div>";};
@@ -1760,10 +1760,11 @@
       var base=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),h,min));
       var diff=(base-new Date(base.toLocaleString("en-US",{timeZone:from.value})));
       var target=new Date(base.getTime()+diff);
-      out.innerHTML=TC_ZONES.map(function(z){
+      out.innerHTML='<p class="desc" style="margin-bottom:10px">That call time in each place:</p>'+
+        TC_ZONES.map(function(z){
         var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
           timeZone:z[1],weekday:"short"}).format(target);
-        return tcCard(z[0],t,z[1]===from.value);
+        return tcCard(z[0]+(z[1]===from.value?" — your time":""),t,z[1]===from.value);
       }).join("");
     };
     if($("#tc-result")){
