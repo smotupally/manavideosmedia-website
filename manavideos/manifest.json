@@ -1,12 +1,12 @@
 {
-  "name": "Mana Videos — Watch Learn Play",
+  "name": "Mana Videos \u2014 Watch Learn Play",
   "short_name": "Mana Videos",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0a1628",
   "theme_color": "#0a1628",
-  "description": "Telugu stories, history, music, kids, kitchen and more — Watch, Learn, Play.",
+  "description": "Telugu stories, history, music, kids, kitchen and more \u2014 Watch, Learn, Play.",
   "icons": [
     {
       "src": "icon-192.png",
@@ -77,5 +77,20 @@
         }
       ]
     }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "og.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Mana Videos \u2014 Watch Learn Play"
+    }
+  ],
+  "categories": [
+    "entertainment",
+    "education"
+  ],
+  "lang": "te",
+  "dir": "ltr"
 }

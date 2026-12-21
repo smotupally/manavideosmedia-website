@@ -42,6 +42,18 @@
         "about": { "@type": "Organization", "name": ch.name,
           "sameAs": "https://www.instagram.com/" + ch.handle + "/" }
       });
+      (ch.videos || []).forEach(function (v) {
+        graph.push({
+          "@type": "VideoObject",
+          "name": v.title || ch.name,
+          "description": ch.tagline + " — @" + ch.handle,
+          "thumbnailUrl": "https://www.instagram.com/p/" + v.reel + "/media/?size=l",
+          "embedUrl": "https://www.instagram.com/reel/" + v.reel + "/embed",
+          "url": base + "/watch?channel=" + ch.id + "&v=" + v.reel,
+          "publisher": { "@id": base + "/#org" },
+          "inLanguage": ch.id === "devops" ? "en" : "te"
+        });
+      });
     }
   } else if (page === "calendar" && window.MV_CALENDAR_2027) {
     graph.push({

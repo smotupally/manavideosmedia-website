@@ -23,7 +23,25 @@
     if (a.getAttribute("data-nav") === page) a.classList.add("active");
   });
 
-  /* breadcrumbs + back-to-top */
+  /* prefetch watch feed on intent/idle */
+    var prefetchedWatch = false;
+    var prefetchWatch = function () {
+      if (prefetchedWatch || document.body.getAttribute("data-page") === "watch") return;
+      prefetchedWatch = true;
+      ["/watch", "/data.js"].forEach(function (href) {
+        var l = document.createElement("link");
+        l.rel = "prefetch"; l.href = href; document.head.appendChild(l);
+      });
+    };
+    document.addEventListener("mouseover", function (e) {
+      if (e.target.closest && e.target.closest('a[href^="/watch"]')) prefetchWatch();
+    }, { passive: true });
+    document.addEventListener("touchstart", function (e) {
+      if (e.target.closest && e.target.closest('a[href^="/watch"]')) prefetchWatch();
+    }, { passive: true });
+    if ("requestIdleCallback" in window) requestIdleCallback(prefetchWatch, { timeout: 4000 });
+
+    /* breadcrumbs + back-to-top */
   if (page && page !== "home" && page !== "watch") {
     var NAMES = { kids: "Kids Zone", learn: "Learn", play: "Play & Create",
       studio: "Studio", calendar: "2027 Telugu Calendar" };
