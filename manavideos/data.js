@@ -216,6 +216,39 @@ window.MV_LEARN_DECKS = [
       { big: "దయచేసి", head: "Dayachesi", body: "Please — the magic word, in every language." },
       { big: "మళ్ళీ కలుద్దాం", head: "Malli kaluddam", body: "Let us meet again. See you soon!" }
     ]
+  },
+  {
+    id: "docker", title: "Docker Basics", subtitle: "6 slides · 1 minute",
+    slides: [
+      { big: "Image", head: "Docker Image", body: "A read-only template with your app and everything it needs. Build once, run anywhere." },
+      { big: "Container", head: "Container", body: "A running copy of an image — isolated, lightweight, starts in seconds." },
+      { big: "Dockerfile", head: "Dockerfile", body: "The recipe: base image, copy code, install, run command. Version it like code." },
+      { big: "Registry", head: "Registry", body: "Where images live — Docker Hub or a private registry. Push once, pull everywhere." },
+      { big: "Volume", head: "Volumes", body: "Containers are temporary; volumes keep data safe outside the container." },
+      { big: "Compose", head: "Docker Compose", body: "Run app + database + cache together with one file and one command." }
+    ]
+  },
+  {
+    id: "kubernetes", title: "Kubernetes Basics", subtitle: "6 slides · 1 minute",
+    slides: [
+      { big: "Pod", head: "Pod", body: "The smallest unit — one or more containers that run together." },
+      { big: "Deployment", head: "Deployment", body: "Say how many copies you want. Kubernetes keeps that many running, always." },
+      { big: "Service", head: "Service", body: "A stable address for your pods, even as pods come and go." },
+      { big: "Scaling", head: "Auto-scaling", body: "Traffic grows? More pods. Traffic drops? Fewer pods. Automatic." },
+      { big: "Self-heal", head: "Self-healing", body: "A pod crashes, Kubernetes restarts it. A node dies, pods move elsewhere." },
+      { big: "kubectl", head: "kubectl", body: "The command line to talk to your cluster: get pods, apply, logs, describe." }
+    ]
+  },
+  {
+    id: "telugu2", title: "Telugu Phrases 2", subtitle: "At home & with family",
+    slides: [
+      { big: "భోజనం చేశారా?", head: "Bhojanam chesara?", body: "Have you eaten? The most caring Telugu question." },
+      { big: "అమ్మా, నాన్నా", head: "Amma, Nanna", body: "Mother, Father — the first words of every Telugu home." },
+      { big: "జాగ్రత్తగా వెళ్ళండి", head: "Jagratthaga vellandi", body: "Go safely — said when someone leaves home." },
+      { big: "చాలా బాగుంది", head: "Chala bagundi", body: "It is very good / very nice. Great for food compliments!" },
+      { big: "కొంచెం ఆగండి", head: "Konchem aagandi", body: "Please wait a little." },
+      { big: "శుభ రాత్రి", head: "Shubha ratri", body: "Good night. Sleep well!" }
+    ]
   }
 ];
 
