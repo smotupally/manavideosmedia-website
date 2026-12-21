@@ -25,8 +25,12 @@
 
   /* ================= HOME ================= */
   function videoCard(ch, v) {
+    var cover = ch.id === "music"
+      ? '<img class="thumb-img" loading="lazy" alt="" src="https://www.instagram.com/p/' +
+        v.reel + '/media/?size=l" onerror="this.remove()">'
+      : "";
     return '<a class="vcard" href="/watch?channel=' + ch.id + "&v=" + v.reel + '">' +
-      '<div class="thumb" style="--thumb:' + ch.color + '">' +
+      '<div class="thumb" style="--thumb:' + ch.color + '">' + cover +
       '<div class="tt te">' + esc(v.title) + "</div>" +
       '<span class="play">' + PLAY_SVG + "</span></div>" +
       '<div class="meta"><div class="t te">' + esc(v.title) + "</div>" +
