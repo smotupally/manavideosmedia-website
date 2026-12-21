@@ -305,7 +305,9 @@
         '<a class="btn gold" href="/horoscope">Rasi phalalu</a>' +
         '<a class="btn ghost" href="/play">Make a greeting card</a>' +
         '<button class="btn ghost" id="cal-print" type="button">Print calendar</button>' +
-        '<button class="btn ghost" id="cal-ics-all" type="button">Download full year (.ics)</button></div>' +
+        '<button class="btn ghost" id="cal-ics-all" type="button">Download full year (.ics)</button>' +
+        '<button class="btn ghost" id="cal-wa" type="button">Share on WhatsApp</button>' +
+        '<button class="btn ghost" id="cal-copy" type="button">Copy as text</button></div>' +
         '<div class="btn-row" style="margin:0 0 14px">' +
         '<button class="btn small gold" id="cal-view-list" type="button">List view</button>' +
         '<button class="btn small ghost" id="cal-view-grid" type="button">Month grid</button>' +
@@ -412,6 +414,31 @@
         a.href = url; a.download = "telugu-calendar-2027.ics";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      });
+      function calendarText() {
+        var lines = ["🪔 *2027 Telugu Calendar — Major Festivals*", ""];
+        window.MV_CALENDAR_2027.filter(function (f) { return f[4]; }).forEach(function (f) {
+          var d = new Date(f[0] + "T00:00:00");
+          lines.push("• " + f[1] + " (" + f[2] + ") — " +
+            DAYS[d.getDay()].slice(0, 3) + ", " + d.getDate() + " " + MONTHS[d.getMonth()]);
+        });
+        lines.push("", "Full calendar, muhurtham dates & holidays: https://manavideos.com/calendar",
+          "— Mana Videos");
+        return lines.join("\n");
+      }
+      var waBtn = $("#cal-wa");
+      if (waBtn) waBtn.addEventListener("click", function () {
+        window.open("https://wa.me/?text=" + encodeURIComponent(calendarText()), "_blank", "noopener");
+      });
+      var copyBtn = $("#cal-copy");
+      if (copyBtn) copyBtn.addEventListener("click", function () {
+        var done = function () {
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(function () { copyBtn.textContent = "Copy as text"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(calendarText()).then(done).catch(done);
+        } else done();
       });
       var majorBtn = $("#cal-major"), majorOnly = false;
       if (majorBtn) majorBtn.addEventListener("click", function () {
