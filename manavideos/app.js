@@ -1095,9 +1095,41 @@
       showQuestion();
     }
   }
+  /* install prompt (Android/Chrome) */
+  var deferredInstall = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferredInstall = e;
+    if (page !== "home") return;
+    var wrap = document.querySelector("#festival-strip");
+    if (!wrap || document.getElementById("install-card")) return;
+    var card = document.createElement("button");
+    card.type = "button"; card.id = "install-card"; card.className = "phrase-card";
+    card.innerHTML = '<span class="festival-emoji">📲</span><span><strong>Install Mana Videos app</strong><br>' +
+      '<span style="color:var(--muted)">Add to home screen — opens like an app, works offline for pages</span></span>';
+    wrap.parentNode.insertBefore(card, wrap.nextSibling);
+    card.addEventListener("click", function () {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () { card.remove(); deferredInstall = null; });
+    });
+  });
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js").catch(function () {});
+      navigator.serviceWorker.register("/sw.js").then(function (reg) {
+        reg.addEventListener("updatefound", function () {
+          var nw = reg.installing; if (!nw) return;
+          nw.addEventListener("statechange", function () {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              var toast = document.createElement("button");
+              toast.type = "button"; toast.id = "update-toast";
+              toast.textContent = "✨ New version available — tap to refresh";
+              toast.addEventListener("click", function () { location.reload(); });
+              document.body.appendChild(toast);
+              setTimeout(function () { toast.remove(); }, 15000);
+            }
+          });
+        });
+      }).catch(function () {});
     });
   }
 })();

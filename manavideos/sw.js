@@ -1,5 +1,5 @@
 /* Mana Videos service worker — offline shell, always fresh when online */
-var CACHE = "manavideos-v4";
+var CACHE = "manavideos-v5";
 var SHELL = [
   "/", "/watch", "/kids", "/learn", "/play", "/studio",
   "/kathalu", "/history", "/music", "/kitchen", "/beauty", "/automotive", "/devops", "/dj", "/horoscope", "/calendar",

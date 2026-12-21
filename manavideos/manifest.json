@@ -1,12 +1,12 @@
 {
-  "name": "Mana Videos \u2014 Watch Learn Play",
+  "name": "Mana Videos — Watch Learn Play",
   "short_name": "Mana Videos",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0a1628",
   "theme_color": "#0a1628",
-  "description": "Telugu stories, history, music, kids, kitchen and more \u2014 Watch, Learn, Play.",
+  "description": "Telugu stories, history, music, kids, kitchen and more — Watch, Learn, Play.",
   "icons": [
     {
       "src": "icon-192.png",
@@ -30,6 +30,52 @@
       "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Watch reels",
+      "short_name": "Watch",
+      "url": "/watch",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Kids Zone",
+      "short_name": "Kids",
+      "url": "/kids",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Horoscope",
+      "short_name": "Horoscope",
+      "url": "/horoscope",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "2027 Telugu Calendar",
+      "short_name": "Calendar",
+      "url": "/calendar",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

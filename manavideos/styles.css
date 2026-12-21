@@ -441,3 +441,8 @@ button.cal-grid-day.major{background:var(--gold);color:#1a1206}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;
     scroll-behavior:auto!important}
 }
+
+#update-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:70;
+  background:var(--gold);color:#1a1206;border:none;border-radius:999px;padding:13px 20px;
+  font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);font-family:inherit}
+@media(min-width:769px){#update-toast{bottom:28px}}
