@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221zs"></head>
+<link rel="stylesheet" href="styles.css?v=20261221zt"></head>
 <body data-page="play">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="header-in">
@@ -33,6 +33,12 @@
 <a href="#riddle-tool"><span>🧩</span><strong>Riddles</strong><small>Podupu kathalu</small></a>
 <a href="#birthday-tool"><span>🎂</span><strong>Age + Star</strong><small>Birthday finder</small></a>
 <a href="#proverb-tool"><span>📜</span><strong>Proverbs</strong><small>Samethalu</small></a>
+<a href="#antakshari-tool"><span>🎤</span><strong>Antakshari</strong><small>Singing game</small></a>
+<a href="#wordsearch-tool"><span>🔎</span><strong>Word Search</strong><small>Find hidden words</small></a>
+<a href="#converter-tool"><span>🔄</span><strong>Unit Converter</strong><small>India ↔ USA</small></a>
+<a href="#numerology-tool"><span>🔢</span><strong>Numerology</strong><small>Lucky number</small></a>
+<a href="#wallpaper-tool"><span>📱</span><strong>Wallpaper</strong><small>2027 calendar</small></a>
+<a href="#spice-tool"><span>🌶️</span><strong>Spice Names</strong><small>Telugu ↔ English</small></a>
 <a href="/calendar"><span>🪔</span><strong>2027 Calendar</strong><small>Festivals & muhurtham</small></a>
 </nav>
 
@@ -180,7 +186,67 @@
 </div></div>
 <canvas class="preview" id="name-canvas" width="1080" height="1080" aria-label="Name card preview"></canvas>
 </div></div>
-</section></main>
+</section>
+<div class="tool" id="antakshari-tool">
+<h3>Antakshari · అంతాక్షరి</h3>
+<p class="desc">Sing a song starting with this letter before time runs out!</p>
+<div class="phrase-card" style="cursor:default"><span style="font-size:2.6rem" id="anta-letter">అ</span>
+<span><strong id="anta-trans" style="font-size:1.3rem">a</strong><br>
+<span style="color:var(--muted)" id="anta-timer">30 seconds</span></span></div>
+<div class="btn-row">
+<button class="btn gold" id="anta-start" type="button">▶ Start timer</button>
+<button class="btn ghost" id="anta-next" type="button">Next letter</button>
+</div></div>
+
+<div class="tool" id="wordsearch-tool">
+<h3>Word Search · పదాల వేట</h3>
+<p class="desc">Tap letters in order to spell each hidden word.</p>
+<div id="ws-words" class="btn-row" style="margin:0 0 14px"></div>
+<div id="ws-grid" class="ws-grid"></div>
+<p class="desc" id="ws-status" style="margin-top:12px"></p>
+<div class="btn-row"><button class="btn ghost" id="ws-new" type="button">New puzzle</button></div>
+</div>
+
+<div class="tool" id="converter-tool">
+<h3>India ↔ USA Converter</h3>
+<p class="desc">Everyday units, both ways.</p>
+<div class="field"><label for="conv-type">Convert</label>
+<select id="conv-type">
+<option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option>
+<option value="km-mi">Kilometers → Miles</option><option value="mi-km">Miles → Kilometers</option>
+<option value="c-f">Celsius → Fahrenheit</option><option value="f-c">Fahrenheit → Celsius</option>
+<option value="cm-in">Centimeters → Inches</option><option value="in-cm">Inches → Centimeters</option>
+<option value="l-gal">Liters → Gallons</option><option value="gal-l">Gallons → Liters</option>
+</select></div>
+<div class="field"><label for="conv-input">Value</label>
+<input type="text" inputmode="decimal" id="conv-input" placeholder="e.g. 70"></div>
+<div id="conv-result"></div>
+</div>
+
+<div class="tool" id="numerology-tool">
+<h3>Name Numerology · అదృష్ట సంఖ్య</h3>
+<p class="desc">Your lucky number from your name.</p>
+<div class="field"><label for="num-name">Your name</label>
+<input type="text" id="num-name" placeholder="e.g. Somesh"></div>
+<div id="num-result"></div>
+</div>
+
+<div class="tool" id="wallpaper-tool">
+<h3>2027 Calendar Wallpaper</h3>
+<p class="desc">Any month as a phone wallpaper, festival days in gold.</p>
+<div class="field"><label for="wp-month">Month</label><select id="wp-month"></select></div>
+<canvas id="wp-canvas" class="preview" width="540" height="960"></canvas>
+<div class="btn-row"><button class="btn gold" id="wp-download" type="button">Download wallpaper</button></div>
+</div>
+
+<div class="tool" id="spice-tool">
+<h3>Kitchen Spice Names · మసాలా దినుసులు</h3>
+<p class="desc">Telugu ↔ English spice guide.</p>
+<div class="field"><label for="spice-search">Search spice</label>
+<input type="text" id="spice-search" placeholder="e.g. haldi, turmeric, పసుపు"></div>
+<div id="spice-grid" class="tool-index"></div>
+</div>
+</main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>MANA VIDEOS</h4><ul>
 <li><a href="/watch">Watch</a></li><li><a href="/kids">Kids Zone</a></li>
@@ -197,7 +263,7 @@
 <p class="fine">© Mana Videos · Watch · Learn · Play · <span class="te">నిజాయితీగా, ప్రతిరోజూ ఎదుగుదాం.</span></p>
 </div></footer>
 <nav class="bottom" aria-label="Mobile"><a href="/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a><a href="/watch" data-nav="watch"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>Watch</a><a href="/kids" data-nav="kids"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.6-1.4 2.4H9c0-.8-.5-1.5-1.4-2.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 19h6v1.5a2.5 2.5 0 0 1-6 0z"/></svg>Kids</a><a href="/learn" data-nav="learn"><svg viewBox="0 0 24 24"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 15h13v-2H7a1 1 0 0 0 0 2z"/></svg>Learn</a><a href="/play" data-nav="play"><svg viewBox="0 0 24 24"><path d="M21.6 16.2 12 3 2.4 16.2a2.4 2.4 0 0 0 2 3.8h15.2a2.4 2.4 0 0 0 2-3.8zM12 17.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg>Play</a></nav>
-<script src="data.js?v=20261221zs"></script>
-<script src="twister-audio.js?v=20261221zs"></script><script src="app.js?v=20261221zs"></script>
-<script src="sd.js?v=20261221zs"></script>
+<script src="data.js?v=20261221zt"></script>
+<script src="twister-audio.js?v=20261221zt"></script><script src="app.js?v=20261221zt"></script>
+<script src="sd.js?v=20261221zt"></script>
 </body></html>

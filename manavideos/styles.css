@@ -509,3 +509,8 @@ background:var(--navy2);color:var(--text);font-size:1.05rem;font-weight:700;font
 
 /* brand typography: Poppins headings, Inter body */
 h1,h2,h3,.brand .bname,.hero h1,.tool h3,.btn{font-family:"Poppins","Inter",system-ui,"Noto Sans Telugu",sans-serif}
+.ws-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:420px}
+.ws-grid button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--navy2);
+color:var(--text);font-weight:800;font-size:1.05rem;cursor:pointer;font-family:inherit}
+.ws-grid button.sel{background:var(--gold);color:#1a1206}
+.ws-grid button.found{background:rgba(46,160,90,.35);border-color:#2ea05a}

@@ -1350,6 +1350,181 @@
       var tzEl = $("#dob-tz"); if (tzEl) tzEl.addEventListener("change", calcDob);
     }
 
+
+    /* ---- antakshari ---- */
+    var ANTA=[["అ","a"],["ఆ","aa"],["ఇ","i"],["ఈ","ee"],["ఉ","u"],["ఊ","oo"],["ఎ","e"],["ఏ","ae"],["ఒ","o"],["ఓ","oo"],
+    ["క","ka"],["గ","ga"],["చ","cha"],["జ","ja"],["ట","ta"],["డ","da"],["త","tha"],["ద","dha"],["న","na"],["ప","pa"],
+    ["బ","ba"],["మ","ma"],["య","ya"],["ర","ra"],["ల","la"],["వ","va"],["శ","sha"],["స","sa"],["హ","ha"]];
+    var antaTimer=null;
+    var antaPick=function(){
+      var x=ANTA[Math.floor(Math.random()*ANTA.length)];
+      $("#anta-letter").textContent=x[0];$("#anta-trans").textContent=x[1];
+      $("#anta-timer").textContent="30 seconds";
+      if(antaTimer)clearInterval(antaTimer);
+    };
+    if($("#anta-next")){antaPick();
+      $("#anta-next").addEventListener("click",antaPick);
+      $("#anta-start").addEventListener("click",function(){
+        var left=30;if(antaTimer)clearInterval(antaTimer);
+        $("#anta-timer").textContent=left+" seconds… sing!";
+        antaTimer=setInterval(function(){left--;
+          $("#anta-timer").textContent=left>0?left+" seconds… sing!":"⏰ Time up! Next letter 👉";
+          if(left<=0)clearInterval(antaTimer);},1000);
+      });}
+
+    /* ---- word search ---- */
+    var WS_POOL=["KATHA","MUSIC","HOROSCOPE","KITCHEN","HISTORY","DEVOPS","BEAUTY","TELUGU","MANA","VIDEO","FESTIVAL","CALENDAR"];
+    var wsWords=[],wsSel=[],wsFound=[];
+    var wsBuild=function(){
+      var grid=$("#ws-grid");if(!grid)return;
+      wsWords=WS_POOL.slice().sort(function(){return Math.random()-.5;}).slice(0,4)
+        .filter(function(w){return w.length<=8;});
+      var rows=8,cols=8,cells=Array(rows*cols).fill("");
+      wsWords.forEach(function(w,i){
+        var r=i*2,start=Math.floor(Math.random()*(cols-w.length+1));
+        for(var k=0;k<w.length;k++)cells[r*cols+start+k]=w[k];
+      });
+      var alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      cells=cells.map(function(c){return c||alpha[Math.floor(Math.random()*26)];});
+      wsSel=[];wsFound=[];
+      grid.innerHTML=cells.map(function(c,i){
+        return '<button type="button" data-i="'+i+'">'+c+'</button>';}).join("");
+      $("#ws-words").innerHTML=wsWords.map(function(w){
+        return '<span class="muh-chip" data-w="'+w+'">'+w+'</span>';}).join("");
+      $("#ws-status").textContent="Find: "+wsWords.join(", ");
+      grid.querySelectorAll("button").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          if(btn.classList.contains("found"))return;
+          btn.classList.toggle("sel");
+          var i=Number(btn.getAttribute("data-i"));
+          wsSel=wsSel.includes(i)?wsSel.filter(function(x){return x!==i;}):wsSel.concat(i);
+          var spelled=wsSel.map(function(x){return cells[x];}).join("");
+          var hit=wsWords.filter(function(w){return w===spelled&&!wsFound.includes(w);})[0];
+          if(hit){wsFound.push(hit);
+            wsSel.forEach(function(x){grid.children[x].classList.remove("sel");grid.children[x].classList.add("found");});
+            wsSel=[];
+            var chip=document.querySelector('[data-w="'+hit+'"]');
+            if(chip){chip.style.textDecoration="line-through";chip.style.opacity=".55";}
+            $("#ws-status").textContent=wsFound.length===wsWords.length?
+              "🎉 All words found! Great job!":"✅ "+hit+" found! "+(wsWords.length-wsFound.length)+" to go";
+          }else if(spelled.length>=8){wsSel=[];grid.querySelectorAll(".sel").forEach(function(b){b.classList.remove("sel");});}
+        });});
+    };
+    if($("#ws-new")){wsBuild();$("#ws-new").addEventListener("click",wsBuild);}
+
+    /* ---- converter ---- */
+    var CONV={"kg-lb":[function(v){return v*2.20462;},"kg","lb"],"lb-kg":[function(v){return v/2.20462;},"lb","kg"],
+    "km-mi":[function(v){return v*0.621371;},"km","miles"],"mi-km":[function(v){return v/0.621371;},"miles","km"],
+    "c-f":[function(v){return v*9/5+32;},"°C","°F"],"f-c":[function(v){return (v-32)*5/9;},"°F","°C"],
+    "cm-in":[function(v){return v/2.54;},"cm","inches"],"in-cm":[function(v){return v*2.54;},"inches","cm"],
+    "l-gal":[function(v){return v*0.264172;},"liters","gallons"],"gal-l":[function(v){return v/0.264172;},"gallons","liters"]};
+    var convRun=function(){
+      var t=$("#conv-type"),inp=$("#conv-input"),out=$("#conv-result");
+      if(!t||!inp||!out)return;
+      var v=parseFloat(inp.value);
+      if(isNaN(v)){out.innerHTML="";return;}
+      var c=CONV[t.value],r=c[0](v);
+      out.innerHTML='<div class="phrase-card" style="cursor:default"><span style="font-size:1.8rem">🔄</span><span>'+
+        '<strong>'+v+" "+c[1]+" = "+(Math.round(r*100)/100)+" "+c[2]+"</strong></span></div>";
+    };
+    if($("#conv-input")){$("#conv-input").addEventListener("input",convRun);
+      $("#conv-type").addEventListener("change",convRun);}
+
+    /* ---- numerology ---- */
+    var NUM_MEAN={1:"Leader — independent, confident, pioneer spirit",
+    2:"Peacemaker — gentle, intuitive, diplomatic",
+    3:"Creator — expressive, joyful, artistic",
+    4:"Builder — practical, disciplined, dependable",
+    5:"Explorer — freedom-loving, adaptable, energetic",
+    6:"Caretaker — loving, responsible, family-first",
+    7:"Thinker — spiritual, analytical, wise",
+    8:"Achiever — ambitious, powerful, prosperity-focused",
+    9:"Humanitarian — compassionate, generous, idealistic"};
+    var numRun=function(){
+      var inp=$("#num-name"),out=$("#num-result");if(!inp||!out)return;
+      var name=inp.value.toUpperCase().replace(/[^A-Z]/g,"");
+      if(!name){out.innerHTML="";return;}
+      var sum=0;for(var i=0;i<name.length;i++)sum+=(name.charCodeAt(i)-65)%9+1;
+      var n=sum;while(n>9)n=String(n).split("").reduce(function(a,b){return a+Number(b);},0);
+      out.innerHTML='<div class="phrase-card" style="cursor:default"><span style="font-size:2rem">🔢</span><span>'+
+        '<strong>Lucky number: '+n+"</strong><br><span style=\"color:var(--muted)\">"+NUM_MEAN[n]+"</span></span></div>";
+    };
+    if($("#num-name"))$("#num-name").addEventListener("input",numRun);
+
+    /* ---- calendar wallpaper ---- */
+    var wpDraw=function(){
+      var sel=$("#wp-month"),cv=$("#wp-canvas");if(!sel||!cv)return;
+      var m=Number(sel.value),ctx=cv.getContext("2d");
+      var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var grad=ctx.createLinearGradient(0,0,0,960);
+      grad.addColorStop(0,"#0a1628");grad.addColorStop(1,"#132a4d");
+      ctx.fillStyle=grad;ctx.fillRect(0,0,540,960);
+      ctx.fillStyle="#d4af37";ctx.font="800 44px Poppins, sans-serif";ctx.textAlign="center";
+      ctx.fillText(MONTHS[m]+" 2027",270,110);
+      ctx.fillStyle="#c9d6ea";ctx.font="600 20px Inter, sans-serif";
+      ctx.fillText("Mana Videos · Telugu Calendar",270,145);
+      var fest={};
+      (window.MV_CALENDAR_2027||[]).forEach(function(f){
+        var d=new Date(f[0]+"T00:00:00");
+        if(d.getMonth()===m)fest[d.getDate()]=f[1];});
+      var first=new Date(2027,m,1).getDay(),days=new Date(2027,m+1,0).getDate();
+      var cw=64,chh=64,x0=(540-cw*7)/2,y0=210;
+      ctx.font="700 18px Inter, sans-serif";
+      ["S","M","T","W","T","F","S"].forEach(function(d,i){
+        ctx.fillStyle="#8fa5c4";ctx.fillText(d,x0+cw*i+cw/2,y0);});
+      for(var day=1;day<=days;day++){
+        var idx=first+day-1,col=idx%7,row=Math.floor(idx/7);
+        var cx=x0+cw*col+cw/2,cy=y0+44+chh*row;
+        if(fest[day]){ctx.fillStyle="#d4af37";ctx.beginPath();
+          ctx.arc(cx,cy-7,26,0,Math.PI*2);ctx.fill();ctx.fillStyle="#1a1206";}
+        else ctx.fillStyle="#e8eef7";
+        ctx.font="700 22px Inter, sans-serif";ctx.fillText(String(day),cx,cy);
+      }
+      var list=Object.keys(fest).map(function(d){return d+" — "+fest[d];});
+      ctx.fillStyle="#f2d98c";ctx.font="600 19px Inter, sans-serif";ctx.textAlign="left";
+      list.slice(0,8).forEach(function(line,i){ctx.fillText("🪔 "+line,48,700+i*30);});
+      ctx.fillStyle="#8fa5c4";ctx.font="600 17px Inter, sans-serif";ctx.textAlign="center";
+      ctx.fillText("manavideos.com/calendar",270,920);
+    };
+    if($("#wp-month")){
+      var MONTHS2=["January","February","March","April","May","June","July","August","September","October","November","December"];
+      $("#wp-month").innerHTML=MONTHS2.map(function(m,i){
+        return '<option value="'+i+'">'+m+" 2027</option>";}).join("");
+      $("#wp-month").value=new Date().getMonth();
+      wpDraw();
+      $("#wp-month").addEventListener("change",wpDraw);
+      $("#wp-download").addEventListener("click",function(){
+        var cv=$("#wp-canvas");
+        var big=document.createElement("canvas");big.width=1080;big.height=1920;
+        big.getContext("2d").drawImage(cv,0,0,1080,1920);
+        if(typeof downloadCanvas==="function")downloadCanvas(big,"manavideos-calendar-wallpaper.png");
+      });}
+
+    /* ---- spice names ---- */
+    var SPICES=[["🌶️","మిరపకాయ","Mirapakaya","Red chilli"],["🟡","పసుపు","Pasupu","Turmeric"],
+    ["🟤","జీలకర్ర","Jeelakarra","Cumin"],["🌿","ధనియాలు","Dhaniyalu","Coriander seeds"],
+    ["⚫","ఆవాలు","Avalu","Mustard seeds"],["🟠","మెంతులు","Menthulu","Fenugreek"],
+    ["🧄","వెల్లుల్లి","Vellulli","Garlic"],["🫚","అల్లం","Allam","Ginger"],
+    ["🌶️","పచ్చిమిర్చి","Pachimirchi","Green chilli"],["🍃","కరివేపాకు","Karivepaku","Curry leaves"],
+    ["🟤","దాల్చిన చెక్క","Dalchina Chekka","Cinnamon"],["🟢","యాలకులు","Yalakulu","Cardamom"],
+    ["⚫","మిరియాలు","Miriyalu","Black pepper"],["🟤","లవంగాలు","Lavangalu","Cloves"],
+    ["🌰","జాజికాయ","Jajikaya","Nutmeg"],["🟡","ఇంగువ","Inguva","Asafoetida (hing)"],
+    ["🌿","సోంపు","Sompu","Fennel"],["🟤","గసగసాలు","Gasagasalu","Poppy seeds"],
+    ["🥜","వేరుశనగ","Verusanaga","Peanut"],["🌰","నువ్వులు","Nuvvulu","Sesame seeds"]];
+    var spiceRender=function(q){
+      var g=$("#spice-grid");if(!g)return;
+      q=(q||"").toLowerCase();
+      g.innerHTML=SPICES.filter(function(s){
+        return !q||(s[1]+s[2]+s[3]).toLowerCase().includes(q);})
+        .map(function(s){return '<div style="background:var(--card);border:1px solid var(--line);'+
+        'border-radius:16px;padding:16px"><span style="font-size:1.6rem">'+s[0]+"</span>"+
+        "<strong style=\"display:block;margin-top:6px\">"+s[1]+"</strong>"+
+        '<small style="color:var(--muted)">'+s[2]+" · "+s[3]+"</small></div>";}).join("")||
+        '<p class="desc">No spice found — try another name.</p>';
+    };
+    if($("#spice-grid")){spiceRender("");
+      $("#spice-search").addEventListener("input",function(){spiceRender(this.value);});}
+
     /* ---- proverbs ---- */
     var MV_PROVERBS = [["అల్పుడెప్పుడు పలుకు నాడంబరముగాను", "A shallow person always speaks pompously"], ["ఆదిలోనే హంసపాదు", "A flaw right at the beginning"], ["ఇంటి గుట్టు లంకకు చేటు", "Family secrets leaking out bring ruin"], ["ఉన్నది ఉన్నట్టు చెప్పితే ఊరంతా కోపం", "Speak the plain truth and the whole village gets angry"], ["ఎక్కడికెళ్లినా కుక్క తోక వంకరే", "A dog's tail stays crooked wherever it goes — nature doesn't change"], ["ఏనుగు ఎక్కిన వాడికి పల్లకీ ఎందుకు", "Why a palanquin for one who rides an elephant"], ["కాకి పిల్ల కాకికి ముద్దు", "A crow's chick is dear to the crow — every child is dear to its mother"], ["కాలం కలిసి వస్తే కర్రే పామవుతుంది", "When time favours you, even a stick becomes a snake (works in your favour)"], ["కుండ పగిలితే కుండే, మనసు పగిలితే మనసే", "A broken pot is just a pot; a broken heart is still a heart"], ["కొండను తవ్వి ఎలుకను పట్టినట్టు", "Digging a mountain to catch a mouse — huge effort, tiny result"], ["గోడ మీద పిల్లి వాటం", "Like a cat on a wall — sitting on the fence"], ["చేతిలో వెన్న ఉండగా నేతికోసం వెదకడం", "Searching for ghee while holding butter in hand"], ["జరిగినదానికి చింతించకు, జరగబోయేదానికి భయపడకు", "Don't grieve the past, don't fear the future"], ["తల్లి దీవెన తలదాచుకొనును", "A mother's blessing protects you"], ["దూరపు కొండలు నునుపు", "Distant hills look smooth — things look better from afar"], ["నిదానమే ప్రధానం", "Patience and steadiness are paramount"], ["పనిలో పని, పాటలో పాట", "Work while working, sing while singing — blend duty with joy"], ["పెద్దల మాట చద్దిమూట", "Elders' words are like packed food for the journey"], ["బుద్ధి గడ్డి తినడానికి పోతే, అదృష్టం అడ్డుపడుతుంది", "When wisdom goes grazing, luck blocks the way"], ["మనసుంటే మార్గముంటుంది", "Where there's a will, there's a way"], ["ముందు నుయ్యి, వెనుక గొయ్యి", "Well in front, pit behind — between a rock and a hard place"], ["రామాయణం విని రాముడికి సీత ఏమవుతుందని అడిగినట్టు", "Asking who Sita is to Rama after hearing the Ramayana"], ["వినదగునెవ్వరు చెప్పిన, వినినంతనె వేగపడక", "Listen to whoever speaks, but don't rush to act on hearing"], ["శ్రమే జయం", "Hard work is victory"], ["సమయానికి లేని సాయం, ఎందుకూ పనికిరాదు", "Help that doesn't come in time is useless"]];
     var pvIdx = Math.floor(Date.now() / 86400000) % MV_PROVERBS.length;
