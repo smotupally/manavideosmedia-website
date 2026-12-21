@@ -1303,6 +1303,37 @@
       var tzEl = $("#dob-tz"); if (tzEl) tzEl.addEventListener("change", calcDob);
     }
 
+    /* ---- proverbs ---- */
+    var MV_PROVERBS = [["అల్పుడెప్పుడు పలుకు నాడంబరముగాను", "A shallow person always speaks pompously"], ["ఆదిలోనే హంసపాదు", "A flaw right at the beginning"], ["ఇంటి గుట్టు లంకకు చేటు", "Family secrets leaking out bring ruin"], ["ఉన్నది ఉన్నట్టు చెప్పితే ఊరంతా కోపం", "Speak the plain truth and the whole village gets angry"], ["ఎక్కడికెళ్లినా కుక్క తోక వంకరే", "A dog's tail stays crooked wherever it goes — nature doesn't change"], ["ఏనుగు ఎక్కిన వాడికి పల్లకీ ఎందుకు", "Why a palanquin for one who rides an elephant"], ["కాకి పిల్ల కాకికి ముద్దు", "A crow's chick is dear to the crow — every child is dear to its mother"], ["కాలం కలిసి వస్తే కర్రే పామవుతుంది", "When time favours you, even a stick becomes a snake (works in your favour)"], ["కుండ పగిలితే కుండే, మనసు పగిలితే మనసే", "A broken pot is just a pot; a broken heart is still a heart"], ["కొండను తవ్వి ఎలుకను పట్టినట్టు", "Digging a mountain to catch a mouse — huge effort, tiny result"], ["గోడ మీద పిల్లి వాటం", "Like a cat on a wall — sitting on the fence"], ["చేతిలో వెన్న ఉండగా నేతికోసం వెదకడం", "Searching for ghee while holding butter in hand"], ["జరిగినదానికి చింతించకు, జరగబోయేదానికి భయపడకు", "Don't grieve the past, don't fear the future"], ["తల్లి దీవెన తలదాచుకొనును", "A mother's blessing protects you"], ["దూరపు కొండలు నునుపు", "Distant hills look smooth — things look better from afar"], ["నిదానమే ప్రధానం", "Patience and steadiness are paramount"], ["పనిలో పని, పాటలో పాట", "Work while working, sing while singing — blend duty with joy"], ["పెద్దల మాట చద్దిమూట", "Elders' words are like packed food for the journey"], ["బుద్ధి గడ్డి తినడానికి పోతే, అదృష్టం అడ్డుపడుతుంది", "When wisdom goes grazing, luck blocks the way"], ["మనసుంటే మార్గముంటుంది", "Where there's a will, there's a way"], ["ముందు నుయ్యి, వెనుక గొయ్యి", "Well in front, pit behind — between a rock and a hard place"], ["రామాయణం విని రాముడికి సీత ఏమవుతుందని అడిగినట్టు", "Asking who Sita is to Rama after hearing the Ramayana"], ["వినదగునెవ్వరు చెప్పిన, వినినంతనె వేగపడక", "Listen to whoever speaks, but don't rush to act on hearing"], ["శ్రమే జయం", "Hard work is victory"], ["సమయానికి లేని సాయం, ఎందుకూ పనికిరాదు", "Help that doesn't come in time is useless"]];
+    var pvIdx = Math.floor(Date.now() / 86400000) % MV_PROVERBS.length;
+    var pvTe = $("#proverb-te"), pvEn = $("#proverb-en"), pvC = $("#proverb-count");
+    if (pvTe) {
+      var showProverb = function () {
+        pvTe.textContent = MV_PROVERBS[pvIdx][0];
+        pvEn.textContent = MV_PROVERBS[pvIdx][1];
+        if (pvC) pvC.textContent = "Proverb " + (pvIdx + 1) + " of " + MV_PROVERBS.length + " · new one daily";
+      };
+      showProverb();
+      $("#proverb-next").addEventListener("click", function () {
+        pvIdx = (pvIdx + 1) % MV_PROVERBS.length; showProverb();
+      });
+      $("#proverb-hear").addEventListener("click", function () {
+        var play = function () {
+          var src = window.MV_PROVERB_AUDIO && window.MV_PROVERB_AUDIO[pvIdx];
+          if (!src) return false;
+          if (window.__pvAudio) window.__pvAudio.pause();
+          window.__pvAudio = new Audio(src);
+          window.__pvAudio.play().catch(function () {});
+          return true;
+        };
+        if (play()) return;
+        var sc = document.createElement("script");
+        sc.src = "proverb-audio.js?v=20261221zo";
+        sc.onload = play;
+        document.body.appendChild(sc);
+      });
+    }
+
     /* ---- riddles ---- */
     var MV_RIDDLES = [["కాళ్లు లేవు, నడక ఉంది; నోరు లేదు, మాట ఉంది. ఏమిటి?", "గడియారం (Clock)"], ["పగలు నిద్ర, రాత్రి మేల్కొను. ఏమిటి?", "గబ్బిలం (Bat)"], ["ఇంట్లో ఉంటుంది, ఇల్లు కాదు; నీళ్లలో ఉంటుంది, చేప కాదు. ఏమిటి?", "అద్దం (Mirror)"], ["తల ఉంది, మెదడు లేదు; కాళ్లు ఉన్నాయి, నడవదు. ఏమిటి?", "కుర్చీ (Chair)"], ["ఎంత తీసినా తరగదు, ఎంత వేసినా నిండదు. ఏమిటి?", "గొయ్యి / నుయ్యి (Pit/Well)"], ["ఆకుపచ్చ చొక్కా, ఎర్రని గుండె, నల్లని గింజలు. ఏమిటి?", "పుచ్చకాయ (Watermelon)"], ["చిన్నది కానీ ఇల్లంతా వెలుగు. ఏమిటి?", "దీపం (Lamp)"], ["నోరు తెరిస్తే నీళ్లు, మూస్తే మౌనం. ఏమిటి?", "కుళాయి (Tap)"], ["ఎగరదు కానీ రెక్కలు ఉన్నాయి; మాట్లాడదు కానీ కథలు చెబుతుంది. ఏమిటి?", "పుస్తకం (Book)"], ["పుట్టినప్పుడు నలుపు, పెరిగినప్పుడు తెలుపు. ఏమిటి?", "వెంట్రుకలు (Hair)"], ["రోజూ వస్తుంది, ఎప్పుడూ ఆలస్యం కాదు. ఏమిటి?", "సూర్యోదయం (Sunrise)"], ["చేతిలో పడితే బరువు, నీటిలో పడితే తేలుతుంది. ఏమిటి?", "పడవ (Boat)"]];
     var rdIdx = Math.floor(Math.random() * MV_RIDDLES.length), rdSeen = 1;
