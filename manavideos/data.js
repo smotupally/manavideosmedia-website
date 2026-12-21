@@ -249,6 +249,19 @@ window.MV_LEARN_DECKS = [
       { big: "కొంచెం ఆగండి", head: "Konchem aagandi", body: "Please wait a little." },
       { big: "శుభ రాత్రి", head: "Shubha ratri", body: "Good night. Sleep well!" }
     ]
+  },
+  {
+    id: "interview", title: "DevOps Interview Q&A", subtitle: "8 questions · crisp answers",
+    slides: [
+      { big: "Q1", head: "CI vs CD?", body: "CI builds and tests every change automatically. CD keeps tested code always ready to deploy — or deploys it automatically." },
+      { big: "Q2", head: "Container vs VM?", body: "A VM virtualizes hardware with its own OS. A container shares the host kernel — lighter, starts in seconds." },
+      { big: "Q3", head: "What is IaC?", body: "Infrastructure as Code: define servers and networks in files (Terraform). Versioned, repeatable, reviewable." },
+      { big: "Q4", head: "Blue-green vs canary?", body: "Blue-green switches all traffic to the new version at once. Canary sends a small percent first, then grows." },
+      { big: "Q5", head: "How do you handle secrets?", body: "Never in code or images. Use a secrets manager, inject at runtime, rotate regularly, least privilege." },
+      { big: "Q6", head: "Pod keeps crashing. Steps?", body: "kubectl describe pod, check events, logs --previous, probes, resources, image and config. Fix root cause, not just restart." },
+      { big: "Q7", head: "What is GitOps?", body: "Git is the single source of truth. An agent (Argo CD) continuously syncs the cluster to match the repo." },
+      { big: "Q8", head: "SLI, SLO, SLA?", body: "SLI is the measurement, SLO is your internal target, SLA is the contract promise to customers." }
+    ]
   }
 ];
 
