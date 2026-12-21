@@ -95,9 +95,10 @@
             '<div class="bt te">' + esc(it.v.title) + "</div>" +
             '<span class="bplay">' + PLAY_SVG + "</span>" +
             '<div class="bnote">Loading video… it plays right here</div></div>' +
-            '<iframe title="' + esc(it.v.title) + ' — @' + esc(it.ch.handle) +
-            '" src="' + embedUrl(it.v.reel) + '" loading="' + (i === idx ? "eager" : "lazy") +
-            '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+            /* No iframe here on purpose: only the ACTIVE slide gets one
+               (see syncEmbed). Keeping every embed alive made several
+               reels play audio at the same time. */
+            '<div class="embed-slot"></div></div>';
         }
         return '<div class="watch-slide"><div class="watch-card" style="--thumb:' + it.ch.color + '">' +
           '<span class="badge">Preview</span><h3>' + esc(it.ch.name) +
@@ -119,7 +120,35 @@
       metaTi.className = "ti te";
       progress.style.width = ((idx + 1) / items.length * 100) + "%";
       count.textContent = (idx + 1) + " / " + items.length;
+      syncEmbed();
     }
+    /* Exactly ONE live embed at a time: destroy every iframe except the
+       active slide's, so leaving a reel stops its audio immediately. */
+    function syncEmbed() {
+      var slides = track.children;
+      for (var s = 0; s < slides.length; s++) {
+        if (s === idx) continue;
+        var old = slides[s].querySelector("iframe");
+        if (old) old.remove();
+      }
+      var it = items[idx];
+      if (!it || !it.v || !slides[idx]) return;
+      var slot = slides[idx].querySelector(".embed-slot");
+      if (!slot || slot.querySelector("iframe")) return;
+      var f = document.createElement("iframe");
+      f.title = it.v.title + " — @" + it.ch.handle;
+      f.src = embedUrl(it.v.reel);
+      f.allow = "autoplay; encrypted-media; picture-in-picture";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      slot.appendChild(f);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        var f = track.querySelector("iframe");
+        if (f) f.remove();
+      } else syncEmbed();
+    });
     function go(d) { idx += d; update(true); }
 
     chips.innerHTML = [{ id: "all", name: "All" }].concat(window.MV_CHANNELS).map(function (c) {
