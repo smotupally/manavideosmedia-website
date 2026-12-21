@@ -448,3 +448,39 @@ button.cal-grid-day.major{background:var(--gold);color:#1a1206}
 @media(min-width:769px){#update-toast{bottom:28px}}
 
 [hidden]{display:none!important}
+
+/* ---- spacing system pass (2026-12-21) ---- */
+.wrap{padding-left:20px;padding-right:20px}
+main.wrap{padding-bottom:104px}
+section.block{padding:36px 0 4px}
+.sec-head{margin-bottom:18px}
+.page-head{margin:28px 0 22px}
+.tool{padding:26px 22px;margin-bottom:28px}
+.tool .desc{margin-bottom:20px;line-height:1.55}
+.field{margin-bottom:12px}
+.field label{margin-bottom:7px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.btn-row .btn{width:100%;text-align:center;justify-content:center}
+.btn-row .btn:only-child{grid-column:1/-1}
+.hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:28px auto 0}
+.hero .cta .btn{width:100%;text-align:center;justify-content:center}
+.hero .cta .btn:last-child:nth-child(odd){grid-column:1/-1}
+.hero{padding:52px 0 46px}
+.hero p.sub{line-height:1.65;margin-top:16px}
+.phrase-card{padding:18px 20px;margin:16px 0 6px;line-height:1.55}
+.vcard .meta{padding:13px 15px 15px}
+.vcard .meta .t{line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.vcard .meta .c{margin-top:5px}
+.vcard .thumb{padding:18px 16px 52px}
+.vcard .thumb .tt{line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden}
+.row-scroll{gap:14px;padding:4px 2px 14px}
+.grid{gap:16px}
+.chips{gap:10px}
+.breadcrumbs{margin:18px 0 4px}
+@media(max-width:640px){
+  .tool-grid{gap:20px}
+  .field input[type=text],.field select{padding:13px 14px}
+}
+@media(min-width:769px){main.wrap{padding-bottom:64px}}
