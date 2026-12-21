@@ -1757,9 +1757,19 @@
       if($("#tc-ampm").value==="PM")h+=12;
       var min=Number($("#tc-min").value||0);
       var now=new Date();
-      var base=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),h,min));
-      var diff=(base-new Date(base.toLocaleString("en-US",{timeZone:from.value})));
-      var target=new Date(base.getTime()+diff);
+      /* UTC instant whose wall-clock in from-zone equals chosen h:min today */
+      var target=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),h,min));
+      for(var iter=0;iter<3;iter++){
+        var parts=new Intl.DateTimeFormat("en-US",{timeZone:from.value,hour12:false,
+          year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})
+          .formatToParts(target);
+        var get=function(t){return Number(parts.filter(function(x){return x.type===t;})[0].value);};
+        var asUTC=Date.UTC(get("year"),get("month")-1,get("day"),get("hour")%24,get("minute"));
+        var want=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),h,min);
+        var shift=want-asUTC;
+        if(!shift)break;
+        target=new Date(target.getTime()+shift);
+      }
       out.innerHTML='<p class="desc" style="margin-bottom:10px">That call time in each place:</p>'+
         TC_ZONES.map(function(z){
         var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
