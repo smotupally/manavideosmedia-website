@@ -1211,6 +1211,27 @@
       }
     }
 
+    /* ---- riddles ---- */
+    var MV_RIDDLES = [["కాళ్లు లేవు, నడక ఉంది; నోరు లేదు, మాట ఉంది. ఏమిటి?", "గడియారం (Clock)"], ["పగలు నిద్ర, రాత్రి మేల్కొను. ఏమిటి?", "గబ్బిలం (Bat)"], ["ఇంట్లో ఉంటుంది, ఇల్లు కాదు; నీళ్లలో ఉంటుంది, చేప కాదు. ఏమిటి?", "అద్దం (Mirror)"], ["తల ఉంది, మెదడు లేదు; కాళ్లు ఉన్నాయి, నడవదు. ఏమిటి?", "కుర్చీ (Chair)"], ["ఎంత తీసినా తరగదు, ఎంత వేసినా నిండదు. ఏమిటి?", "గొయ్యి / నుయ్యి (Pit/Well)"], ["ఆకుపచ్చ చొక్కా, ఎర్రని గుండె, నల్లని గింజలు. ఏమిటి?", "పుచ్చకాయ (Watermelon)"], ["చిన్నది కానీ ఇల్లంతా వెలుగు. ఏమిటి?", "దీపం (Lamp)"], ["నోరు తెరిస్తే నీళ్లు, మూస్తే మౌనం. ఏమిటి?", "కుళాయి (Tap)"], ["ఎగరదు కానీ రెక్కలు ఉన్నాయి; మాట్లాడదు కానీ కథలు చెబుతుంది. ఏమిటి?", "పుస్తకం (Book)"], ["పుట్టినప్పుడు నలుపు, పెరిగినప్పుడు తెలుపు. ఏమిటి?", "వెంట్రుకలు (Hair)"], ["రోజూ వస్తుంది, ఎప్పుడూ ఆలస్యం కాదు. ఏమిటి?", "సూర్యోదయం (Sunrise)"], ["చేతిలో పడితే బరువు, నీటిలో పడితే తేలుతుంది. ఏమిటి?", "పడవ (Boat)"]];
+    var rdIdx = Math.floor(Math.random() * MV_RIDDLES.length), rdSeen = 1;
+    var rdQ = $("#riddle-q"), rdA = $("#riddle-a"), rdC = $("#riddle-count");
+    if (rdQ) {
+      var showRiddle = function () {
+        rdQ.textContent = MV_RIDDLES[rdIdx][0];
+        rdA.textContent = "";
+        if (rdC) rdC.textContent = "Riddle " + rdSeen + " of " + MV_RIDDLES.length;
+      };
+      showRiddle();
+      $("#riddle-reveal").addEventListener("click", function () {
+        rdA.textContent = "జవాబు: " + MV_RIDDLES[rdIdx][1];
+      });
+      $("#riddle-next").addEventListener("click", function () {
+        rdIdx = (rdIdx + 1) % MV_RIDDLES.length;
+        rdSeen = rdSeen % MV_RIDDLES.length + 1;
+        showRiddle();
+      });
+    }
+
     /* ---- tongue twisters ---- */
     var MV_TWISTERS = [["కాకి కాకి కాకి, కాకి కాకి కాకి", "Kaaki kaaki kaaki — crow, crow, crow"], ["పచ్చి పచ్చి మిర్చి, పచ్చి మిర్చి పచ్చి", "Pachchi pachchi mirchi — raw green chilli"], ["తాత తాటి చెట్టు, తాటి చెట్టు తాత", "Taata taati chettu — grandfather's palm tree"], ["అక్క అక్క అక్క, అక్కకు అక్క", "Akka akka akka — elder sister"], ["బొమ్మ బొమ్మ బొమ్మ, బొమ్మకు బొమ్మ", "Bomma bomma bomma — doll"], ["చిన్న చిన్న చీమ, చీమ చిన్న చీమ", "Chinna chinna cheema — tiny ant"], ["పెద్ద పెద్ద పేరు, పేరు పెద్ద పేరు", "Pedda pedda peru — big name"], ["వంకాయ వంకాయ, వంకాయకు వంకాయ", "Vankaaya vankaaya — brinjal"], ["గోదావరి గోదావరి, గోదావరి నది", "Godavari Godavari — the river"], ["సంక్రాంతి సంక్రాంతి, సంక్రాంతి పండుగ", "Sankranti Sankranti — the festival"]];
     var twIdx = Math.floor(Math.random() * MV_TWISTERS.length), twStart = null;
