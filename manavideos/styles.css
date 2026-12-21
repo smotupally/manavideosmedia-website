@@ -521,3 +521,13 @@ background:var(--navy2);color:var(--text);font-weight:800;cursor:pointer;font-fa
 .cat-head{display:flex;align-items:baseline;gap:10px;margin:34px 0 4px}
 .cat-head h2{font-size:1.5rem;color:#fff}
 .cat-head span{color:var(--muted);font-weight:700}
+.icon-tile{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
+border-radius:13px;background:linear-gradient(145deg,rgba(212,175,55,.18),rgba(212,175,55,.05));
+border:1px solid rgba(212,175,55,.45);color:var(--gold);margin-bottom:8px}
+.icon-tile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;
+stroke-linecap:round;stroke-linejoin:round}
+.icon-tile .glyph{font-size:1.25rem;font-weight:800;line-height:1}
+.cat-chips button svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px;fill:none;
+stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat-head svg{width:24px;height:24px;color:var(--gold);fill:none;stroke:currentColor;
+stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;align-self:center}

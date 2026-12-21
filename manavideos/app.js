@@ -1932,6 +1932,31 @@
 
 
 
+
+    /* ---- professional icon set (gold line icons, no emoji UI) ---- */
+    var ICONS={
+      gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
+      flame:'<path d="M12 3c2 3.5 5 5.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.2 1.2 2 2 2.5C10.8 7 11 5 12 3z"/><path d="M5 21h14"/>',
+      star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8z"/>',
+      shapes:'<circle cx="8" cy="8" r="4"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M17 3l4 7H13z"/>',
+      sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/>',
+      trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5M12 14v4M8 21h8M10 18h4l.5 3h-5z"/>',
+      palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-1.5.5-2.5S17 16 19 15.5A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/>',
+      gamepad:'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="18.5" cy="13.5" r=".8" fill="currentColor"/>',
+      calculator:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><circle cx="8.5" cy="12" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="15.5" cy="12" r=".8" fill="currentColor"/><circle cx="8.5" cy="16" r=".8" fill="currentColor"/><circle cx="12" cy="16" r=".8" fill="currentColor"/><circle cx="15.5" cy="16" r=".8" fill="currentColor"/>',
+      calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+      play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/>',
+      search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+      grid:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'
+    };
+    var iconSvg=function(name){
+      if(name==="letters")return '<span class="glyph">అ</span>';
+      if(name==="numbers")return '<span class="glyph">123</span>';
+      return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||ICONS.sparkles)+"</svg>";};
+    document.querySelectorAll("[data-icon]").forEach(function(el){
+      el.innerHTML=iconSvg(el.getAttribute("data-icon"));});
+
     /* ---- kids words: fruits, vegetables, colors, body ---- */
     var playWord=function(key){
       var src=window.MV_WORDS_AUDIO&&window.MV_WORDS_AUDIO[key];
@@ -1981,18 +2006,18 @@
 
     /* ---- organize: grouped categories + filter chips + search ---- */
     var ORGANIZE={
-      play:{cats:[["all","✨ All"],["create","🎨 Create"],["games","🎮 Games"],["telugu","🔤 Telugu"],["useful","🧮 Useful"]],
+      play:{cats:[["all","grid","All"],["create","palette","Create"],["games","gamepad","Games"],["telugu","letters","Telugu"],["useful","calculator","Useful"]],
         map:{"greeting-tool":"create","name-tool":"create","wallpaper-tool":"create",
         "quiz-tool":"games","riddle-tool":"games","wordsearch-tool":"games","tambola-tool":"games",
         "antakshari-tool":"games","twister-tool":"games",
         "meaning-tool":"telugu","proverb-tool":"telugu","typing-tool":"telugu","slokam-tool":"telugu",
         "converter-tool":"useful","timeconv-tool":"useful","spice-tool":"useful",
         "numerology-tool":"useful","birthday-tool":"useful"},
-        labels:{create:"🎨 Create",games:"🎮 Games",telugu:"🔤 Telugu",useful:"🧮 Useful"}},
-      kids:{cats:[["all","✨ All"],["letters","🔤 Letters"],["numbers","🔢 Numbers"],["words","🌍 Words"]],
+        labels:{create:["palette","Create"],games:["gamepad","Games"],telugu:["letters","Telugu"],useful:["calculator","Useful"]}},
+      kids:{cats:[["all","grid","All"],["letters","letters","Letters"],["numbers","numbers","Numbers"],["words","globe","Words"]],
         map:{vowels:"letters",consonants:"letters",guninthalu:"letters",worksheet:"letters",
         numbers:"numbers",tables:"numbers",shapes:"words",family:"words",fruits:"words",vegetables:"words",colors:"words",body:"words"},
-        labels:{letters:"🔤 Letters",numbers:"🔢 Numbers",words:"🌍 Words"}}
+        labels:{letters:["letters","Letters"],numbers:["numbers","Numbers"],words:["globe","Words"]}}
     };
     var orgCfg=ORGANIZE[page];
     if(orgCfg){
@@ -2014,16 +2039,16 @@
           var h=document.createElement("div");
           h.className="cat-head";h.setAttribute("data-cat-head",cat);
           var count=sorted.filter(function(el){return orgCfg.map[el.id]===cat;}).length;
-          h.innerHTML="<h2>"+orgCfg.labels[cat]+"</h2><span>"+count+" tools</span>";
+          h.innerHTML=iconSvg(orgCfg.labels[cat][0])+"<h2>"+orgCfg.labels[cat][1]+"</h2><span>"+count+" tools</span>";
           parent.insertBefore(h,first);heads[cat]=h;
         });
         /* chips + search */
         var bar=document.createElement("div");
-        bar.innerHTML='<div class="field" style="margin-bottom:6px"><label for="tool-search">🔎 Find a tool</label>'+
+        bar.innerHTML='<div class="field" style="margin-bottom:6px"><label for="tool-search">Find a tool</label>'+
           '<input type="text" id="tool-search" placeholder="Type tool name… e.g. greeting, quiz, spice"></div>'+
           '<div class="cat-chips" role="group" aria-label="Tool categories">'+
           orgCfg.cats.map(function(c){
-            return '<button type="button" data-cat="'+c[0]+'"'+(c[0]==="all"?' class="active"':"")+">"+c[1]+"</button>";
+            return '<button type="button" data-cat="'+c[0]+'"'+(c[0]==="all"?' class="active"':"")+">"+iconSvg(c[1])+c[2]+"</button>";
           }).join("")+"</div>";
         var idxNav=document.querySelector(".tool-index");
         if(idxNav&&idxNav.parentNode)idxNav.parentNode.insertBefore(bar,idxNav.nextSibling);
