@@ -415,6 +415,73 @@
         '• Bathukamma runs from Engili Pula (29 Sep) to Saddula Bathukamma (7 Oct).<br>' +
         '• Dates cross-checked against Hyderabad panchangam sources in Dec 2026; where calendars differ by a day, both are noted. Confirm important puja dates with your temple or priest.</p></section>';
       cbox.innerHTML = html;
+
+      /* ---- calendar layout: sticky month nav + coming-up rail ---- */
+      (function(){
+        var months=$$(".cal-month",cbox);
+        months.forEach(function(sec,i){
+          var h=sec.querySelector("h2");
+          sec.id="cal-"+(h?h.textContent.split(" ")[0].toLowerCase():"m"+i);
+          sec.style.scrollMarginTop="90px";});
+        $$("section.block",cbox).forEach(function(sec){
+          var h=sec.querySelector("h2");if(!h)return;
+          if(h.textContent.indexOf("Muhurtham")!==-1){sec.id="cal-muhurtham";sec.style.scrollMarginTop="90px";}
+          if(h.textContent.indexOf("holidays")!==-1){sec.id="cal-holidays";sec.style.scrollMarginTop="90px";}});
+        var nav=document.createElement("nav");
+        nav.className="cal-nav";nav.setAttribute("aria-label","Jump to month");
+        nav.innerHTML=MONTHS.map(function(m){
+          return '<a href="#cal-'+m.toLowerCase()+'">'+m.slice(0,3)+"</a>";}).join("")+
+          '<a href="#cal-holidays">Holidays</a><a href="#cal-muhurtham">Muhurtham</a>';
+        var upcoming=window.MV_CALENDAR_2027.filter(function(f){
+          return new Date(f[0]+"T00:00:00")>=todayC;}).slice(0,3);
+        var nextMuh="";
+        (window.MV_MUHURTHAM_2027||[]).forEach(function(m){
+          if(nextMuh)return;var mi=MONTHS.indexOf(m[0]);
+          m[1].forEach(function(day){
+            if(nextMuh)return;
+            var d=new Date(2027,mi,day);
+            if(d>=todayC)nextMuh=day+" "+m[0].slice(0,3)+" 2027 ("+DAYS[d.getDay()].slice(0,3)+")";});});
+        var rail=document.createElement("aside");
+        rail.className="cal-rail";
+        rail.innerHTML='<div class="wp-card"><div class="wp-label">Coming up</div>'+
+          upcoming.map(function(f){
+            var d=new Date(f[0]+"T00:00:00");
+            var days=Math.round((d-todayC)/86400000);
+            return '<div class="cal-up"><strong>'+esc(f[1])+'</strong><span>'+
+              d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3)+" · "+
+              (days===0?"Today":days===1?"Tomorrow":"in "+days+" days")+"</span></div>";}).join("")+
+          (nextMuh?'<div class="cal-up"><strong>Next muhurtham</strong><span>'+nextMuh+"</span></div>":"")+
+          '<div class="btn-row" style="margin-top:14px">'+
+          '<button class="btn gold" id="cal-rail-ics" type="button">Download full year</button>'+
+          '<button class="btn ghost" id="cal-rail-wa" type="button">Share on WhatsApp</button></div></div>';
+        var layout=document.createElement("div");layout.className="cal-layout";
+        var mainCol=document.createElement("div");mainCol.className="cal-main";
+        while(cbox.firstChild)mainCol.appendChild(cbox.firstChild);
+        layout.appendChild(nav);layout.appendChild(mainCol);layout.appendChild(rail);
+        cbox.appendChild(layout);
+        var railIcs=$("#cal-rail-ics"),railWa=$("#cal-rail-wa");
+        if(railIcs)railIcs.addEventListener("click",function(){
+          var b=$("#cal-ics-all");if(b)b.click();});
+        if(railWa)railWa.addEventListener("click",function(){
+          var b=$("#cal-wa");if(b)b.click();});
+        /* highlight current month in nav */
+        var links=$$("a",nav);
+        var onScroll=function(){
+          var current=null;
+          months.forEach(function(sec){
+            if(sec.getBoundingClientRect().top<160)current=sec.id;});
+          links.forEach(function(l){
+            l.classList.toggle("active",l.getAttribute("href")==="#"+current);});};
+        document.addEventListener("scroll",onScroll,{passive:true});onScroll();
+        nav.addEventListener("click",function(e){
+          var l=e.target.closest("a");if(!l)return;
+          var id=l.getAttribute("href").slice(1);
+          if(id.indexOf("cal-")===0&&id!=="cal-muhurtham"&&id!=="cal-holidays"){
+            var listBtn=$("#cal-view-list");
+            var sec=document.getElementById(id);
+            if(listBtn&&sec&&sec.style.display==="none")listBtn.click();
+          }});
+      })();
       var search = $("#cal-search");
       if (search) search.addEventListener("input", function () {
         var q = search.value.trim().toLowerCase();

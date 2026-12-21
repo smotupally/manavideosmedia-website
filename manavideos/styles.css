@@ -557,3 +557,22 @@ border:none;border-top:1px solid var(--line);padding:12px 2px;cursor:pointer;col
 a.wp-shortcut{display:block;color:#fff}
 a.wp-shortcut:hover{border-color:var(--gold);text-decoration:none}
 }
+/* calendar layout */
+.cal-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.cal-nav::-webkit-scrollbar{display:none}
+.cal-nav a{flex:none;padding:9px 15px;border-radius:999px;background:var(--navy2);
+border:1.5px solid var(--line);color:var(--text);font-weight:800}
+.cal-nav a:hover{text-decoration:none;border-color:var(--gold)}
+.cal-nav a.active{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.cal-rail{margin-bottom:20px}
+.cal-up{padding:10px 0;border-top:1px solid var(--line)}
+.cal-up:first-of-type{border-top:none}
+.cal-up strong{display:block;color:#fff}
+.cal-up span{color:var(--muted);font-size:.92rem}
+@media(min-width:1024px){
+.cal-layout{display:grid;grid-template-columns:130px minmax(0,1fr) 300px;gap:26px;align-items:start}
+.cal-nav{flex-direction:column;position:sticky;top:96px;overflow:visible;padding:0}
+.cal-nav a{text-align:center}
+.cal-rail{position:sticky;top:96px;margin:0}
+.cal-rail .wp-card{background:var(--card)}
+}
