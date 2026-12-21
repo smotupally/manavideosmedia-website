@@ -29,7 +29,7 @@
     'Get in Touch': 'మమ్మల్ని సంప్రదించండి',
     'Reach out →': 'మాట్లాడండి →', 'Related Stories': 'ఇంకా వార్తలు', 'Continue Reading': 'చదవడం కొనసాగించండి', 'Clear': 'తుడిచేయండి',
     '← Newer Story': '← కొత్త వార్త', 'Older Story →': 'పాత వార్త →',
-    'Visa Help': 'వీసా సహాయం', 'Visa & Consulate Help': 'వీసా, కాన్సులేట్ సహాయం', 'Saved Stories': 'సేవ్ చేసిన వార్తలు',
+    'Visa Help': 'వీసా సహాయం', 'Reels': 'రీల్స్', 'Events': 'కార్యక్రమాలు', 'Corrections': 'సవరణలు', 'Roundup Reels': 'రౌండప్ రీల్స్', 'Community Events': 'కమ్యూనిటీ కార్యక్రమాలు', 'Corrections & Sources': 'సవరణలు, వనరులు', 'Visa & Consulate Help': 'వీసా, కాన్సులేట్ సహాయం', 'Saved Stories': 'సేవ్ చేసిన వార్తలు',
     'Browse all stories →': 'అన్ని వార్తలు చూడండి →',
     'stories': 'వార్తలు',
     'H-1B, H-4, green card, PERM and USCIS updates that affect Telugu families in the USA, newest first.':

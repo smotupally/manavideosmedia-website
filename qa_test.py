@@ -643,7 +643,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v6" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v7" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -811,9 +811,9 @@ def test_mobile_nav_single_row():
          "language toggle moves to topbar on phones, nav on desktop"),
         ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221a" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v6" in sw and "a11y.js?v=20261219a" in sw
+        ("mvm-shell-v7" in sw and "a11y.js?v=20261219a" in sw
          and "lang.js?v=20261221a" in sw,
-         "service worker shell v5 precaches bumped scripts"),
+         "service worker shell v7 precaches bumped scripts"),
         (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
          and ".section-head .more { flex: 0 0 auto; }" in a11y,
          "section-head shrinks/wraps at 360px (no View-all overflow)"),
@@ -859,8 +859,48 @@ def test_enhancements_20261221():
     ok = "mv-chip" in search and "mv-search-sort" in search and "activeCat" in search
     (result.ok if ok else result.fail)("search category chips + sort")
     sw = (SITE / "sw.js").read_text()
-    (result.ok if "mvm-shell-v6" in sw and "recent.js" in sw else result.fail)(
-        "service worker shell v6 includes recent.js")
+    (result.ok if "mvm-shell-v7" in sw and "recent.js" in sw else result.fail)(
+        "service worker shell v7 includes recent.js")
+
+
+def test_enhancements_batch2_20261221():
+    """Batch 2 (2026-12-21): listen, topic hubs, reels archive,
+    events calendar, corrections policy, offline saved reading."""
+    print("\n[Enhancements batch 2 2026-12-21]")
+    listen = (SITE / "listen.js").read_text()
+    navfix = (SITE / "navfix.js").read_text()
+    ok = ("speechSynthesis" in listen and "mv-listen" in listen
+          and "te-IN" in listen and "listen.js" in navfix)
+    (result.ok if ok else result.fail)("listen-to-article wired via navfix")
+    sitemap = (SITE / "sitemap.xml").read_text()
+    for slug, minimum in [("topic-h1b", 20), ("topic-opt", 5), ("topic-houston", 5)]:
+        fp = SITE / f"{slug}.html"
+        n = fp.read_text().count('class="card"') if fp.exists() else 0
+        ok = fp.exists() and n >= minimum and slug in sitemap
+        (result.ok if ok else result.fail)(f"{slug} hub cards={n} + sitemap")
+    reels = (SITE / "reels.html").read_text() if (SITE / "reels.html").exists() else ""
+    import re as _re
+    reel_urls = set(_re.findall(r"instagram\.com/reel/[A-Za-z0-9_-]+", reels))
+    ok = len(reel_urls) >= 100 and "reels" in sitemap and "/reels" in (SITE / "index.html").read_text()
+    (result.ok if ok else result.fail)(f"reels archive real URLs={len(reel_urls)} + homepage link")
+    events = (SITE / "events.html").read_text() if (SITE / "events.html").exists() else ""
+    ok = bool(events) and "events" in sitemap and "/events" in (SITE / "community.html").read_text()
+    (result.ok if ok else result.fail)("events page + community link + sitemap")
+    corr = (SITE / "corrections.html").read_text() if (SITE / "corrections.html").exists() else ""
+    ok = ("AI-generated Telugu voice" in corr and "manavideosmedia@gmail.com" in corr
+          and "/corrections" in (SITE / "about.html").read_text()
+          and "corrections" in sitemap)
+    (result.ok if ok else result.fail)("corrections policy + about link + sitemap")
+    sw = (SITE / "sw.js").read_text()
+    saved = (SITE / "saved.js").read_text()
+    ok = ("mvm-saved-v1" in sw and "MV_CACHE_SAVED" in sw
+          and "MV_CACHE_SAVED" in saved and "offline" in saved.lower()
+          and "listen.js" in sw)
+    (result.ok if ok else result.fail)("offline saved cache in SW + saved.js")
+    sync = (SITE / "sync.py").read_text()
+    ok = all(fn in sync for fn in ("build_topic_hubs", "build_reels_page",
+                                   "build_events_page", "build_corrections_page"))
+    (result.ok if ok else result.fail)("batch-2 builders folded into sync.py")
 
 
 def main():
@@ -895,6 +935,7 @@ def main():
     test_news_sitemap_indexnow()
     test_mobile_nav_single_row()
     test_enhancements_20261221()
+    test_enhancements_batch2_20261221()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

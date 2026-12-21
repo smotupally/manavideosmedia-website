@@ -174,19 +174,25 @@
   });
 })();
 
-// Visa Help footer link (2026-12-21): added at runtime to the footer
-// Explore list so all pages get it without a 337-file sweep.
+// Footer Explore links (2026-12-21): Visa Help, Reels, Events and
+// Corrections added at runtime so all pages get them without a
+// 337-file sweep. Generated pages already carry them statically.
 (function () {
   var foot = document.querySelector('footer');
-  if (!foot || foot.querySelector('a[href="/visa-help"],a[href="visa-help.html"]')) return;
+  if (!foot) return;
   var heads = foot.querySelectorAll('h2,h4');
   for (var i = 0; i < heads.length; i++) {
     if (/Explore|చూడండి/.test(heads[i].textContent)) {
       var ul = heads[i].parentNode.querySelector('ul');
       if (ul) {
-        var li = document.createElement('li');
-        li.innerHTML = '<a href="/visa-help">Visa Help</a>';
-        ul.appendChild(li);
+        [['/reels', 'Reels'], ['/events', 'Events'],
+         ['/visa-help', 'Visa Help'], ['/corrections', 'Corrections']]
+        .forEach(function (pair) {
+          if (foot.querySelector('a[href="' + pair[0] + '"]')) return;
+          var li = document.createElement('li');
+          li.innerHTML = '<a href="' + pair[0] + '">' + pair[1] + '</a>';
+          ul.appendChild(li);
+        });
       }
       break;
     }

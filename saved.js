@@ -18,12 +18,12 @@
       unsaveAria: 'Remove from saved stories', savedLink: 'Saved stories',
       empty: 'No saved stories yet. Tap Save on any story and it will wait for you here.',
       clear: 'Clear all', remove: 'Remove',
-      note: 'Saved on this device only — no account needed.' },
+      note: 'Saved on this device only — no account needed. Saved stories are kept for offline reading.', offline: 'Offline available' },
     te: { save: 'సేవ్ చేయండి', saved: 'సేవ్ అయింది', saveAria: 'ఈ వార్తను సేవ్ చేయండి',
       unsaveAria: 'సేవ్ చేసిన వాటి నుంచి తీసేయండి', savedLink: 'సేవ్ చేసిన వార్తలు',
       empty: 'ఇంకా సేవ్ చేసిన వార్తలు లేవు. ఏ వార్తకైనా సేవ్ నొక్కితే అది ఇక్కడ ఉంటుంది.',
       clear: 'అన్నీ తీసేయండి', remove: 'తీసేయండి',
-      note: 'ఈ ఫోన్/కంప్యూటర్‌లోనే ఉంటుంది — అకౌంట్ అక్కర్లేదు.' }
+      note: 'ఈ ఫోన్/కంప్యూటర్‌లోనే ఉంటుంది — అకౌంట్ అక్కర్లేదు. సేవ్ చేసిన వార్తలు ఆఫ్‌లైన్‌లో కూడా చదవచ్చు.', offline: 'ఆఫ్‌లైన్‌లో ఉంది' }
   };
   function t() { return T[lang()]; }
 
@@ -35,6 +35,17 @@
   }
   function store(a) {
     try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  // Offline saved reading (2026-12-21): tell the service worker to
+  // cache saved articles (newest 50) in its saved cache; unsaving
+  // removes them. No-op when no SW controls the page yet.
+  function syncOffline() {
+    if (!('serviceWorker' in navigator)) return;
+    var urls = load().slice(0, 50).map(function (x) { return norm(x.url); });
+    navigator.serviceWorker.ready.then(function (reg) {
+      var target = navigator.serviceWorker.controller || reg.active;
+      if (target) target.postMessage({ type: 'MV_CACHE_SAVED', urls: urls });
+    }).catch(function () {});
   }
   function norm(url) {
     try {
@@ -53,6 +64,7 @@
     else a.unshift({ url: n, title: item.title, date: item.date || '',
       cat: item.cat || '', savedAt: Date.now() });
     store(a.slice(0, 200));
+    syncOffline();
     refresh();
   }
 
@@ -192,6 +204,15 @@
       meta.className = 'mv-saved-meta';
       meta.textContent = [x.cat, x.date].filter(Boolean).join(' • ');
       a.appendChild(meta);
+      if ('caches' in window) {
+        caches.match(x.url).then(function (hit) {
+          if (!hit) return;
+          var badge = document.createElement('span');
+          badge.className = 'mv-saved-meta mv-offline-badge';
+          badge.textContent = '✓ ' + t().offline;
+          a.appendChild(badge);
+        }).catch(function () {});
+      }
       var rm = document.createElement('button');
       rm.type = 'button';
       rm.className = 'mv-saved-remove';
@@ -206,7 +227,7 @@
     clear.type = 'button';
     clear.className = 'mv-saved-clear';
     clear.textContent = t().clear;
-    clear.addEventListener('click', function () { store([]); refresh(); });
+    clear.addEventListener('click', function () { store([]); syncOffline(); refresh(); });
     host.appendChild(clear);
   }
 
@@ -223,6 +244,7 @@
     headerLink();
     articleButtons();
     cardButtons();
+    syncOffline();
     refresh();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);

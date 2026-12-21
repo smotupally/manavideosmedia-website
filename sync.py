@@ -1970,8 +1970,11 @@ def build_category_pages():
 {nav_cats} <li><a href="/archive">Archive</a></li>
  </ul>
  </li>
+ <li><a href="/reels">Reels</a></li>
+ <li><a href="/events">Events</a></li>
  <li><a href="/matrimony">Matrimony</a></li>
  <li><a href="/visa-help">Visa Help</a></li>
+ <li><a href="/corrections">Corrections</a></li>
  <li><a href="/about">About</a></li>
  <li><a href="/contact">Contact</a></li>
  </ul>
@@ -1985,7 +1988,8 @@ def build_category_pages():
  <p class="te-sub">{TE_SUBS[cat]}</p>
  <p class="category-intro">{esc(page['intro'])}</p>
  <p class="category-count"><span>{len(items)}</span> <span>stories</span></p>
- {'<p class="category-intro"><a href="/visa-help"><strong>Visa &amp; Consulate Help</strong></a> — official links for OCI, passport renewal, USCIS case status and consular services.</p>' if cat == 'visa' else ''}
+ {'<p class="category-intro"><a href="/visa-help"><strong>Visa &amp; Consulate Help</strong></a> — official links for OCI, passport renewal, USCIS case status and consular services. Topics: <a href="/topic-h1b">H-1B</a> • <a href="/topic-opt">OPT &amp; STEM OPT</a></p>' if cat == 'visa' else ''}
+ {'<p class="category-intro"><a href="/events"><strong>Community Events</strong></a> — upcoming Telugu events from our coverage. Topic: <a href="/topic-houston">Houston</a></p>' if cat == 'community' else ''}
  <div class="grid" id="category-grid">
 {cards}
  </div>
@@ -2060,6 +2064,567 @@ def build_category_pages():
         if sm != smp.read_text():
             smp.write_text(sm)
             changed = True
+    return changed
+
+
+
+# --- Batch-2 enhancements (2026-12-21): topic hubs, reels archive,
+# events calendar, corrections policy. All regenerated every sync from
+# articles on disk; no hand-maintained lists, no invented content. ---
+
+def _ensure_sitemap_urls(slugs, changed_slugs=()):
+    """Add /slug entries to sitemap.xml; bump lastmod only for changed."""
+    smp = SITE / "sitemap.xml"
+    if not smp.exists():
+        return False
+    sm = smp.read_text()
+    orig = sm
+    today = datetime.now().strftime("%Y-%m-%d")
+    for slug in slugs:
+        loc = f"https://manavideosmedia.com/{slug}"
+        if f"<loc>{loc}</loc>" not in sm:
+            entry = (f"  <url>\n    <loc>{loc}</loc>\n"
+                     f"    <lastmod>{today}</lastmod>\n"
+                     f"    <changefreq>daily</changefreq>\n"
+                     f"    <priority>0.8</priority>\n  </url>\n")
+            sm = sm.replace('</urlset>', entry + '</urlset>')
+        elif slug in changed_slugs:
+            sm = re.sub(r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)[^<]+(</lastmod>)",
+                        lambda m: m.group(1) + today + m.group(2), sm)
+    if sm != orig:
+        smp.write_text(sm)
+        return True
+    return False
+
+
+def _page_shell(slug, title, description, h1, te_sub, intro, body_html, schema):
+    """Shared shell for generated landing pages (same nav/footer as the
+    category pages, plus Reels/Events/Corrections footer links)."""
+    url = f"https://manavideosmedia.com/{slug}"
+    nav_cats = "".join(
+        f' <li><a href="/{CATEGORY_PAGES[c]["slug"]}">{esc(CATEGORY_LABELS[c])}</a></li>\n'
+        for c in ("community", "politics", "nri", "visa"))
+    mnav_cats = "".join(
+        f'<a href="/{CATEGORY_PAGES[c]["slug"]}">{esc(CATEGORY_LABELS[c])}</a>'
+        for c in ("community", "politics", "nri", "visa"))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>{esc(title)} — Mana Videos Media</title>
+ <meta name="description" content="{esc(description)}">
+ <link rel="canonical" href="{url}">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="{esc(title)} — Mana Videos Media">
+ <meta property="og:description" content="{esc(description)}">
+ <meta property="og:url" content="{url}">
+ <meta property="og:site_name" content="Mana Videos Media">
+ <meta property="og:image" content="https://manavideosmedia.com/og-image.png">
+ <meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">
+ {json.dumps(schema, ensure_ascii=False, separators=(',', ':'))}
+ </script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/styles.css?v=20261129a">
+ <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
+ <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
+ <link rel="icon" type="image/x-icon" href="/favicon.ico">
+ <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+ <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+ <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+ <link rel="manifest" href="/manifest.json">
+ <meta name="theme-color" content="#0a1628">
+</head>
+<body>
+
+<div class="topbar">
+ <div class="container">
+ <span class="date"></span>
+ <span class="social">
+ <a href="https://www.instagram.com/manavideos_media" target="_blank" rel="noopener">Instagram</a>
+ <a href="/contact">Contact</a>
+ </span>
+ </div>
+</div>
+
+<header class="brandbar">
+ <div class="container">
+ <div class="logo"><span class="brand-logo-img"></span>MANA VIDEOS <span class="gold">MEDIA</span></div>
+ <div class="tagline">USA Telugu News, Every Morning &amp; Evening &nbsp;•&nbsp; <span class="te">అమెరికా తెలుగు వార్తలు</span></div>
+ </div>
+</header>
+
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check">
+ <div class="container">
+ <ul class="navlinks">
+ <li><a href="/today">Today</a></li>
+ <li><a href="/">Home</a></li>
+ <li class="has-dropdown" style="position:relative;">
+ <a href="/stories">News ▾</a><label class="mnav-label" for="mnav-news">News ▾</label>
+ <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+ <li><a href="/stories">All Stories</a></li>
+{nav_cats} <li><a href="/archive">Archive</a></li>
+ </ul>
+ </li>
+ <li><a href="/matrimony">Matrimony</a></li>
+ <li><a href="/visa-help">Visa Help</a></li>
+ <li><a href="/about">About</a></li>
+ <li><a href="/contact">Contact</a></li>
+ </ul>
+ </div>
+<div class="mnav-panel mnav-panel-news"><a href="/stories">All Stories</a>{mnav_cats}<a href="/archive">Archive</a></div></nav>
+
+<main>
+ <section class="category-page">
+ <div class="container">
+ <h1>{esc(h1)}</h1>
+ <p class="te-sub">{te_sub}</p>
+ <p class="category-intro">{intro}</p>
+{body_html}
+ </div>
+ </section>
+</main>
+
+<footer>
+ <div class="container">
+ <div class="foot-grid">
+ <div class="foot-brand">
+ <div class="logo"><span class="brand-logo-img"></span>MANA VIDEOS <span class="gold">MEDIA</span></div>
+ <p>Helping our people grow every day with the knowledge we give — genuine, honest day-to-day info for the Telugu diaspora.</p>
+ </div>
+ <div>
+ <h4>Explore</h4>
+ <ul>
+ <li><a href="/">Home</a></li>
+ <li><a href="/stories">Stories</a></li>
+ <li><a href="/reels">Reels</a></li>
+ <li><a href="/events">Events</a></li>
+ <li><a href="/matrimony">Matrimony</a></li>
+ <li><a href="/visa-help">Visa Help</a></li>
+ <li><a href="/corrections">Corrections</a></li>
+ <li><a href="/about">About</a></li>
+ </ul>
+ </div>
+ <div>
+ <h4>Categories</h4>
+ <ul>
+{nav_cats} </ul>
+ </div>
+ <div>
+ <h4>Connect</h4>
+ <ul>
+ <li><a href="https://www.instagram.com/manavideos_media" target="_blank" rel="noopener">Instagram</a></li>
+ <li><a href="/contact">Contact Us</a></li>
+ <li><a href="mailto:manavideosmedia@gmail.com">manavideosmedia@gmail.com</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="copy">© 2026 Mana Videos Media • manavideosmedia.com • All rights reserved.</div>
+ </div>
+</footer>
+<script src="/navfix.js" defer></script>
+</body>
+</html>
+"""
+
+
+def _collection_schema(slug, title, description, items):
+    """items: [(name, url)] newest first."""
+    url = f"https://manavideosmedia.com/{slug}"
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "@id": url + "#page", "url": url,
+             "name": title, "description": description,
+             "inLanguage": ["en", "te"],
+             "isPartOf": {"@type": "WebSite", "name": "Mana Videos Media",
+                          "url": "https://manavideosmedia.com/"},
+             "mainEntity": {"@id": url + "#list"}},
+            {"@type": "ItemList", "@id": url + "#list", "name": title,
+             "numberOfItems": len(items),
+             "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "name": name, "url": u}
+                 for i, (name, u) in enumerate(items[:50])]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home",
+                 "item": "https://manavideosmedia.com/"},
+                {"@type": "ListItem", "position": 2, "name": title, "item": url}]},
+        ],
+    }
+
+
+def _article_parts(text):
+    """(headline, story-headlines, body-text, date) from an article file."""
+    def _t(frag):
+        frag = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', frag, flags=re.S)
+        return re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' ', frag))).strip()
+    hm = re.search(r'<h1[^>]*>(.*?)</h1>', text, re.S)
+    headline = _t(hm.group(1)) if hm else ""
+    heads = []
+    for b in re.findall(r'<p><strong>•</strong>\s*(.*?)</p>', text, re.S):
+        heads.append(_t(b).split(':')[0][:140])
+    bm = re.search(r'<div class="article-body">(.*?)(?:<div class="ad-slot">'
+                   r'|<div class="share|</article>)', text, re.S)
+    if not bm:
+        bm = re.search(r'<article[^>]*>(.*?)</article>', text, re.S)
+    body = _t(bm.group(1)) if bm else ""
+    body = re.sub(r'Follow @manavideos_media.*$', '', body).strip()
+    dt = None
+    m = re.search(r'class="meta"[^>]*>\s*(?:<span>)?\s*'
+                  r'(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})', text)
+    if not m:
+        m = re.search(r'article:published_time" content="(\d{4}-\d{2}-\d{2})', text)
+    if m:
+        ds = m.group(1)
+        for fmt in ("%Y-%m-%d", "%m/%d/%Y"):
+            try:
+                dt = datetime.strptime(ds, fmt)
+                break
+            except ValueError:
+                continue
+    return headline, heads, body, dt
+
+
+# Topic hubs (2026-12-21). Matching rule (precise, stated to readers):
+# the topic must appear in the article headline, in a roundup story
+# headline (text before the colon), or at least 3 times in the body —
+# a single incidental mention never qualifies.
+TOPIC_HUBS = {
+    "topic-h1b": {
+        "label": "H-1B",
+        "pattern": r"\bh-?1b\b",
+        "te": "H-1B వార్తలు",
+        "title": "H-1B News for Telugu America",
+        "description": "Every H-1B update affecting Telugu families in the USA — rules, fees, stamping, grace period and policy changes, newest first, from Mana Videos Media.",
+        "intro": "Every H-1B update that affects Telugu families in the USA — rules, fees, stamping and policy changes, newest first.",
+    },
+    "topic-opt": {
+        "label": "OPT & STEM OPT",
+        "pattern": r"\b(?:stem\s+)?opt\b|optional practical training",
+        "te": "OPT, STEM OPT వార్తలు",
+        "title": "OPT & STEM OPT News for Telugu Students",
+        "description": "OPT and STEM OPT updates for Telugu students in the USA — rules, deadlines and policy changes, newest first, from Mana Videos Media.",
+        "intro": "OPT and STEM OPT updates for Telugu students in the USA, newest first.",
+    },
+    "topic-houston": {
+        "label": "Houston",
+        "pattern": r"\bhouston\b",
+        "te": "హ్యూస్టన్ వార్తలు",
+        "title": "Houston Telugu News",
+        "description": "Houston news for the Telugu community — consulate, weather, events and local stories, newest first, from Mana Videos Media.",
+        "intro": "Houston stories for our Telugu community — consulate, weather, events and local news, newest first.",
+    },
+}
+
+
+def build_topic_hubs():
+    """Regenerate /topic-h1b, /topic-opt, /topic-houston (only hubs
+    with >=5 matching stories are published)."""
+    articles = []
+    for af in ARTICLES_DIR.glob("*.html"):
+        try:
+            headline, heads, body, dt = _article_parts(af.read_text())
+        except Exception:
+            continue
+        if headline and dt:
+            articles.append((dt, headline, af.stem, heads, body))
+    changed, changed_slugs, live_slugs = False, [], []
+    for slug, hub in TOPIC_HUBS.items():
+        pat = re.compile(hub["pattern"], re.I)
+        items = [(dt, headline, stem) for dt, headline, stem, heads, body in articles
+                 if pat.search(headline) or any(pat.search(h) for h in heads)
+                 or len(pat.findall(body)) >= 3]
+        items.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        if len(items) < 5:
+            print(f"Topic hub /{slug}: only {len(items)} stories, not publishing")
+            continue
+        live_slugs.append(slug)
+        cards = "".join(
+            f'<article class="card"><div class="body">'
+            f'<span class="pill">{esc(hub["label"])}</span>'
+            f'<h3><a href="/articles/{stem}">{esc(headline)}</a></h3>'
+            f'<div class="meta"><span>{dt.strftime("%Y-%m-%d")}</span></div>'
+            f'</div></article>'
+            for dt, headline, stem in items)
+        body_html = (f' <p class="category-count"><span>{len(items)}</span> '
+                     f'<span>stories</span></p>\n'
+                     f' <div class="grid">\n{cards}\n </div>\n')
+        schema = _collection_schema(
+            slug, hub["title"], hub["description"],
+            [(h, f"https://manavideosmedia.com/articles/{s}") for _, h, s in items])
+        html = _page_shell(slug, hub["title"], hub["description"], hub["label"],
+                           hub["te"], esc(hub["intro"]), body_html, schema)
+        fp = SITE / f"{slug}.html"
+        if not fp.exists() or fp.read_text() != html:
+            fp.write_text(strip_emojis(html))
+            changed = True
+            changed_slugs.append(slug)
+            print(f"Topic hub rebuilt: /{slug} ({len(items)} stories)")
+    if _ensure_sitemap_urls(live_slugs, changed_slugs):
+        changed = True
+    return changed
+
+
+def build_reels_page():
+    """Regenerate /reels: every roundup reel with its real Instagram
+    URL taken from the synced article (never invented), newest first.
+    Latest 3 embed inline (homepage pattern); the rest are cards."""
+    items = []
+    for af in ARTICLES_DIR.glob("roundup-*.html"):
+        text = af.read_text()
+        m = re.search(r'https://www\.instagram\.com/reel/[A-Za-z0-9_-]+/?', text)
+        if not m:
+            continue
+        headline, _, _, dt = _article_parts(text)
+        if not dt:
+            continue
+        reel_url = m.group(0)
+        if not reel_url.endswith("/"):
+            reel_url += "/"
+        items.append((dt, headline, af.stem, reel_url))
+    items.sort(key=lambda x: (x[0], x[2]), reverse=True)
+    embeds = "".join(
+        f'<div class="reel-embed"><blockquote class="instagram-media" '
+        f'data-instgrm-permalink="{esc(u)}" data-instgrm-version="14"></blockquote>'
+        f'<p class="meta"><span>{dt.strftime("%Y-%m-%d")}</span> • '
+        f'<a href="/articles/{stem}">Read the roundup</a></p></div>'
+        for dt, _, stem, u in items[:3])
+    cards = "".join(
+        f'<article class="card"><div class="body">'
+        f'<span class="pill">Reel</span>'
+        f'<h3><a href="{esc(u)}" target="_blank" rel="noopener">{esc(headline)}</a></h3>'
+        f'<div class="meta"><span>{dt.strftime("%Y-%m-%d")}</span> • '
+        f'<a href="/articles/{stem}">Read</a></div>'
+        f'</div></article>'
+        for dt, headline, stem, u in items[3:])
+    body_html = (
+        f' <p class="category-count"><span>{len(items)}</span> <span>reels</span></p>\n'
+        f' <div class="grid">\n{embeds}\n </div>\n'
+        f' <div class="grid" style="margin-top:18px">\n{cards}\n </div>\n'
+        f' <script async src="https://www.instagram.com/embed.js"></script>\n')
+    schema = _collection_schema(
+        "reels", "USA Telugu News Roundup Reels",
+        "Every USA Telugu News Roundup reel from Mana Videos Media, newest first — watch on Instagram or read the roundup.",
+        [(h, u) for _, h, _, u in items])
+    html = _page_shell(
+        "reels", "USA Telugu News Roundup Reels",
+        "Every USA Telugu News Roundup reel from Mana Videos Media, newest first — watch on Instagram or read the roundup.",
+        "Roundup Reels", "రౌండప్ రీల్స్",
+        "Every morning and evening USA Telugu News Roundup reel, newest first. "
+        "Tap a card to watch on Instagram, or read the roundup here.",
+        body_html, schema)
+    fp = SITE / "reels.html"
+    changed = False
+    if not fp.exists() or fp.read_text() != html:
+        fp.write_text(strip_emojis(html))
+        changed = True
+        print(f"Reels page rebuilt: /reels ({len(items)} reels)")
+    if _ensure_sitemap_urls(["reels"], ["reels"] if changed else []):
+        changed = True
+    return changed
+
+
+_EVENT_KEYWORDS = re.compile(
+    r"festival|celebrat|convention|conference|gala|fundraiser|workshop|"
+    r"seminar|breakfast|meetup|darshan|sambaralu|divas|consular camp|"
+    r"community event|quiz|cultural program|temple event", re.I)
+_EVENT_CONTEXT = re.compile(
+    r"telugu|indian|diaspora|pravasi|nats|sambaralu|tirumala|darshan|"
+    r"consular|temple|gurdwara|hindu", re.I)
+_EVENT_EXCLUDE = re.compile(
+    r"premiere|theatres|film|movie|box office|deadline|effective|"
+    r"registration closes|last day|expires|fee|register by|early-bird|"
+    r"collect your|badge|cancelled|canceled", re.I)
+_MONTHS = {name: i + 1 for i, name in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july",
+     "august", "september", "october", "november", "december"])}
+_MONTHS.update({name[:3]: i for name, i in list(_MONTHS.items())})
+_EVENT_DATE_RE = re.compile(
+    r"\b(January|February|March|April|May|June|July|August|September|"
+    r"October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
+    r"\s+(\d{1,2})(?:\s*(?:[-–]|to)\s*(?:"
+    r"(January|February|March|April|May|June|July|August|September|October|"
+    r"November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+)?"
+    r"(\d{1,2}))?(?:,?\s*(202[6-9]))?", re.I)
+
+
+def extract_events(today=None):
+    """Upcoming community events extracted ONLY from published articles:
+    a sentence must carry an explicit date, an event keyword, and
+    Telugu/Indian community context. Returns [(start, end, name, stem)]
+    sorted by start, deduped by (start, event signature)."""
+    from datetime import date as _date, timedelta
+    if today is None:
+        try:
+            from zoneinfo import ZoneInfo
+            today = datetime.now(ZoneInfo("America/Chicago")).date()
+        except Exception:
+            today = _date.today()
+    found = {}
+    for af in ARTICLES_DIR.glob("*.html"):
+        try:
+            headline, heads, body, dt = _article_parts(af.read_text())
+        except Exception:
+            continue
+        if not body:
+            continue
+        sentences = re.split(r"(?<=[.!])\s+|•", body)
+        for sent in sentences:
+            sent = sent.strip()
+            if len(sent) < 25 or _EVENT_EXCLUDE.search(sent):
+                continue
+            if not _EVENT_KEYWORDS.search(sent):
+                continue
+            # Context must be in the sentence itself — a roundup's
+            # generic headline must not bless an unrelated festival.
+            if not _EVENT_CONTEXT.search(sent):
+                continue
+            for dm in _EVENT_DATE_RE.finditer(sent):
+                mon = _MONTHS.get(dm.group(1).lower()[:3])
+                if not mon:
+                    continue
+                year = int(dm.group(5)) if dm.group(5) else (dt.year if dt else today.year)
+                try:
+                    start = _date(year, mon, int(dm.group(2)))
+                except ValueError:
+                    continue
+                # No explicit year and the date is well before the
+                # article: it means next year's edition.
+                if not dm.group(5) and dt and start < dt.date() - timedelta(days=30):
+                    try:
+                        start = _date(year + 1, mon, int(dm.group(2)))
+                    except ValueError:
+                        continue
+                end = start
+                if dm.group(4):
+                    end_mon = _MONTHS.get((dm.group(3) or dm.group(1)).lower()[:3], mon)
+                    try:
+                        end = _date(start.year, end_mon, int(dm.group(4)))
+                    except ValueError:
+                        end = start
+                    if end < start:
+                        end = start
+                if end < today:
+                    continue
+                # Name: roundup story headline when the sentence is a
+                # bullet, else the sentence itself, clipped.
+                name = sent.split(":")[0].strip() if ":" in sent[:90] else sent
+                name = re.sub(r"^\d+\)\s*", "", name).strip()
+                if len(name) > 130:
+                    name = name[:130].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+                ctx = _EVENT_CONTEXT.search(sent).group(0).lower()
+                sig = (start.isoformat(), ctx)
+                # Same article + overlapping range = same event
+                # (e.g. darshan Dec 20-29 and Dec 22-29 mentions).
+                overlap = [k for k, v in found.items()
+                           if v[3] == af.stem and v[0] <= end and start <= v[1]]
+                if overlap:
+                    k = overlap[0]
+                    prev = found[k]
+                    if (end - start) > (prev[1] - prev[0]):
+                        found[k] = (start, end, name, af.stem)
+                elif sig not in found:
+                    found[sig] = (start, end, name, af.stem)
+    return sorted(found.values(), key=lambda x: (x[0], x[2]))
+
+
+def build_events_page():
+    """Regenerate /events from extract_events() — honest empty state
+    when nothing upcoming is in our published coverage."""
+    events = extract_events()
+    if events:
+        cards = ""
+        for start, end, name, stem in events:
+            when = start.strftime("%B %d, %Y")
+            if end != start:
+                when += f" – {end.strftime('%B %d, %Y')}"
+            cards += (
+                f'<article class="card"><div class="body">'
+                f'<span class="pill">{esc(when)}</span>'
+                f'<h3><a href="/articles/{stem}">{esc(name)}</a></h3>'
+                f'<div class="meta"><span>From our coverage — tap for details</span></div>'
+                f'</div></article>')
+        body_html = (f' <p class="category-count"><span>{len(events)}</span> '
+                     f'<span>upcoming events</span></p>\n'
+                     f' <div class="grid">\n{cards}\n </div>\n')
+    else:
+        body_html = (' <p class="category-intro">No upcoming community events '
+                     'in our published coverage right now. New events appear '
+                     'here automatically when we report them. '
+                     'Hosting an event? <a href="/contact">Tell us</a>.</p>\n')
+    schema = _collection_schema(
+        "events", "Telugu Community Events in the USA",
+        "Upcoming Telugu community events in the USA from Mana Videos Media coverage — conventions, festivals, consular camps and community programs.",
+        [(name, f"https://manavideosmedia.com/articles/{stem}")
+         for _, _, name, stem in events])
+    html = _page_shell(
+        "events", "Telugu Community Events in the USA",
+        "Upcoming Telugu community events in the USA from Mana Videos Media coverage — conventions, festivals, consular camps and community programs.",
+        "Community Events", "కమ్యూనిటీ కార్యక్రమాలు",
+        "Upcoming Telugu community events from our published coverage, soonest first. "
+        "Dates come from the linked story — always confirm with the organizer.",
+        body_html, schema)
+    fp = SITE / "events.html"
+    changed = False
+    if not fp.exists() or fp.read_text() != html:
+        fp.write_text(strip_emojis(html))
+        changed = True
+        print(f"Events page rebuilt: /events ({len(events)} upcoming events)")
+    if _ensure_sitemap_urls(["events"], ["events"] if changed else []):
+        changed = True
+    return changed
+
+
+def build_corrections_page():
+    """Regenerate /corrections: verification, corrections handling,
+    error reporting, and honest AI/TTS disclosure."""
+    body_html = """
+ <div class="article-body" style="max-width:820px">
+ <h2>How we verify</h2>
+ <p>Every story we publish is checked against a primary source before it goes out: a wire service (AP, Reuters, PTI, ANI), an official source (government agency, court, consulate, or the organization itself), or a major established news outlet. Aggregators and social-media-only reports are never our primary source for a major story.</p>
+ <p>We check that the source itself shows a current publication date inside our coverage window, and we cross-check the story's own date anchors — vote counts, deadlines, weekday-and-date pairs — against the current year, so last year's news is never republished as today's. Claims like "lifted", "ended" or "resumed" need a second live source confirming the status today. If we cannot confirm a story is current and correct, we do not run it.</p>
+ <h2>How corrections work</h2>
+ <p>When a story develops, we update the original post with a timestamped update note rather than quietly changing it. When we get something wrong, we correct it in the open: the corrected fact replaces the error, and the update is noted on the post. We do not delete published posts to hide a mistake.</p>
+ <h2>Report an error</h2>
+ <p>Spotted something wrong? Email us at <a href="mailto:manavideosmedia@gmail.com">manavideosmedia@gmail.com</a> with the story link and what is incorrect, or use the <a href="/contact">contact page</a>. Corrections from readers are checked against primary sources the same way as our own reporting.</p>
+ <h2>AI and voice disclosure</h2>
+ <p>Our Telugu news roundup reels use an AI-generated Telugu voice for narration, and some graphics use AI-assisted imagery. The reporting, story selection, scripts and verification are done by our team, and every fact in a reel or article comes from the verified sources described above. Photos of named people are checked against official or authoritative sources before use; if we cannot verify a photo, we do not use a face.</p>
+ </div>
+"""
+    url = "https://manavideosmedia.com/corrections"
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": url + "#page", "url": url,
+             "name": "Corrections & Sources Policy",
+             "description": "How Mana Videos Media verifies news, handles corrections, and discloses AI narration. Report an error here.",
+             "inLanguage": ["en", "te"],
+             "isPartOf": {"@type": "WebSite", "name": "Mana Videos Media",
+                          "url": "https://manavideosmedia.com/"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home",
+                 "item": "https://manavideosmedia.com/"},
+                {"@type": "ListItem", "position": 2, "name": "Corrections",
+                 "item": url}]},
+        ],
+    }
+    html = _page_shell(
+        "corrections", "Corrections & Sources Policy",
+        "How Mana Videos Media verifies news, handles corrections, and discloses AI narration. Report an error here.",
+        "Corrections & Sources", "సవరణలు, వనరులు",
+        "How we verify every story, how we correct mistakes, and how to report an error.",
+        body_html, schema)
+    fp = SITE / "corrections.html"
+    changed = False
+    if not fp.exists() or fp.read_text() != html:
+        fp.write_text(strip_emojis(html))
+        changed = True
+        print("Corrections page rebuilt: /corrections")
+    if _ensure_sitemap_urls(["corrections"], ["corrections"] if changed else []):
+        changed = True
     return changed
 
 
@@ -2176,7 +2741,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "visa-help.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "listen.js", "visa-help.html", "topic-h1b.html", "topic-opt.html", "topic-houston.html", "reels.html", "events.html", "corrections.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
@@ -2361,6 +2926,10 @@ def main():
     # CATEGORY PAGES (2026-12-18): /visa, /community, /politics,
     # /nri-hub regenerated from articles on disk + sitemap ensured.
     category_changed = build_category_pages()
+    # BATCH-2 PAGES (2026-12-21): topic hubs, reels archive, events
+    # calendar, corrections policy — regenerated from articles on disk.
+    batch2_changed = (build_topic_hubs() or build_reels_page()
+                      or build_events_page() or build_corrections_page())
     # NEWS SITEMAP + INDEXNOW (2026-12-18): last-48h Google News
     # sitemap from the search index; key file ensured for pings.
     news_changed = build_news_sitemap()
@@ -2379,7 +2948,7 @@ def main():
                   + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
-    elif today_changed or search_changed or notfound_changed or category_changed or news_changed or key_changed:
+    elif today_changed or search_changed or notfound_changed or category_changed or batch2_changed or news_changed or key_changed:
         # Nothing new to publish, but the Today page, search index
         # and/or 404 latest list changed — push them on their own.
         if push_to_github():
