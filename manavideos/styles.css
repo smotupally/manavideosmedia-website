@@ -531,3 +531,7 @@ stroke-linecap:round;stroke-linejoin:round}
 stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cat-head svg{width:24px;height:24px;color:var(--gold);fill:none;stroke:currentColor;
 stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;align-self:center}
+/* studio channel cards: handles must never overflow */
+#chan-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.chan-card{overflow:hidden}
+.chan-card .handle{font-size:.82rem;overflow-wrap:anywhere;word-break:break-all}
