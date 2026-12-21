@@ -1930,4 +1930,93 @@
       $("#compat-b").addEventListener("change",compatRun);}
 
 
+
+    /* ---- organize: grouped categories + filter chips + search ---- */
+    var ORGANIZE={
+      play:{cats:[["all","✨ All"],["create","🎨 Create"],["games","🎮 Games"],["telugu","🔤 Telugu"],["useful","🧮 Useful"]],
+        map:{"greeting-tool":"create","name-tool":"create","wallpaper-tool":"create",
+        "quiz-tool":"games","riddle-tool":"games","wordsearch-tool":"games","tambola-tool":"games",
+        "antakshari-tool":"games","twister-tool":"games",
+        "meaning-tool":"telugu","proverb-tool":"telugu","typing-tool":"telugu",
+        "converter-tool":"useful","timeconv-tool":"useful","spice-tool":"useful",
+        "numerology-tool":"useful","birthday-tool":"useful"},
+        labels:{create:"🎨 Create",games:"🎮 Games",telugu:"🔤 Telugu",useful:"🧮 Useful"}},
+      kids:{cats:[["all","✨ All"],["letters","🔤 Letters"],["numbers","🔢 Numbers"],["words","🌍 Words"]],
+        map:{vowels:"letters",consonants:"letters",guninthalu:"letters",worksheet:"letters",
+        numbers:"numbers",tables:"numbers",shapes:"words",family:"words"},
+        labels:{letters:"🔤 Letters",numbers:"🔢 Numbers",words:"🌍 Words"}}
+    };
+    var orgCfg=ORGANIZE[page];
+    if(orgCfg){
+      var items=Object.keys(orgCfg.map).map(function(id){return document.getElementById(id);})
+        .filter(Boolean);
+      if(items.length){
+        var parent=items[0].parentNode;
+        var anchor=items[0];
+        /* reorder items grouped by category */
+        var order=orgCfg.cats.map(function(c){return c[0];}).filter(function(c){return c!=="all";});
+        var sorted=items.slice().sort(function(x,y){
+          return order.indexOf(orgCfg.map[x.id])-order.indexOf(orgCfg.map[y.id]);});
+        sorted.forEach(function(el){parent.appendChild(el);});
+        /* group headers */
+        var heads={};
+        order.forEach(function(cat){
+          var first=sorted.filter(function(el){return orgCfg.map[el.id]===cat;})[0];
+          if(!first)return;
+          var h=document.createElement("div");
+          h.className="cat-head";h.setAttribute("data-cat-head",cat);
+          var count=sorted.filter(function(el){return orgCfg.map[el.id]===cat;}).length;
+          h.innerHTML="<h2>"+orgCfg.labels[cat]+"</h2><span>"+count+" tools</span>";
+          parent.insertBefore(h,first);heads[cat]=h;
+        });
+        /* chips + search */
+        var bar=document.createElement("div");
+        bar.innerHTML='<div class="field" style="margin-bottom:6px"><label for="tool-search">🔎 Find a tool</label>'+
+          '<input type="text" id="tool-search" placeholder="Type tool name… e.g. greeting, quiz, spice"></div>'+
+          '<div class="cat-chips" role="group" aria-label="Tool categories">'+
+          orgCfg.cats.map(function(c){
+            return '<button type="button" data-cat="'+c[0]+'"'+(c[0]==="all"?' class="active"':"")+">"+c[1]+"</button>";
+          }).join("")+"</div>";
+        var firstHead=heads[order[0]]||sorted[0];
+        parent.insertBefore(bar,firstHead);
+        var activeCat="all";
+        var applyFilter=function(){
+          var q=($("#tool-search").value||"").toLowerCase().trim();
+          sorted.forEach(function(el){
+            var catOk=activeCat==="all"||orgCfg.map[el.id]===activeCat;
+            var qOk=!q||el.textContent.toLowerCase().includes(q);
+            el.style.display=(catOk&&qOk)?"":"none";
+          });
+          order.forEach(function(cat){
+            if(!heads[cat])return;
+            var any=sorted.some(function(el){
+              return orgCfg.map[el.id]===cat&&el.style.display!=="none";});
+            heads[cat].style.display=any?"":"none";
+          });
+        };
+        bar.querySelectorAll("[data-cat]").forEach(function(btn){
+          btn.addEventListener("click",function(){
+            activeCat=btn.getAttribute("data-cat");
+            bar.querySelectorAll("[data-cat]").forEach(function(b){
+              b.classList.toggle("active",b===btn);});
+            applyFilter();
+          });});
+        $("#tool-search").addEventListener("input",applyFilter);
+        /* deep links: show target even if filtered */
+        var showHash=function(){
+          if(!location.hash)return;
+          var el=document.getElementById(location.hash.slice(1));
+          if(el&&orgCfg.map[el.id]){
+            activeCat="all";$("#tool-search").value="";
+            bar.querySelectorAll("[data-cat]").forEach(function(b){
+              b.classList.toggle("active",b.getAttribute("data-cat")==="all");});
+            applyFilter();
+            setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});},60);
+          }};
+        window.addEventListener("hashchange",showHash);
+        if(location.hash)setTimeout(showHash,120);
+      }
+    }
+
+
 })();

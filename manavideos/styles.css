@@ -514,3 +514,10 @@ h1,h2,h3,.brand .bname,.hero h1,.tool h3,.btn{font-family:"Poppins","Inter",syst
 color:var(--text);font-weight:800;font-size:1.05rem;cursor:pointer;font-family:inherit}
 .ws-grid button.sel{background:var(--gold);color:#1a1206}
 .ws-grid button.found{background:rgba(46,160,90,.35);border-color:#2ea05a}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.cat-chips button{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+background:var(--navy2);color:var(--text);font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem}
+.cat-chips button.active{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.cat-head{display:flex;align-items:baseline;gap:10px;margin:34px 0 4px}
+.cat-head h2{font-size:1.5rem;color:#fff}
+.cat-head span{color:var(--muted);font-weight:700}
