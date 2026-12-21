@@ -262,6 +262,23 @@ window.MV_LEARN_DECKS = [
       { big: "Q7", head: "What is GitOps?", body: "Git is the single source of truth. An agent (Argo CD) continuously syncs the cluster to match the repo." },
       { big: "Q8", head: "SLI, SLO, SLA?", body: "SLI is the measurement, SLO is your internal target, SLA is the contract promise to customers." }
     ]
+  },
+  {
+    id: "months", title: "Telugu Months & Seasons", subtitle: "12 masalu · 6 ruthuvulu",
+    slides: [
+      { big: "చైత్రం", head: "Chaitram · Mar–Apr", body: "Telugu New Year (Ugadi) begins here. Vasanta ruthuvu — spring." },
+      { big: "వైశాఖం", head: "Vaishakham · Apr–May", body: "Peak summer begins. Akshaya Tritiya falls in this month." },
+      { big: "జ్యేష్ఠం", head: "Jyeshtham · May–Jun", body: "Hottest days. Grishma ruthuvu — summer." },
+      { big: "ఆషాఢం", head: "Ashadham · Jun–Jul", body: "Monsoon arrives. Bonalu celebrations in Telangana. Varsha ruthuvu." },
+      { big: "శ్రావణం", head: "Shravanam · Jul–Aug", body: "Varalakshmi Vratham month. Green fields everywhere." },
+      { big: "భాద్రపదం", head: "Bhadrapadam · Aug–Sep", body: "Vinayaka Chavithi. Sharad ruthuvu — autumn begins." },
+      { big: "ఆశ్వయుజం", head: "Ashwayujam · Sep–Oct", body: "Dasara and Bathukamma — the biggest festival season." },
+      { big: "కార్తీకం", head: "Karthikam · Oct–Nov", body: "Deepavali, Karthika Pournami. Hemanta ruthuvu — early winter." },
+      { big: "మార్గశిరం", head: "Margashiram · Nov–Dec", body: "Pleasant cool weather, wedding season." },
+      { big: "పుష్యం", head: "Pushyam · Dec–Jan", body: "Sankranti harvest festival. Shishira ruthuvu — winter." },
+      { big: "మాఘం", head: "Magham · Jan–Feb", body: "Ratha Saptami, Maha Shivaratri approaching." },
+      { big: "ఫాల్గుణం", head: "Phalgunam · Feb–Mar", body: "Holi / Kamuni Pournami. Year ends, spring returns." }
+    ]
   }
 ];
 

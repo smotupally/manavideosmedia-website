@@ -1931,19 +1931,67 @@
 
 
 
+
+    /* ---- kids words: fruits, vegetables, colors, body ---- */
+    var playWord=function(key){
+      var src=window.MV_WORDS_AUDIO&&window.MV_WORDS_AUDIO[key];
+      if(!src)return;
+      if(window.__wordAudio)window.__wordAudio.pause();
+      window.__wordAudio=new Audio(src);
+      window.__wordAudio.play().catch(function(){});
+    };
+    var wordGrid=function(gridId,list,prefix,swatch){
+      var g=$(gridId);if(!g)return;
+      g.innerHTML=list.map(function(s,i){
+        var icon=swatch?'<span style="display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 6px;background:'+s[3]+';border:2px solid var(--line)"></span>'
+          :'<span style="font-size:2rem">'+s[0]+"</span>";
+        return '<button type="button" class="alpha-card" data-key="'+prefix+i+'">'+icon+
+          "<strong>"+s[1]+"</strong><small>"+s[2]+" 🔊</small></button>";}).join("");
+      g.querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click",function(){playWord(b.getAttribute("data-key"));});});
+    };
+    wordGrid("#fruits-grid",[["🍎", "ఆపిల్", "Apple"], ["🍌", "అరటిపండు", "Banana"], ["🥭", "మామిడిపండు", "Mango"], ["🍇", "ద్రాక్ష", "Grapes"], ["🍊", "కమలా పండు", "Orange"], ["🍍", "అనాస పండు", "Pineapple"], ["🍉", "పుచ్చకాయ", "Watermelon"], ["🍋", "నిమ్మకాయ", "Lemon"], ["🥥", "కొబ్బరికాయ", "Coconut"], ["🍐", "బేరి పండు", "Pear"], ["🍓", "స్ట్రాబెర్రీ", "Strawberry"], ["🥝", "కివి", "Kiwi"]],"fr");
+    wordGrid("#veg-grid",[["🥕", "క్యారెట్", "Carrot"], ["🍅", "టమాటా", "Tomato"], ["🥔", "బంగాళదుంప", "Potato"], ["🧅", "ఉల్లిపాయ", "Onion"], ["🍆", "వంకాయ", "Brinjal"], ["🥒", "దోసకాయ", "Cucumber"], ["🌽", "మొక్కజొన్న", "Corn"], ["🥦", "బ్రోకలీ", "Broccoli"], ["🎃", "గుమ్మడికాయ", "Pumpkin"], ["🌶️", "మిరపకాయ", "Chilli"], ["🥬", "ఆకుకూర", "Leafy greens"], ["🍠", "చిలగడదుంప", "Sweet potato"]],"vg");
+    wordGrid("#colors-grid",[["🔴", "ఎరుపు", "Red", "#e63946"], ["🔵", "నీలం", "Blue", "#4361ee"], ["🟢", "ఆకుపచ్చ", "Green", "#2a9d8f"], ["🟡", "పసుపు", "Yellow", "#f4d35e"], ["🟠", "నారింజ", "Orange", "#ee964b"], ["🟣", "ఊదా", "Purple", "#7b2cbf"], ["🩷", "గులాబీ", "Pink", "#ef476f"], ["⚫", "నలుపు", "Black", "#222"], ["⚪", "తెలుపు", "White", "#f8f9fa"], ["🟤", "గోధుమ", "Brown", "#8d6e63"], ["🩶", "బూడిద", "Grey", "#adb5bd"], ["✨", "బంగారు", "Gold", "#d4af37"]],"co",true);
+    wordGrid("#body-grid",[["👁️", "కన్ను", "Eye"], ["👂", "చెవి", "Ear"], ["👃", "ముక్కు", "Nose"], ["👄", "నోరు", "Mouth"], ["🦷", "పన్ను", "Tooth"], ["👅", "నాలుక", "Tongue"], ["💇", "జుట్టు", "Hair"], ["🧠", "మెదడు", "Brain"], ["❤️", "గుండె", "Heart"], ["✋", "చేయి", "Hand"], ["🦶", "కాలు", "Leg/Foot"], ["👆", "వేలు", "Finger"], ["💪", "భుజం", "Shoulder"], ["🦴", "ఎముక", "Bone"], ["🩸", "రక్తం", "Blood"], ["😊", "ముఖం", "Face"]],"bo");
+
+    /* ---- daily slokam ---- */
+    var SLOKAMS=[["వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ। నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా॥", "Ganesha — remover of obstacles; may all my works succeed without hindrance."], ["సరస్వతి నమస్తుభ్యం వరదే కామరూపిణి। విద్యారంభం కరిష్యామి సిద్ధిర్భవతు మే సదా॥", "Saraswati — goddess of learning; bless my studies with success."], ["గురుర్బ్రహ్మా గురుర్విష్ణుః గురుర్దేవో మహేశ్వరః। గురుః సాక్షాత్ పరబ్రహ్మ తస్మై శ్రీ గురవే నమః॥", "The guru is Brahma, Vishnu and Shiva — salutations to the teacher."], ["శాంతాకారం భుజగశయనం పద్మనాభం సురేశం। విశ్వాధారం గగనసదృశం మేఘవర్ణం శుభాంగం॥", "Vishnu — peaceful, resting on the serpent, sustainer of the universe."], ["కరాగ్రే వసతే లక్ష్మీః కరమధ్యే సరస్వతీ। కరమూలే తు గోవిందః ప్రభాతే కరదర్శనం॥", "Morning prayer — Lakshmi, Saraswati and Govinda reside in my palms."], ["ఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనం। ఉర్వారుకమివ బంధనాన్మృత్యోర్ముక్షీయ మామృతాత్॥", "Mahamrityunjaya — Shiva, grant health and liberation from death."], ["యా దేవీ సర్వభూతేషు శక్తిరూపేణ సంస్థితా। నమస్తస్యై నమస్తస్యై నమస్తస్యై నమో నమః॥", "Devi — the goddess who resides as power in all beings, salutations."], ["మనోజవం మారుతతుల్యవేగం జితేంద్రియం బుద్ధిమతాం వరిష్ఠం। వాతాత్మజం వానరయూథముఖ్యం శ్రీరామదూతం శరణం ప్రపద్యే॥", "Hanuman — swift as mind and wind, messenger of Rama, I take refuge."], ["అసతో మా సద్గమయ। తమసో మా జ్యోతిర్గమయ। మృత్యోర్మా అమృతం గమయ॥", "Lead me from untruth to truth, darkness to light, death to immortality."], ["సర్వే భవంతు సుఖినః సర్వే సంతు నిరామయాః। సర్వే భద్రాణి పశ్యంతు మా కశ్చిద్దుఃఖభాగ్భవేత్॥", "May all be happy, healthy, and free from sorrow."], ["కర్మణ్యేవాధికారస్తే మా ఫలేషు కదాచన। మా కర్మఫలహేతుర్భూర్మా తే సంగోఽస్త్వకర్మణి॥", "Gita — you have right to action alone, never to its fruits."], ["ఓం సహ నావవతు। సహ నౌ భునక్తు। సహ వీర్యం కరవావహై॥", "May we be protected together, nourished together, grow strong together."], ["లోకాః సమస్తాః సుఖినో భవంతు॥", "May all beings in all worlds be happy."], ["శుభం కరోతి కల్యాణం ఆరోగ్యం ధనసంపదా। శత్రుబుద్ధి వినాశాయ దీపజ్యోతిర్నమోఽస్తు తే॥", "Evening lamp prayer — light brings auspiciousness, health and prosperity."]];
+    var slIdx=Math.floor(Date.now()/86400000)%SLOKAMS.length;
+    var slShow=function(){
+      if(!$("#slokam-te"))return;
+      $("#slokam-te").textContent=SLOKAMS[slIdx][0];
+      $("#slokam-en").textContent=SLOKAMS[slIdx][1];
+    };
+    if($("#slokam-te")){slShow();
+      $("#slokam-next").addEventListener("click",function(){
+        slIdx=(slIdx+1)%SLOKAMS.length;slShow();});
+      $("#slokam-hear").addEventListener("click",function(){
+        var play=function(){
+          var src=window.MV_WORDS_AUDIO&&window.MV_WORDS_AUDIO["sl"+slIdx];
+          if(!src)return false;
+          if(window.__wordAudio)window.__wordAudio.pause();
+          window.__wordAudio=new Audio(src);
+          window.__wordAudio.play().catch(function(){});
+          return true;};
+        if(play())return;
+        var sc=document.createElement("script");
+        sc.src="words-audio.js?v=20261221zx";sc.onload=play;
+        document.body.appendChild(sc);});}
+
     /* ---- organize: grouped categories + filter chips + search ---- */
     var ORGANIZE={
       play:{cats:[["all","✨ All"],["create","🎨 Create"],["games","🎮 Games"],["telugu","🔤 Telugu"],["useful","🧮 Useful"]],
         map:{"greeting-tool":"create","name-tool":"create","wallpaper-tool":"create",
         "quiz-tool":"games","riddle-tool":"games","wordsearch-tool":"games","tambola-tool":"games",
         "antakshari-tool":"games","twister-tool":"games",
-        "meaning-tool":"telugu","proverb-tool":"telugu","typing-tool":"telugu",
+        "meaning-tool":"telugu","proverb-tool":"telugu","typing-tool":"telugu","slokam-tool":"telugu",
         "converter-tool":"useful","timeconv-tool":"useful","spice-tool":"useful",
         "numerology-tool":"useful","birthday-tool":"useful"},
         labels:{create:"🎨 Create",games:"🎮 Games",telugu:"🔤 Telugu",useful:"🧮 Useful"}},
       kids:{cats:[["all","✨ All"],["letters","🔤 Letters"],["numbers","🔢 Numbers"],["words","🌍 Words"]],
         map:{vowels:"letters",consonants:"letters",guninthalu:"letters",worksheet:"letters",
-        numbers:"numbers",tables:"numbers",shapes:"words",family:"words"},
+        numbers:"numbers",tables:"numbers",shapes:"words",family:"words",fruits:"words",vegetables:"words",colors:"words",body:"words"},
         labels:{letters:"🔤 Letters",numbers:"🔢 Numbers",words:"🌍 Words"}}
     };
     var orgCfg=ORGANIZE[page];
@@ -1977,8 +2025,9 @@
           orgCfg.cats.map(function(c){
             return '<button type="button" data-cat="'+c[0]+'"'+(c[0]==="all"?' class="active"':"")+">"+c[1]+"</button>";
           }).join("")+"</div>";
-        var firstHead=heads[order[0]]||sorted[0];
-        parent.insertBefore(bar,firstHead);
+        var idxNav=document.querySelector(".tool-index");
+        if(idxNav&&idxNav.parentNode)idxNav.parentNode.insertBefore(bar,idxNav.nextSibling);
+        else parent.insertBefore(bar,heads[order[0]]||sorted[0]);
         var activeCat="all";
         var applyFilter=function(){
           var q=($("#tool-search").value||"").toLowerCase().trim();
