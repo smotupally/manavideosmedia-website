@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manavideos.com/sitemap.xml

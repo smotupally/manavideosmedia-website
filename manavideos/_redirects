@@ -1,0 +1,16 @@
+# Cloudflare Pages / Netlify-style redirects (free static hosting)
+# Short links -> watch feed filtered by channel
+/kathalu      /watch.html?channel=kathalu      302
+/history      /watch.html?channel=history      302
+/music        /watch.html?channel=music        302
+/kitchen      /watch.html?channel=kitchen      302
+/beauty       /watch.html?channel=beauty       302
+/automotive   /watch.html?channel=automotive   302
+/devops       /watch.html?channel=devops       302
+/dj           /watch.html?channel=dj           302
+# Clean URLs
+/watch        /watch.html                      200
+/kids         /kids.html                       200
+/learn        /learn.html                      200
+/play         /play.html                       200
+/studio       /studio.html                     200

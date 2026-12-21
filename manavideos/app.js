@@ -1,0 +1,433 @@
+/* Mana Videos — manavideos.com | plain JS, no build step, free static hosting */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>';
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1c.6.5 1.3.8 2.1.8a3.1 3.1 0 1 0-3.1-3.1c0 .3 0 .5.1.8l-7 4.1a3.1 3.1 0 1 0 0 4.4l7.1 4.2c-.1.2-.1.5-.1.7a3.1 3.1 0 1 0 3-3z"/></svg>';
+
+  function profileUrl(handle) { return "https://www.instagram.com/" + handle + "/"; }
+  function embedUrl(reel) { return "https://www.instagram.com/reel/" + reel + "/embed"; }
+  function channelById(id) {
+    return (window.MV_CHANNELS || []).filter(function (c) { return c.id === id; })[0];
+  }
+
+  /* mark active nav */
+  var page = document.body.getAttribute("data-page") || "";
+  $$("[data-nav]").forEach(function (a) {
+    if (a.getAttribute("data-nav") === page) a.classList.add("active");
+  });
+
+  /* ================= HOME ================= */
+  function videoCard(ch, v) {
+    return '<a class="vcard" href="watch.html?channel=' + ch.id + "&v=" + v.reel + '">' +
+      '<div class="thumb" style="--thumb:' + ch.color + '">' +
+      '<div class="tt te">' + esc(v.title) + "</div>" +
+      '<span class="play">' + PLAY_SVG + "</span></div>" +
+      '<div class="meta"><div class="t te">' + esc(v.title) + "</div>" +
+      '<div class="c">@' + esc(ch.handle) + "</div></div></a>";
+  }
+  function previewCard(ch) {
+    return '<a class="vcard" href="' + profileUrl(ch.handle) + '" target="_blank" rel="noopener">' +
+      '<div class="thumb" style="--thumb:' + ch.color + '">' +
+      '<div class="tt">' + esc(ch.name) + '<br><span class="te">' + esc(ch.telugu) + "</span></div>" +
+      '<span class="play">' + PLAY_SVG + "</span></div>" +
+      '<div class="meta"><span class="badge">Preview</span>' +
+      '<div class="t" style="margin-top:6px">Watch on Instagram</div>' +
+      '<div class="c">@' + esc(ch.handle) + "</div></div></a>";
+  }
+
+  if (page === "home") {
+    var rows = $("#channel-rows");
+    if (rows) {
+      rows.innerHTML = window.MV_CHANNELS.map(function (ch) {
+        var cards = ch.videos.length
+          ? ch.videos.map(function (v) { return videoCard(ch, v); }).join("")
+          : previewCard(ch) + previewCard(ch);
+        return '<section class="block" aria-label="' + esc(ch.name) + ' videos">' +
+          '<div class="sec-head"><h2>' + esc(ch.name) + '</h2><span class="te">' + esc(ch.telugu) + "</span>" +
+          '<span style="color:var(--muted)">' + esc(ch.tagline) + "</span>" +
+          '<a class="more" href="watch.html?channel=' + ch.id + '">Watch all →</a></div>' +
+          '<div class="row-scroll">' + cards + "</div></section>";
+      }).join("");
+    }
+    var feat = $("#featured-row");
+    if (feat) {
+      var picks = [];
+      window.MV_CHANNELS.forEach(function (ch) {
+        if (ch.videos[0]) picks.push(videoCard(ch, ch.videos[0]));
+      });
+      feat.innerHTML = picks.join("");
+    }
+  }
+
+  /* ================= WATCH FEED ================= */
+  if (page === "watch") {
+    var params = new URLSearchParams(location.search);
+    var startChannel = params.get("channel") || "all";
+    var startReel = params.get("v") || "";
+    var track = $("#watch-track"), chips = $("#watch-chips");
+    var progress = $("#watch-progress-bar"), count = $("#watch-count");
+    var metaCh = $("#watch-meta-ch"), metaTi = $("#watch-meta-ti");
+    var items = [], idx = 0;
+
+    function buildItems(filter) {
+      items = [];
+      window.MV_CHANNELS.forEach(function (ch) {
+        if (filter !== "all" && ch.id !== filter) return;
+        if (ch.videos.length) {
+          ch.videos.forEach(function (v) { items.push({ ch: ch, v: v }); });
+        } else {
+          items.push({ ch: ch, v: null });
+        }
+      });
+    }
+    function render() {
+      track.innerHTML = items.map(function (it, i) {
+        if (it.v) {
+          return '<div class="watch-slide"><div class="watch-backdrop" style="--thumb:' + it.ch.color + '">' +
+            '<div class="bc">@' + esc(it.ch.handle) + '</div>' +
+            '<div class="bt te">' + esc(it.v.title) + "</div>" +
+            '<span class="bplay">' + PLAY_SVG + "</span>" +
+            '<div class="bnote">Loading video… it plays right here</div></div>' +
+            '<iframe title="' + esc(it.v.title) + ' — @' + esc(it.ch.handle) +
+            '" src="' + embedUrl(it.v.reel) + '" loading="' + (i === idx ? "eager" : "lazy") +
+            '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+        }
+        return '<div class="watch-slide"><div class="watch-card" style="--thumb:' + it.ch.color + '">' +
+          '<span class="badge">Preview</span><h3>' + esc(it.ch.name) +
+          ' <span class="te">' + esc(it.ch.telugu) + "</span></h3><p>" + esc(it.ch.tagline) +
+          '</p><p>Videos will play right here soon. Till then, watch on Instagram.</p>' +
+          '<a class="btn gold" href="' + profileUrl(it.ch.handle) + '" target="_blank" rel="noopener">@' +
+          esc(it.ch.handle) + "</a></div></div>";
+      }).join("");
+      update(false);
+    }
+    function update(animate) {
+      if (!items.length) return;
+      idx = Math.max(0, Math.min(idx, items.length - 1));
+      track.style.transition = animate === false ? "none" : "";
+      track.style.transform = "translateY(-" + idx * 100 + "%)";
+      var it = items[idx];
+      metaCh.textContent = "@" + it.ch.handle;
+      metaTi.textContent = it.v ? it.v.title : it.ch.name + " — " + it.ch.tagline;
+      metaTi.className = "ti te";
+      progress.style.width = ((idx + 1) / items.length * 100) + "%";
+      count.textContent = (idx + 1) + " / " + items.length;
+    }
+    function go(d) { idx += d; update(true); }
+
+    chips.innerHTML = [{ id: "all", name: "All" }].concat(window.MV_CHANNELS).map(function (c) {
+      return '<button class="chip' + (c.id === startChannel ? " active" : "") +
+        '" data-filter="' + c.id + '">' + esc(c.name) + "</button>";
+    }).join("");
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-filter]"); if (!b) return;
+      $$(".chip", chips).forEach(function (c) { c.classList.remove("active"); });
+      b.classList.add("active");
+      buildItems(b.getAttribute("data-filter")); idx = 0; render();
+    });
+
+    buildItems(startChannel);
+    if (startReel) {
+      var found = items.findIndex(function (it) { return it.v && it.v.reel === startReel; });
+      if (found >= 0) idx = found;
+    }
+    render();
+
+    $("#watch-next").addEventListener("click", function () { go(1); });
+    $("#watch-prev").addEventListener("click", function () { go(-1); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(-1);
+    });
+    var shell = $("#watch-shell"), ty = null;
+    shell.addEventListener("touchstart", function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    shell.addEventListener("touchend", function (e) {
+      if (ty === null) return;
+      var dy = e.changedTouches[0].clientY - ty; ty = null;
+      if (Math.abs(dy) > 55) go(dy < 0 ? 1 : -1);
+    }, { passive: true });
+
+    $("#watch-share").addEventListener("click", function () {
+      var it = items[idx]; if (!it) return;
+      var url = it.v ? "https://www.instagram.com/reel/" + it.v.reel + "/" : profileUrl(it.ch.handle);
+      var text = (it.v ? it.v.title + " — " : "") + "@" + it.ch.handle + " | Mana Videos";
+      if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function () {}); }
+      else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener");
+    });
+  }
+
+  /* ================= SLIDE PLAYER (kids / learn) ================= */
+  function initPlayer(rootId, decks) {
+    var root = document.getElementById(rootId); if (!root || !decks || !decks.length) return;
+    var picker = $(".deck-picker", root), player = $(".player", root);
+    var bars = $(".bars", player), stage = $(".stage", player), pos = $(".pos", player);
+    var deck = decks[0], i = 0, timer = null, startedAt = 0, remaining = 5000, raf = null;
+    var DURATION = 5000;
+
+    picker.innerHTML = decks.map(function (d, di) {
+      return '<button class="chip' + (di === 0 ? " active" : "") + '" data-deck="' + di + '">' +
+        esc(d.title) + "</button>";
+    }).join("");
+    picker.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-deck]"); if (!b) return;
+      $$(".chip", picker).forEach(function (c) { c.classList.remove("active"); });
+      b.classList.add("active");
+      deck = decks[+b.getAttribute("data-deck")]; i = 0; show(); play();
+    });
+
+    function show() {
+      var s = deck.slides[i];
+      bars.innerHTML = deck.slides.map(function (_, bi) {
+        return '<i class="' + (bi < i ? "done" : "") + '"><b></b></i>';
+      }).join("");
+      var bigCls = s.big.length > 3 ? "big word te" : "big te";
+      stage.innerHTML = '<div class="' + bigCls + '">' + esc(s.big) + "</div>" +
+        '<h3 class="te">' + esc(s.head) + '</h3><p class="te">' + esc(s.body) + "</p>";
+      pos.textContent = (i + 1) + " / " + deck.slides.length;
+      remaining = DURATION;
+    }
+    function tick(now) {
+      var fill = bars.children[i] && bars.children[i].firstChild;
+      var elapsed = now - startedAt;
+      if (fill) fill.style.width = Math.min(100, elapsed / remaining * 100) + "%";
+      if (elapsed >= remaining) { next(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function play() {
+      stop(); startedAt = performance.now();
+      raf = requestAnimationFrame(tick);
+      player.setAttribute("data-playing", "1");
+      $(".btn-pause", player).setAttribute("aria-label", "Pause");
+      $(".btn-pause", player).innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg>';
+    }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+    function pause() {
+      stop(); player.removeAttribute("data-playing");
+      $(".btn-pause", player).setAttribute("aria-label", "Play");
+      $(".btn-pause", player).innerHTML = PLAY_SVG;
+    }
+    function next() { i = (i + 1) % deck.slides.length; show(); play(); }
+    function prev() { i = (i - 1 + deck.slides.length) % deck.slides.length; show(); play(); }
+
+    $(".zone-prev", player).addEventListener("click", prev);
+    $(".zone-next", player).addEventListener("click", next);
+    $(".btn-next", player).addEventListener("click", next);
+    $(".btn-prev", player).addEventListener("click", prev);
+    $(".btn-pause", player).addEventListener("click", function () {
+      if (player.hasAttribute("data-playing")) pause(); else play();
+    });
+    var tx = null;
+    player.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    player.addEventListener("touchend", function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 50) { if (dx < 0) next(); else prev(); }
+    }, { passive: true });
+
+    show(); play();
+  }
+
+  if (page === "kids") {
+    var grid = $("#alpha-grid");
+    if (grid) {
+      grid.innerHTML = window.MV_ALPHABET.map(function (a) {
+        return '<div class="alpha-card"><div class="letter te">' + esc(a[0]) + '</div>' +
+          '<div class="word te">' + esc(a[1]) + '</div><div class="mean">' + esc(a[2]) + "</div></div>";
+      }).join("");
+    }
+    initPlayer("kids-player", window.MV_KIDS_DECKS);
+  }
+  if (page === "learn") initPlayer("learn-player", window.MV_LEARN_DECKS);
+
+  /* ================= STUDIO ================= */
+  if (page === "studio") {
+    var cg = $("#chan-grid");
+    if (cg) {
+      cg.innerHTML = window.MV_CHANNELS.map(function (ch) {
+        return '<a class="chan-card" href="' + profileUrl(ch.handle) + '" target="_blank" rel="noopener">' +
+          '<span class="dot" style="background:' + ch.color + '"></span><h3>' + esc(ch.name) +
+          ' <span class="te" style="color:var(--gold2);font-size:1rem">' + esc(ch.telugu) + "</span></h3>" +
+          '<div class="handle">@' + esc(ch.handle) + "</div><p>" + esc(ch.tagline) + "</p></a>";
+      }).join("");
+    }
+  }
+
+  /* ================= PLAY ================= */
+  if (page === "play") {
+    /* ---- greeting maker ---- */
+    var gCanvas = $("#greeting-canvas"), gName = $("#greeting-name"), gDesign = $("#greeting-design");
+    function drawGreeting() {
+      var ctx = gCanvas.getContext("2d"), W = gCanvas.width, H = gCanvas.height;
+      var designs = {
+        newyear: { bg: ["#0a1628", "#1b3260"], accent: "#d4af37", title: "Happy New Year", te: "నూతన సంవత్సర శుభాకాంక్షలు", sub: "Wishing you health, happiness & success" },
+        sankranti: { bg: ["#7a1e12", "#c7511f"], accent: "#ffd97a", title: "Happy Sankranti", te: "సంక్రాంతి శుభాకాంక్షలు", sub: "May your home fill with harvest & joy" }
+      };
+      var d = designs[gDesign.value] || designs.newyear;
+      var grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, d.bg[1]); grad.addColorStop(1, d.bg[0]);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = d.accent; ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+      /* decorative dots */
+      ctx.fillStyle = d.accent;
+      for (var k = 0; k < 46; k++) {
+        var x = 70 + (k * 173) % (W - 140), y = 80 + (k * 271) % (H - 160);
+        ctx.globalAlpha = 0.25 + (k % 4) * 0.14;
+        ctx.beginPath(); ctx.arc(x, y, 3 + (k % 3) * 2, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.textAlign = "center";
+      ctx.fillStyle = d.accent;
+      ctx.font = "700 44px system-ui, sans-serif";
+      ctx.fillText("MANA VIDEOS", W / 2, 170);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 104px system-ui, sans-serif";
+      wrapText(ctx, d.title, W / 2, 400, W - 180, 118);
+      ctx.fillStyle = d.accent;
+      ctx.font = "700 62px 'Noto Sans Telugu', system-ui, sans-serif";
+      wrapText(ctx, d.te, W / 2, 700, W - 180, 82);
+      ctx.fillStyle = "rgba(255,255,255,.88)";
+      ctx.font = "400 42px system-ui, sans-serif";
+      wrapText(ctx, d.sub, W / 2, 880, W - 220, 56);
+      var name = (gName.value || "").trim();
+      if (name) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 58px system-ui, 'Noto Sans Telugu', sans-serif";
+        wrapText(ctx, "— " + name, W / 2, 1080, W - 180, 72);
+      }
+      ctx.fillStyle = d.accent; ctx.font = "700 36px system-ui, sans-serif";
+      ctx.fillText("manavideos.com", W / 2, H - 90);
+    }
+    function wrapText(ctx, text, x, y, maxW, lh) {
+      var words = String(text).split(" "), line = "", yy = y;
+      words.forEach(function (w) {
+        var test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; }
+        else line = test;
+      });
+      if (line) ctx.fillText(line, x, yy);
+      return yy;
+    }
+    gName.addEventListener("input", drawGreeting);
+    gDesign.addEventListener("change", drawGreeting);
+    drawGreeting();
+    $("#greeting-download").addEventListener("click", function () { downloadCanvas(gCanvas, "mana-videos-greeting.png"); });
+    $("#greeting-share").addEventListener("click", function () {
+      shareCanvas(gCanvas, "mana-videos-greeting.png", "Greetings from Mana Videos — manavideos.com");
+    });
+
+    /* ---- name card ---- */
+    var nCanvas = $("#name-canvas"), nName = $("#name-input"), nStyle = $("#name-style");
+    function drawName() {
+      var ctx = nCanvas.getContext("2d"), W = nCanvas.width, H = nCanvas.height;
+      var styles = {
+        navy: ["#0a1628", "#16294d", "#d4af37"],
+        maroon: ["#3d0a14", "#6d1224", "#f0d27a"],
+        green: ["#06231a", "#0d4030", "#d4af37"]
+      };
+      var s = styles[nStyle.value] || styles.navy;
+      var grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, s[1]); grad.addColorStop(1, s[0]);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = s[2]; ctx.lineWidth = 5; ctx.strokeRect(34, 34, W - 68, H - 68);
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+      ctx.textAlign = "center";
+      var name = (nName.value || "").trim() || "మీ పేరు";
+      ctx.fillStyle = "#ffffff";
+      var size = 150;
+      ctx.font = "900 " + size + "px 'Noto Sans Telugu', system-ui, sans-serif";
+      while (ctx.measureText(name).width > W - 170 && size > 44) {
+        size -= 8;
+        ctx.font = "900 " + size + "px 'Noto Sans Telugu', system-ui, sans-serif";
+      }
+      ctx.fillText(name, W / 2, H / 2 + size * 0.36);
+      ctx.fillStyle = s[2]; ctx.font = "700 40px system-ui, sans-serif";
+      ctx.fillText("M A N A   V I D E O S", W / 2, H - 110);
+      ctx.font = "400 34px system-ui, sans-serif";
+      ctx.fillText("manavideos.com", W / 2, 130);
+    }
+    nName.addEventListener("input", drawName);
+    nStyle.addEventListener("change", drawName);
+    drawName();
+    $("#name-download").addEventListener("click", function () { downloadCanvas(nCanvas, "mana-videos-name-card.png"); });
+    $("#name-share").addEventListener("click", function () {
+      shareCanvas(nCanvas, "mana-videos-name-card.png", "My name card from Mana Videos — manavideos.com");
+    });
+
+    function downloadCanvas(canvas, filename) {
+      var a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png"); a.download = filename; a.click();
+    }
+    function shareCanvas(canvas, filename, text) {
+      if (canvas.toBlob && navigator.canShare) {
+        canvas.toBlob(function (blob) {
+          var file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], text: text }).catch(function () {});
+            return;
+          }
+          downloadCanvas(canvas, filename);
+          window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+        }, "image/png");
+      } else {
+        downloadCanvas(canvas, filename);
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+      }
+    }
+
+    /* ---- quiz ---- */
+    var quizBox = $("#quiz-box"), qi = 0, score = 0, answered = false;
+    var questions = window.MV_QUIZ.slice();
+    function showQuestion() {
+      answered = false;
+      if (qi >= questions.length) {
+        quizBox.innerHTML = '<div class="quiz-meta">Quiz complete</div>' +
+          '<div class="quiz-q">You scored ' + score + " / " + questions.length + "</div>" +
+          '<p style="color:var(--muted);margin-bottom:16px">' +
+          (score >= 7 ? "Superb! You know your history and cinema." :
+           score >= 4 ? "Good try! Watch History & Kathalu and come back stronger." :
+           "Every expert started somewhere — watch, learn, play again!") + "</p>" +
+          '<div class="btn-row"><button class="btn gold" id="quiz-restart">Play again</button>' +
+          '<button class="btn ghost" id="quiz-share">' + SHARE_SVG + " Share score</button></div>";
+        $("#quiz-restart").addEventListener("click", function () { qi = 0; score = 0; showQuestion(); });
+        $("#quiz-share").addEventListener("click", function () {
+          var text = "I scored " + score + "/" + questions.length + " on the Mana Videos quiz! Try it: https://manavideos.com/play";
+          if (navigator.share) navigator.share({ text: text }).catch(function () {});
+          else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+        });
+        return;
+      }
+      var q = questions[qi];
+      quizBox.innerHTML = '<div class="quiz-meta">' + esc(q.topic) + " · Question " + (qi + 1) +
+        " / " + questions.length + " · Score " + score + "</div>" +
+        '<div class="quiz-q">' + esc(q.q) + '</div><div class="quiz-opts">' +
+        q.options.map(function (o, oi) {
+          return '<button data-opt="' + oi + '">' + esc(o) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="btn-row"><button class="btn small gold" id="quiz-next" style="display:none">Next question →</button></div>';
+      $$(".quiz-opts button", quizBox).forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (answered) return; answered = true;
+          var pick = +b.getAttribute("data-opt");
+          $$(".quiz-opts button", quizBox).forEach(function (x, xi) {
+            x.disabled = true;
+            if (xi === q.answer) x.classList.add("right");
+            else if (xi === pick) x.classList.add("wrong");
+          });
+          if (pick === q.answer) score++;
+          var nxt = $("#quiz-next");
+          nxt.style.display = "";
+          nxt.textContent = qi === questions.length - 1 ? "See my score →" : "Next question →";
+          nxt.addEventListener("click", function () { qi++; showQuestion(); });
+        });
+      });
+    }
+    if (quizBox) showQuestion();
+  }
+})();
