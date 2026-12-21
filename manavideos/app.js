@@ -889,7 +889,7 @@
   /* ================= PLAY ================= */
   if (page === "play") {
     /* ---- greeting maker ---- */
-    var gCanvas = $("#greeting-canvas"), gName = $("#greeting-name"), gDesign = $("#greeting-design");
+    var gCanvas = $("#greeting-canvas"), gName = $("#greeting-name"), gDesign = $("#greeting-design"), gStyle = $("#greeting-style");
     function drawGreeting() {
       var ctx = gCanvas.getContext("2d"), W = gCanvas.width, H = gCanvas.height;
       var designs = {
@@ -898,14 +898,37 @@
         ugadi: { bg: ["#0d3b1e", "#1d6b3a"], accent: "#ffe08a", title: "Happy Ugadi", te: "ఉగాది శుభాకాంక్షలు", sub: "New year, new hopes, sweet beginnings" },
         diwali: { bg: ["#1a0b2e", "#4a1a6b"], accent: "#ffb84d", title: "Happy Diwali", te: "దీపావళి శుభాకాంక్షలు", sub: "May your life shine bright with light" },
         birthday: { bg: ["#5b1030", "#a4135c"], accent: "#ffd6e8", title: "Happy Birthday", te: "పుట్టినరోజు శుభాకాంక్షలు", sub: "Wishing you a joyful, healthy year ahead" },
-        thankyou: { bg: ["#0b2e4a", "#155e8a"], accent: "#aee3ff", title: "Thank You", te: "ధన్యవాదాలు", sub: "With gratitude, from our family to yours" }
+        thankyou: { bg: ["#0b2e4a", "#155e8a"], accent: "#aee3ff", title: "Thank You", te: "ధన్యవాదాలు", sub: "With gratitude, from our family to yours", motif: "🙏" },
+        vinayaka: { bg: ["#6b2408", "#b45309"], accent: "#ffd97a", title: "Happy Vinayaka Chavithi", te: "వినాయక చవితి శుభాకాంక్షలు", sub: "May Lord Ganesha remove every obstacle", motif: "🐘" },
+        dasara: { bg: ["#7a1020", "#b91c3c"], accent: "#ffd97a", title: "Happy Dasara", te: "దసరా శుభాకాంక్షలు", sub: "Bathukamma colours, Devi blessings, victory of good", motif: "🌺" },
+        rakhi: { bg: ["#5b1030", "#9d2c5f"], accent: "#ffd6e8", title: "Happy Rakhi Pournami", te: "రాఖీ పౌర్ణమి శుభాకాంక్షలు", sub: "For the bond that protects and blesses", motif: "🎀" },
+        krishna: { bg: ["#0a1a4a", "#1e3a8a"], accent: "#7dd3fc", title: "Happy Krishnashtami", te: "కృష్ణాష్టమి శుభాకాంక్షలు", sub: "May Krishna fill your home with joy", motif: "🦚" },
+        varalakshmi: { bg: ["#06351f", "#0f6b3a"], accent: "#f0d27a", title: "Varalakshmi Vratam", te: "వరలక్ష్మీ వ్రత శుభాకాంక్షలు", sub: "May Goddess Lakshmi bless your family", motif: "🪷" },
+        christmas: { bg: ["#0b2e1a", "#14532d"], accent: "#fca5a5", title: "Merry Christmas", te: "క్రిస్మస్ శుభాకాంక్షలు", sub: "Peace, love and joy to your family", motif: "🎄" },
+        wedding: { bg: ["#4a1020", "#8a1c3c"], accent: "#f0d27a", title: "Happy Married Life", te: "వివాహ శుభాకాంక్షలు", sub: "Wishing the couple a lifetime of happiness", motif: "💍" },
+        anniversary: { bg: ["#3d0a2e", "#7a1e5c"], accent: "#ffb3d9", title: "Happy Anniversary", te: "వివాహ వార్షికోత్సవ శుభాకాంక్షలు", sub: "Another year of love, laughter and togetherness", motif: "💕" },
+        housewarming: { bg: ["#5c2e08", "#9a5b12"], accent: "#ffe08a", title: "Happy Housewarming", te: "గృహప్రవేశ శుభాకాంక్షలు", sub: "May your new home fill with peace and prosperity", motif: "🏡" },
+        baby: { bg: ["#1e3a5f", "#3b6ea5"], accent: "#bae6fd", title: "Welcome Little One", te: "చిన్నారికి స్వాగతం", sub: "Congratulations on your bundle of joy", motif: "👶" },
+        graduation: { bg: ["#0a1628", "#24365a"], accent: "#f0d27a", title: "Congratulations Graduate", te: "అభినందనలు", sub: "Your hard work paid off — fly high", motif: "🎓" },
+        goodmorning: { bg: ["#7a2e08", "#d97706"], accent: "#fff3c4", title: "Good Morning", te: "శుభోదయం", sub: "Have a bright and beautiful day", motif: "🌅" },
+        goodnight: { bg: ["#0a1028", "#1e2a5a"], accent: "#c7d2fe", title: "Good Night", te: "శుభ రాత్రి", sub: "Sleep well, dream sweet", motif: "🌙" },
+        congrats: { bg: ["#3b0764", "#7c3aed"], accent: "#fde68a", title: "Congratulations", te: "అభినందనలు", sub: "You did it — so proud of you", motif: "🎉" },
+        getwell: { bg: ["#0d3b2e", "#1d7a5f"], accent: "#a7f3d0", title: "Get Well Soon", te: "త్వరగా కోలుకోండి", sub: "Wishing you strength and speedy recovery", motif: "💐" }
       };
+      var motifs = { newyear: "🎆", sankranti: "🪁", ugadi: "🌿", diwali: "🪔", birthday: "🎂" };
+      Object.keys(motifs).forEach(function (k) { if (designs[k]) designs[k].motif = motifs[k]; });
       var d = designs[gDesign.value] || designs.newyear;
+      var style = gStyle ? gStyle.value : "classic";
+      var light = style === "light";
+      if (light) d = Object.assign({}, d, { bg: ["#fdf6e3", "#fde68a"], accent: "#92400e" });
+      if (style === "rich") d = Object.assign({}, d, { accent: "#f0d27a" });
+      var ink = light ? "#3b2f10" : "#ffffff";
       var grad = ctx.createLinearGradient(0, 0, 0, H);
       grad.addColorStop(0, d.bg[1]); grad.addColorStop(1, d.bg[0]);
       ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = d.accent; ctx.lineWidth = 6;
+      ctx.strokeStyle = d.accent; ctx.lineWidth = style === "rich" ? 12 : 6;
       ctx.strokeRect(36, 36, W - 72, H - 72);
+      if (style === "rich") { ctx.lineWidth = 3; ctx.strokeRect(58, 58, W - 116, H - 116); }
       /* decorative dots */
       ctx.fillStyle = d.accent;
       for (var k = 0; k < 46; k++) {
@@ -916,19 +939,23 @@
       ctx.globalAlpha = 1; ctx.textAlign = "center";
       ctx.fillStyle = d.accent;
       ctx.font = "700 44px system-ui, sans-serif";
-      ctx.fillText("MANA VIDEOS", W / 2, 170);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillText("MANA VIDEOS", W / 2, 150);
+      if (d.motif) {
+        ctx.font = "150px system-ui, sans-serif";
+        ctx.fillText(d.motif, W / 2, 330);
+      }
+      ctx.fillStyle = ink;
       ctx.font = "900 104px system-ui, sans-serif";
-      wrapText(ctx, d.title, W / 2, 400, W - 180, 118);
+      wrapText(ctx, d.title, W / 2, 480, W - 180, 118);
       ctx.fillStyle = d.accent;
       ctx.font = "700 62px 'Noto Sans Telugu', system-ui, sans-serif";
       wrapText(ctx, d.te, W / 2, 700, W - 180, 82);
-      ctx.fillStyle = "rgba(255,255,255,.88)";
+      ctx.fillStyle = light ? "rgba(59,47,16,.85)" : "rgba(255,255,255,.88)";
       ctx.font = "400 42px system-ui, sans-serif";
       wrapText(ctx, d.sub, W / 2, 880, W - 220, 56);
       var name = (gName.value || "").trim();
       if (name) {
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = ink;
         ctx.font = "800 58px system-ui, 'Noto Sans Telugu', sans-serif";
         wrapText(ctx, "— " + name, W / 2, 1080, W - 180, 72);
       }
@@ -947,6 +974,7 @@
     }
     gName.addEventListener("input", drawGreeting);
     gDesign.addEventListener("change", drawGreeting);
+    if (gStyle) gStyle.addEventListener("change", drawGreeting);
     drawGreeting();
     $("#greeting-download").addEventListener("click", function () { downloadCanvas(gCanvas, "mana-videos-greeting.png"); });
     $("#greeting-share").addEventListener("click", function () {
