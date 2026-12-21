@@ -403,3 +403,19 @@ window.MV_PHRASES = [
   ["ఆరోగ్యం ముఖ్యం","Aarogyam mukhyam","Health is important"],
   ["ప్రతిరోజూ ఎదగండి","Pratiroju edagandi","Grow every day"]
 ];
+window.MV_HOLIDAYS_2027 = [
+  ["2027-01-01","New Year's Day","USA + India"],
+  ["2027-01-18","Martin Luther King Jr. Day","USA federal"],
+  ["2027-01-26","Republic Day","India"],
+  ["2027-02-15","Presidents Day","USA federal"],
+  ["2027-05-31","Memorial Day","USA federal"],
+  ["2027-06-19","Juneteenth","USA federal (observed Fri 18 Jun)"],
+  ["2027-07-04","Independence Day","USA federal (observed Mon 5 Jul)"],
+  ["2027-08-15","Independence Day","India"],
+  ["2027-09-06","Labor Day","USA federal"],
+  ["2027-10-02","Gandhi Jayanti","India"],
+  ["2027-10-11","Columbus Day","USA federal"],
+  ["2027-11-11","Veterans Day","USA federal"],
+  ["2027-11-25","Thanksgiving","USA federal"],
+  ["2027-12-25","Christmas","USA + India (USA observed Fri 24 Dec)"]
+];

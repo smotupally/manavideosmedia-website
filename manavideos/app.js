@@ -257,7 +257,13 @@
         '<div class="btn-row" style="margin:14px 0">' +
         '<a class="btn gold" href="/horoscope">Rasi phalalu</a>' +
         '<a class="btn ghost" href="/play">Make a greeting card</a>' +
-        '<button class="btn ghost" id="cal-print" type="button">Print calendar</button></div>' +
+        '<button class="btn ghost" id="cal-print" type="button">Print calendar</button>' +
+        '<button class="btn ghost" id="cal-ics-all" type="button">Download full year (.ics)</button></div>' +
+        '<div class="btn-row" style="margin:0 0 14px">' +
+        '<button class="btn small gold" id="cal-view-list" type="button">List view</button>' +
+        '<button class="btn small ghost" id="cal-view-grid" type="button">Month grid</button>' +
+        '<button class="btn small ghost" id="cal-major" type="button" aria-pressed="false">Major festivals only</button></div>' +
+        '<div id="cal-grid" style="display:none"></div>' +
         '<div class="field"><label for="cal-search">Search festival</label>' +
         '<input type="text" id="cal-search" placeholder="e.g. Ugadi, Deepavali, Bathukamma"></div></section>';
       var curMonth = -1;
@@ -291,6 +297,14 @@
             ' <span class="te">' + esc(m[1]) + '</span></strong></div>' +
             '<div class="cal-note">' + esc(m[2]) + "</div></div>";
         }).join("") + "</div></section>";
+      html += '<section class="block"><div class="sec-head"><h2>India &amp; USA holidays 2027</h2></div>' +
+        '<div class="cal-list">' + (window.MV_HOLIDAYS_2027 || []).map(function (h) {
+          var hd = new Date(h[0] + "T00:00:00");
+          return '<div class="cal-row"><div class="cal-date"><strong>' + hd.getDate() +
+            "</strong><span>" + MONTHS[hd.getMonth()].slice(0,3) + " · " +
+            DAYS[hd.getDay()].slice(0,3) + '</span></div><div class="cal-info"><strong>' +
+            esc(h[1]) + '</strong><div class="cal-note">' + esc(h[2]) + "</div></div></div>";
+        }).join("") + "</div></section>";
       html += '<section class="block"><div class="sec-head"><h2>Good to know</h2></div>' +
         '<p class="prose">• No Vaikunta Ekadasi falls inside calendar 2027 — previous 20 Dec 2026, next 8 Jan 2028.<br>' +
         '• Bonalu is celebrated on Sundays through Ashadham in Hyderabad.<br>' +
@@ -307,6 +321,88 @@
           var any = $$(".cal-row[data-search]", sec).some(function (r) { return r.style.display !== "none"; });
           sec.style.display = any ? "" : "none";
         });
+      });
+      function icsFor(f) {
+        var dt = f[0].replace(/-/g, "");
+        var end = new Date(f[0] + "T00:00:00"); end.setDate(end.getDate() + 1);
+        return ["BEGIN:VEVENT",
+          "UID:" + dt + "-" + f[1].replace(/[^A-Za-z0-9]+/g, "") + "@manavideos.com",
+          "DTSTART;VALUE=DATE:" + dt,
+          "DTEND;VALUE=DATE:" + end.toISOString().slice(0, 10).replace(/-/g, ""),
+          "SUMMARY:" + f[1] + " (" + f[2] + ")",
+          "DESCRIPTION:" + (f[3] || "Telugu festival") + " — manavideos.com/calendar",
+          "END:VEVENT"].join("\r\n");
+      }
+      var icsAll = $("#cal-ics-all");
+      if (icsAll) icsAll.addEventListener("click", function () {
+        var ics = ["BEGIN:VCALENDAR", "VERSION:2.0",
+          "PRODID:-//Mana Videos//Telugu Calendar 2027//EN"]
+          .concat(window.MV_CALENDAR_2027.map(icsFor))
+          .concat(["END:VCALENDAR"]).join("\r\n");
+        var blob = new Blob([ics], { type: "text/calendar" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "telugu-calendar-2027.ics";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      });
+      var majorBtn = $("#cal-major"), majorOnly = false;
+      if (majorBtn) majorBtn.addEventListener("click", function () {
+        majorOnly = !majorOnly;
+        majorBtn.setAttribute("aria-pressed", majorOnly ? "true" : "false");
+        majorBtn.classList.toggle("gold", majorOnly);
+        majorBtn.classList.toggle("ghost", !majorOnly);
+        $$(".cal-month .cal-row[data-search]", cbox).forEach(function (r) {
+          r.style.display = !majorOnly || r.classList.contains("major") ? "" : "none";
+        });
+        $$(".cal-month", cbox).forEach(function (sec) {
+          var any = $$(".cal-row[data-search]", sec).some(function (r) { return r.style.display !== "none"; });
+          sec.style.display = any ? "" : "none";
+        });
+      });
+      var gridBox = $("#cal-grid"), listBtn = $("#cal-view-list"), gridBtn = $("#cal-view-grid");
+      function renderGrid() {
+        if (!gridBox || gridBox.innerHTML) return;
+        var byDate = {};
+        window.MV_CALENDAR_2027.forEach(function (f) { byDate[f[0]] = f; });
+        var out = "";
+        for (var m = 0; m < 12; m++) {
+          var first = new Date(2027, m, 1), daysIn = new Date(2027, m + 1, 0).getDate();
+          out += '<div class="cal-grid-month"><h3>' + MONTHS[m] + ' 2027</h3><div class="cal-grid-days">' +
+            ["S","M","T","W","T","F","S"].map(function (x) {
+              return '<span class="cal-grid-head">' + x + "</span>";
+            }).join("");
+          for (var b = 0; b < first.getDay(); b++) out += "<span></span>";
+          for (var day = 1; day <= daysIn; day++) {
+            var key = "2027-" + String(m + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+            var f = byDate[key];
+            out += f
+              ? '<button type="button" class="cal-grid-day fest' + (f[4] ? " major" : "") +
+                '" data-fest="' + esc(f[1]) + '" title="' + esc(f[1]) + '">' + day + "</button>"
+              : '<span class="cal-grid-day">' + day + "</span>";
+          }
+          out += '</div></div>';
+        }
+        gridBox.innerHTML = '<p class="prose" id="cal-grid-note">Gold days are festivals — tap one to see its name.</p>' +
+          '<div class="cal-grid-wrap">' + out + "</div>";
+        gridBox.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-fest]"); if (!b) return;
+          var note = $("#cal-grid-note");
+          if (note) note.textContent = b.getAttribute("data-fest") + " — see list view for details and + Cal.";
+        });
+      }
+      if (gridBtn) gridBtn.addEventListener("click", function () {
+        renderGrid();
+        gridBox.style.display = "";
+        $$(".cal-month", cbox).forEach(function (s) { s.style.display = "none"; });
+        gridBtn.classList.add("gold"); gridBtn.classList.remove("ghost");
+        listBtn.classList.add("ghost"); listBtn.classList.remove("gold");
+      });
+      if (listBtn) listBtn.addEventListener("click", function () {
+        gridBox.style.display = "none";
+        $$(".cal-month", cbox).forEach(function (s) { s.style.display = ""; });
+        listBtn.classList.add("gold"); listBtn.classList.remove("ghost");
+        gridBtn.classList.add("ghost"); gridBtn.classList.remove("gold");
       });
       var printBtn = $("#cal-print");
       if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
