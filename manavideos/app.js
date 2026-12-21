@@ -25,7 +25,7 @@
 
   /* ================= HOME ================= */
   function videoCard(ch, v) {
-    return '<a class="vcard" href="watch.html?channel=' + ch.id + "&v=" + v.reel + '">' +
+    return '<a class="vcard" href="/watch?channel=' + ch.id + "&v=" + v.reel + '">' +
       '<div class="thumb" style="--thumb:' + ch.color + '">' +
       '<div class="tt te">' + esc(v.title) + "</div>" +
       '<span class="play">' + PLAY_SVG + "</span></div>" +
@@ -52,7 +52,7 @@
         return '<section class="block" aria-label="' + esc(ch.name) + ' videos">' +
           '<div class="sec-head"><h2>' + esc(ch.name) + '</h2><span class="te">' + esc(ch.telugu) + "</span>" +
           '<span style="color:var(--muted)">' + esc(ch.tagline) + "</span>" +
-          '<a class="more" href="watch.html?channel=' + ch.id + '">Watch all →</a></div>' +
+          '<a class="more" href="/watch?channel=' + ch.id + '">Watch all →</a></div>' +
           '<div class="row-scroll">' + cards + "</div></section>";
       }).join("");
     }
@@ -503,5 +503,10 @@
       });
     }
     if (quizBox) showQuestion();
+  }
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
   }
 })();
