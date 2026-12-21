@@ -1,0 +1,69 @@
+/* Structured data for search engines (injected JSON-LD). */
+(function () {
+  var base = "https://manavideos.com";
+  var org = {
+    "@type": "Organization",
+    "@id": base + "/#org",
+    "name": "Mana Videos",
+    "url": base + "/",
+    "logo": base + "/icon-512.png",
+    "slogan": "Watch · Learn · Play",
+    "sameAs": [
+      "https://www.instagram.com/manavideos_official/",
+      "https://www.instagram.com/manavideos_kathalu/",
+      "https://www.instagram.com/manavideos_history/",
+      "https://www.instagram.com/manavideos_horoscope/",
+      "https://www.instagram.com/manavideos_music/",
+      "https://www.instagram.com/manavideos_kitchen/",
+      "https://www.instagram.com/manavideos_beauty/",
+      "https://www.instagram.com/manavideos_automotive/",
+      "https://www.instagram.com/manavideos_devops/",
+      "https://www.instagram.com/manavideos_dj/"
+    ]
+  };
+  var graph = [org];
+  var page = document.body.getAttribute("data-page") || "";
+  var path = location.pathname.replace(/\/$/, "") || "/";
+  if (page === "home") {
+    graph.push({
+      "@type": "WebSite", "@id": base + "/#site", "url": base + "/",
+      "name": "Mana Videos", "publisher": { "@id": base + "/#org" },
+      "inLanguage": ["te", "en"]
+    });
+  } else if (page === "channel") {
+    var chId = document.body.getAttribute("data-channel");
+    var ch = (window.MV_CHANNELS || []).filter(function (c) { return c.id === chId; })[0];
+    if (ch) {
+      graph.push({
+        "@type": "CollectionPage", "url": base + path,
+        "name": ch.name + " — Mana Videos",
+        "description": ch.tagline,
+        "isPartOf": { "@id": base + "/#site" },
+        "about": { "@type": "Organization", "name": ch.name,
+          "sameAs": "https://www.instagram.com/" + ch.handle + "/" }
+      });
+    }
+  } else if (page === "calendar" && window.MV_CALENDAR_2027) {
+    graph.push({
+      "@type": "ItemList", "url": base + "/calendar",
+      "name": "2027 Telugu Calendar — Festivals",
+      "itemListElement": window.MV_CALENDAR_2027.filter(function (f) { return f[4]; })
+        .map(function (f, i) {
+          return { "@type": "ListItem", "position": i + 1,
+            "item": { "@type": "Event", "name": f[1] + " 2027",
+              "startDate": f[0], "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "location": { "@type": "Place", "name": "Telangana & Andhra Pradesh, India" } } };
+        })
+    });
+  } else {
+    graph.push({
+      "@type": "WebPage", "url": base + path,
+      "name": document.title, "isPartOf": { "@id": base + "/#site" },
+      "publisher": { "@id": base + "/#org" }
+    });
+  }
+  var s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+  document.head.appendChild(s);
+})();
