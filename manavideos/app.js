@@ -52,7 +52,7 @@
         return '<section class="block" aria-label="' + esc(ch.name) + ' videos">' +
           '<div class="sec-head"><h2>' + esc(ch.name) + '</h2><span class="te">' + esc(ch.telugu) + "</span>" +
           '<span style="color:var(--muted)">' + esc(ch.tagline) + "</span>" +
-          '<a class="more" href="/watch?channel=' + ch.id + '">Watch all →</a></div>' +
+          '<a class="more" href="/' + ch.id + '">manavideos.com/' + ch.id + ' →</a></div>' +
           '<div class="row-scroll">' + cards + "</div></section>";
       }).join("");
     }
@@ -63,6 +63,45 @@
         if (ch.videos[0]) picks.push(videoCard(ch, ch.videos[0]));
       });
       feat.innerHTML = picks.join("");
+    }
+  }
+
+
+  /* ================= CHANNEL PAGE (/devops, /kathalu, ...) ================= */
+  if (page === "channel") {
+    var chId = document.body.getAttribute("data-channel");
+    var ch = channelById(chId);
+    var box = $("#channel-page");
+    if (ch && box) {
+      var cards = ch.videos.length
+        ? ch.videos.map(function (v) { return videoCard(ch, v); }).join("")
+        : previewCard(ch);
+      var others = window.MV_CHANNELS.filter(function (c) { return c.id !== ch.id; })
+        .map(function (c) {
+          return '<a class="chan-chip" href="/' + c.id + '"><span class="dot" style="background:' +
+            c.color + '"></span>' + esc(c.name) + "</a>";
+        }).join("");
+      box.innerHTML =
+        '<section class="block chan-hero" style="--thumb:' + ch.color + '">' +
+        '<div class="sec-head"><h2>' + esc(ch.name) + '</h2><span class="te">' + esc(ch.telugu) + "</span></div>" +
+        '<p class="prose">' + esc(ch.tagline) + " · <strong>@" + esc(ch.handle) + "</strong></p>" +
+        '<p class="prose" style="color:var(--muted)">This channel\'s page: <strong>manavideos.com/' + ch.id + "</strong> — share it anywhere.</p>" +
+        '<div class="btn-row" style="margin-top:14px">' +
+        '<a class="btn gold" href="/watch?channel=' + ch.id + '">▶ Watch feed</a>' +
+        '<a class="btn ghost" href="' + profileUrl(ch.handle) + '" target="_blank" rel="noopener">Follow on Instagram</a>' +
+        '<button class="btn ghost" id="chan-share" type="button">Share this page</button></div></section>' +
+        '<section class="block"><div class="sec-head"><h2>Videos</h2>' +
+        '<span style="color:var(--muted)">' + (ch.videos.length ? ch.videos.length + " videos — tap to play here" : "Coming soon here — watch on Instagram meanwhile") + "</span></div>" +
+        '<div class="chan-grid">' + cards + "</div></section>" +
+        '<section class="block"><div class="sec-head"><h2>More channels</h2></div>' +
+        '<div class="chan-chips">' + others + "</div></section>";
+      var sb = $("#chan-share");
+      if (sb) sb.addEventListener("click", function () {
+        var url = "https://manavideos.com/" + ch.id;
+        var text = ch.name + " — " + ch.tagline + " | Mana Videos";
+        if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
+        else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener");
+      });
     }
   }
 

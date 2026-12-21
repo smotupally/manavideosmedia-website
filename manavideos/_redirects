@@ -2,12 +2,4 @@
 # NOTE: Pages auto-serves clean URLs (/watch from watch.html) and
 # 308-redirects .html -> clean. Do NOT add clean-URL 200 rewrites
 # here — they loop (verified live 2026-12-21).
-# Short links -> watch feed filtered by channel
-/kathalu      /watch?channel=kathalu      302
-/history      /watch?channel=history      302
-/music        /watch?channel=music        302
-/kitchen      /watch?channel=kitchen      302
-/beauty       /watch?channel=beauty       302
-/automotive   /watch?channel=automotive   302
-/devops       /watch?channel=devops       302
-/dj           /watch?channel=dj           302
+# Channel URLs (/devops, /kathalu, ...) are real pages now — no redirects for them.
