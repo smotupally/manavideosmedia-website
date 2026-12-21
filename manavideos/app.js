@@ -1029,6 +1029,7 @@
       if (status) status.textContent = "Adding your photo…";
       var done = function (img) {
         gPhotoImg = img; drawGreeting();
+        var rm = $("#greeting-photo-remove"); if (rm) rm.hidden = false;
         if (status) status.textContent = "Photo added ✓ — see it in the card preview below";
         gCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
       };
@@ -1048,6 +1049,15 @@
         img2.onerror = fail;
         img2.src = URL.createObjectURL(f);
       }
+    });
+    var rmBtn = $("#greeting-photo-remove");
+    if (rmBtn) rmBtn.addEventListener("click", function () {
+      gPhotoImg = null;
+      if (gPhoto) gPhoto.value = "";
+      rmBtn.hidden = true;
+      var status = $("#greeting-photo-status");
+      if (status) status.textContent = "";
+      drawGreeting();
     });
     var waBtn2 = $("#greeting-wa");
     if (waBtn2) waBtn2.addEventListener("click", function () {
