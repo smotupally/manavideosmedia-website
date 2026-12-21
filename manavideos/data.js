@@ -112,6 +112,18 @@ window.MV_ALPHABET = [
   ["అం", "అంగడి", "Angadi — shop"], ["అః", "అః", "Aha — the last vowel sound"]
 ];
 
+/* Hallulu — consonants: [letter, word, meaning] */
+window.MV_CONSONANTS = [
+  ["క","కమలం","Kamalam — lotus"],["ఖ","ఖడ్గం","Khadgam — sword"],["గ","గడియారం","Gadiyaaram — clock"],["ఘ","ఘంట","Ghanta — bell"],["ఙ","వాఙ్మయం","Vaangmayam — literature"],
+  ["చ","చంద్రుడు","Chandrudu — moon"],["ఛ","ఛత్రం","Chhatram — umbrella"],["జ","జలం","Jalam — water"],["ఝ","ఝరి","Jhari — stream"],["ఞ","జ్ఞానం","Gnaanam — knowledge"],
+  ["ట","టమాటా","Tamaataa — tomato"],["ఠ","కంఠం","Kantham — voice"],["డ","డబ్బా","Dabbaa — box"],["ఢ","ఢంకా","Dhankaa — drum"],["ణ","వీణ","Veena — veena"],
+  ["త","తల","Tala — head"],["థ","రథం","Ratham — chariot"],["ద","దీపం","Deepam — lamp"],["ధ","ధనం","Dhanam — wealth"],["న","నది","Nadi — river"],
+  ["ప","పండు","Pandu — fruit"],["ఫ","ఫలం","Phalam — result"],["బ","బంతి","Banti — ball"],["భ","భూమి","Bhoomi — earth"],["మ","మామిడి","Maamidi — mango"],
+  ["య","యానం","Yaanam — journey"],["ర","రవి","Ravi — sun"],["ల","లత","Lata — creeper"],["వ","వనం","Vanam — forest"],
+  ["శ","శంఖం","Shankham — conch"],["ష","షడ్రుచులు","Shadruchulu — six tastes"],["స","సూర్యుడు","Sooryudu — sun"],["హ","హంస","Hamsa — swan"],
+  ["ళ","కళ","Kala — art"],["క్ష","క్షేత్రం","Kshetram — field"],["ఱ","గుఱ్ఱం","Gurram — horse (old spelling)"]
+];
+
 window.MV_KIDS_DECKS = [
   {
     id: "tortoise", title: "కుందేలు — తాబేలు", subtitle: "The Rabbit & the Tortoise",
@@ -176,5 +188,39 @@ window.MV_QUIZ = [
   { q: "Mayabazar, the beloved classic, released in…",
     options: ["1957", "1965", "1948", "1972"], answer: 0, topic: "Telugu Cinema" },
   { q: "Which actor is lovingly called 'Nata Samrat'?",
-    options: ["N. T. Rama Rao", "Akkineni Nageswara Rao", "Krishna", "Sobhan Babu"], answer: 1, topic: "Telugu Cinema" }
+    options: ["N. T. Rama Rao", "Akkineni Nageswara Rao", "Krishna", "Sobhan Babu"], answer: 1, topic: "Telugu Cinema" },
+  { q: "The first Telugu silent film, Bhishma Pratigna, released in…",
+    options: ["1921", "1931", "1941", "1951"], answer: 0, topic: "Telugu Cinema" },
+  { q: "Orugallu (Warangal) was the capital of which dynasty?",
+    options: ["Satavahana", "Kakatiya", "Vijayanagara", "Qutb Shahi"], answer: 1, topic: "History" },
+  { q: "Who built the Charminar in Hyderabad?",
+    options: ["Akbar", "Tipu Sultan", "Muhammad Quli Qutb Shah", "Aurangzeb"], answer: 2, topic: "History" },
+  { q: "Hampi was the capital of which empire?",
+    options: ["Maurya", "Mughal", "Chola", "Vijayanagara"], answer: 3, topic: "History" },
+  { q: "Krishnadevaraya wrote Amuktamalyada in which language?",
+    options: ["Telugu", "Tamil", "Sanskrit", "Kannada"], answer: 0, topic: "History" },
+  { q: "The Dandi March led by Mahatma Gandhi happened in…",
+    options: ["1920", "1930", "1942", "1947"], answer: 1, topic: "History" },
+  { q: "Rani Lakshmibai was the queen of…",
+    options: ["Jhansi", "Mysore", "Indore", "Jaipur"], answer: 0, topic: "History" },
+  { q: "Sankarabharanam (1980), the musical classic, was directed by…",
+    options: ["Bapu", "K. Viswanath", "Dasari Narayana Rao", "Vamsy"], answer: 1, topic: "Telugu Cinema" },
+  { q: "Baahubali: The Beginning released in which year?",
+    options: ["2013", "2015", "2017", "2019"], answer: 1, topic: "Telugu Cinema" },
+  { q: "Which RRR song won the Academy Award for Best Original Song?",
+    options: ["Dosti", "Komuram Bheemudo", "Naatu Naatu", "Janani"], answer: 2, topic: "Telugu Cinema" },
+  { q: "Mahanati (2018) is a biopic of which legendary actress?",
+    options: ["Savitri", "Bhanumathi", "Jamuna", "Vanisri"], answer: 0, topic: "Telugu Cinema" },
+  { q: "Ugadi pachadi is famous for combining how many tastes?",
+    options: ["Four", "Five", "Six", "Nine"], answer: 2, topic: "Culture" },
+  { q: "Bathukamma is a flower festival celebrated mainly in…",
+    options: ["Kerala", "Telangana", "Odisha", "Goa"], answer: 1, topic: "Culture" },
+  { q: "Sankranti is primarily a festival of…",
+    options: ["Rain", "Harvest", "New Year only", "River worship"], answer: 1, topic: "Culture" },
+  { q: "Telugu belongs to which language family?",
+    options: ["Indo-Aryan", "Dravidian", "Sino-Tibetan", "Austroasiatic"], answer: 1, topic: "Telugu" },
+  { q: "'Desha bhashalandu Telugu lessa' — who praised Telugu so?",
+    options: ["Nannaya", "Tikkana", "Krishnadevaraya", "Pothana"], answer: 2, topic: "Telugu" },
+  { q: "Who is called Aadi Kavi, the first poet of Telugu literature?",
+    options: ["Nannaya", "Errana", "Srinatha", "Vemana"], answer: 0, topic: "Telugu" }
 ];

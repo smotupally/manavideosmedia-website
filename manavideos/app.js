@@ -264,13 +264,39 @@
   }
 
   if (page === "kids") {
-    var grid = $("#alpha-grid");
-    if (grid) {
-      grid.innerHTML = window.MV_ALPHABET.map(function (a) {
-        return '<div class="alpha-card"><div class="letter te">' + esc(a[0]) + '</div>' +
-          '<div class="word te">' + esc(a[1]) + '</div><div class="mean">' + esc(a[2]) + "</div></div>";
-      }).join("");
+    function speakTelugu(text, card) {
+      document.querySelectorAll(".alpha-card.speaking").forEach(function (c) { c.classList.remove("speaking"); });
+      if (card) card.classList.add("speaking");
+      if (!("speechSynthesis" in window)) {
+        setTimeout(function () { if (card) card.classList.remove("speaking"); }, 900);
+        return;
+      }
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "te-IN"; u.rate = 0.82;
+      var voices = speechSynthesis.getVoices() || [];
+      var te = voices.filter(function (v) { return /^te([-_]|$)/i.test(v.lang); })[0];
+      if (te) { try { u.voice = te; } catch (e) {} }
+      u.onend = u.onerror = function () { if (card) card.classList.remove("speaking"); };
+      speechSynthesis.speak(u);
     }
+    if ("speechSynthesis" in window) speechSynthesis.getVoices();
+    function renderLetters(el, list) {
+      if (!el || !list) return;
+      el.innerHTML = list.map(function (a, i) {
+        return '<button type="button" class="alpha-card" data-i="' + i + '" aria-label="Hear ' + esc(a[1]) + '">' +
+          '<span class="spk" aria-hidden="true">🔊</span>' +
+          '<div class="letter te">' + esc(a[0]) + '</div>' +
+          '<div class="word te">' + esc(a[1]) + '</div><div class="mean">' + esc(a[2]) + "</div></button>";
+      }).join("");
+      el.addEventListener("click", function (e) {
+        var card = e.target.closest(".alpha-card"); if (!card) return;
+        var a = list[+card.getAttribute("data-i")];
+        speakTelugu(a[0] + ". " + a[1], card);
+      });
+    }
+    renderLetters($("#alpha-grid"), window.MV_ALPHABET);
+    renderLetters($("#cons-grid"), window.MV_CONSONANTS);
     initPlayer("kids-player", window.MV_KIDS_DECKS);
   }
   if (page === "learn") initPlayer("learn-player", window.MV_LEARN_DECKS);
@@ -296,7 +322,11 @@
       var ctx = gCanvas.getContext("2d"), W = gCanvas.width, H = gCanvas.height;
       var designs = {
         newyear: { bg: ["#0a1628", "#1b3260"], accent: "#d4af37", title: "Happy New Year", te: "నూతన సంవత్సర శుభాకాంక్షలు", sub: "Wishing you health, happiness & success" },
-        sankranti: { bg: ["#7a1e12", "#c7511f"], accent: "#ffd97a", title: "Happy Sankranti", te: "సంక్రాంతి శుభాకాంక్షలు", sub: "May your home fill with harvest & joy" }
+        sankranti: { bg: ["#7a1e12", "#c7511f"], accent: "#ffd97a", title: "Happy Sankranti", te: "సంక్రాంతి శుభాకాంక్షలు", sub: "May your home fill with harvest & joy" },
+        ugadi: { bg: ["#0d3b1e", "#1d6b3a"], accent: "#ffe08a", title: "Happy Ugadi", te: "ఉగాది శుభాకాంక్షలు", sub: "New year, new hopes, sweet beginnings" },
+        diwali: { bg: ["#1a0b2e", "#4a1a6b"], accent: "#ffb84d", title: "Happy Diwali", te: "దీపావళి శుభాకాంక్షలు", sub: "May your life shine bright with light" },
+        birthday: { bg: ["#5b1030", "#a4135c"], accent: "#ffd6e8", title: "Happy Birthday", te: "పుట్టినరోజు శుభాకాంక్షలు", sub: "Wishing you a joyful, healthy year ahead" },
+        thankyou: { bg: ["#0b2e4a", "#155e8a"], accent: "#aee3ff", title: "Thank You", te: "ధన్యవాదాలు", sub: "With gratitude, from our family to yours" }
       };
       var d = designs[gDesign.value] || designs.newyear;
       var grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -412,7 +442,22 @@
 
     /* ---- quiz ---- */
     var quizBox = $("#quiz-box"), qi = 0, score = 0, answered = false;
-    var questions = window.MV_QUIZ.slice();
+    function shuffled(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function newQuizSet() {
+      return shuffled(window.MV_QUIZ).slice(0, 8).map(function (q) {
+        var opts = shuffled(q.options.map(function (o, oi) { return { o: o, right: oi === q.answer }; }));
+        return { q: q.q, topic: q.topic,
+                 options: opts.map(function (x) { return x.o; }),
+                 answer: opts.findIndex(function (x) { return x.right; }) };
+      });
+    }
+    var questions = newQuizSet();
     function showQuestion() {
       answered = false;
       if (qi >= questions.length) {
@@ -424,7 +469,7 @@
            "Every expert started somewhere — watch, learn, play again!") + "</p>" +
           '<div class="btn-row"><button class="btn gold" id="quiz-restart">Play again</button>' +
           '<button class="btn ghost" id="quiz-share">' + SHARE_SVG + " Share score</button></div>";
-        $("#quiz-restart").addEventListener("click", function () { qi = 0; score = 0; showQuestion(); });
+        $("#quiz-restart").addEventListener("click", function () { qi = 0; score = 0; questions = newQuizSet(); showQuestion(); });
         $("#quiz-share").addEventListener("click", function () {
           var text = "I scored " + score + "/" + questions.length + " on the Mana Videos quiz! Try it: https://manavideos.com/play";
           if (navigator.share) navigator.share({ text: text }).catch(function () {});
