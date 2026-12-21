@@ -544,7 +544,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check">
   <div class="container">
     <ul class="navlinks">
       <li><a href="../today.html">Today</a></li>
@@ -560,18 +560,12 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
           <li><a href="../archive.html">Archive</a></li>
         </ul>
       </li>
-      <li class="has-dropdown" style="position:relative;">
-        <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
-        <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
-          <li><a href="../horoscope.html">Horoscope</a></li>
-          <li><a href="../matrimony.html">Matrimony</a></li>
-        </ul>
-      </li>
+ <li><a href="../matrimony.html">Matrimony</a></li>
       <li><a href="../about.html">About</a></li>
       <li><a href="../contact.html">Contact</a></li>
     </ul>
   </div>
-<div class="mnav-panel mnav-panel-news"><a href="../stories.html">All Stories</a><a href="../community.html">Community News</a><a href="../politics.html">Politics</a><a href="../nri-hub.html">NRI Hub</a><a href="../visa.html">Visa &amp; Immigration</a><a href="../archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="../horoscope.html">Horoscope</a><a href="../matrimony.html">Matrimony</a></div></nav>
+<div class="mnav-panel mnav-panel-news"><a href="../stories.html">All Stories</a><a href="../community.html">Community News</a><a href="../politics.html">Politics</a><a href="../nri-hub.html">NRI Hub</a><a href="../visa.html">Visa &amp; Immigration</a><a href="../archive.html">Archive</a></div></nav>
 
 <main>
   <article class="article-page">
@@ -1295,7 +1289,7 @@ _TODAY_PAGE = """<!DOCTYPE html>
  </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check">
  <div class="container">
  <ul class="navlinks">
  <li><a href="today.html">Today</a></li>
@@ -1311,18 +1305,12 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <li><a href="archive.html">Archive</a></li>
  </ul>
  </li>
- <li class="has-dropdown" style="position:relative;">
- <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
- <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
- <li><a href="horoscope.html">Horoscope</a></li>
  <li><a href="matrimony.html">Matrimony</a></li>
- </ul>
- </li>
  <li><a href="about.html">About</a></li>
  <li><a href="contact.html">Contact</a></li>
  </ul>
  </div>
-<div class="mnav-panel mnav-panel-news"><a href="stories.html">All Stories</a><a href="community.html">Community News</a><a href="politics.html">Politics</a><a href="nri-hub.html">NRI Hub</a><a href="visa.html">Visa & Immigration</a><a href="archive.html">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="horoscope.html">Horoscope</a><a href="matrimony.html">Matrimony</a></div></nav>
+<div class="mnav-panel mnav-panel-news"><a href="stories.html">All Stories</a><a href="community.html">Community News</a><a href="politics.html">Politics</a><a href="nri-hub.html">NRI Hub</a><a href="visa.html">Visa & Immigration</a><a href="archive.html">Archive</a></div></nav>
 
 <main>
  <section class="page-hero">
@@ -1373,7 +1361,6 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <li><a href="today.html">Today</a></li>
  <li><a href="index.html">Home</a></li>
  <li><a href="stories.html">Stories</a></li>
- <li><a href="horoscope.html">Horoscope</a></li>
  <li><a href="matrimony.html">Matrimony</a></li>
  <li><a href="about.html">About</a></li>
  </ul>
@@ -1950,7 +1937,7 @@ def build_category_pages():
  </div>
 </header>
 
-<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check"><input type="radio" name="mnav" id="mnav-services" class="mnav-check">
+<nav class="mainnav" aria-label="Main navigation"><input type="radio" name="mnav" id="mnav-news" class="mnav-check">
  <div class="container">
  <ul class="navlinks">
  <li><a href="/today">Today</a></li>
@@ -1962,18 +1949,12 @@ def build_category_pages():
 {nav_cats} <li><a href="/archive">Archive</a></li>
  </ul>
  </li>
- <li class="has-dropdown" style="position:relative;">
- <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
- <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
- <li><a href="/horoscope">Horoscope</a></li>
  <li><a href="/matrimony">Matrimony</a></li>
- </ul>
- </li>
  <li><a href="/about">About</a></li>
  <li><a href="/contact">Contact</a></li>
  </ul>
  </div>
-<div class="mnav-panel mnav-panel-news"><a href="/stories">All Stories</a>{mnav_cats}<a href="/archive">Archive</a></div><div class="mnav-panel mnav-panel-services"><a href="/horoscope">Horoscope</a><a href="/matrimony">Matrimony</a></div></nav>
+<div class="mnav-panel mnav-panel-news"><a href="/stories">All Stories</a>{mnav_cats}<a href="/archive">Archive</a></div></nav>
 
 <main>
  <section class="category-page">
@@ -2001,7 +1982,6 @@ def build_category_pages():
  <ul>
  <li><a href="/">Home</a></li>
  <li><a href="/stories">Stories</a></li>
- <li><a href="/horoscope">Horoscope</a></li>
  <li><a href="/matrimony">Matrimony</a></li>
  <li><a href="/about">About</a></li>
  </ul>

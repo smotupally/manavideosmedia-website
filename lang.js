@@ -12,8 +12,7 @@
     'All Stories': 'అన్ని వార్తలు', 'Community News': 'కమ్యూనిటీ వార్తలు',
     'Politics': 'రాజకీయాలు', 'NRI Hub': 'ఎన్నారై హబ్',
     'Visa & Immigration': 'వీసా, ఇమిగ్రేషన్', 'Archive': 'పాత వార్తలు',
-    'Services': 'సేవలు', 'Services ▾': 'సేవలు ▾',
-    'Horoscope': 'జాతకం', 'Matrimony': 'వివాహం', 'About': 'మా గురించి',
+        'Matrimony': 'వివాహం', 'About': 'మా గురించి',
     'Contact': 'సంప్రదించండి', 'Contact Us': 'మమ్మల్ని సంప్రదించండి',
     'Stories': 'వార్తలు', 'Search': 'వెతకండి', 'Close': 'మూసివేయండి',
     'Explore': 'చూడండి', 'Categories': 'విభాగాలు', 'Connect': 'కలవండి',
@@ -46,7 +45,6 @@
     'Business Email': 'బిజినెస్ ఇమెయిల్', 'Instagram DM': 'ఇన్‌స్టాగ్రామ్ మెసేజ్',
     'Your Name': 'మీ పేరు', 'Your Email': 'మీ ఇమెయిల్', 'Topic': 'అంశం',
     'Message': 'మీ మాట', 'Send Message': 'పంపండి',
-    "Today's Horoscope": 'ఈరోజు జాతకం', 'Rashi Compatibility': 'రాశి పొంతన',
     'Your Rashi': 'మీ రాశి', "Partner's Rashi": 'భాగస్వామి రాశి',
     'Check Compatibility': 'పొంతన చూడండి',
     'Mana Matrimony': 'మన వివాహం', 'Simple, Transparent Pricing': 'సులభమైన, స్పష్టమైన ధరలు',
@@ -131,8 +129,8 @@
     'After we review your request, we write to your email with suitable profiles. Reply to that email to tell us who interests you, and we take it from there.':
       'మీ అభ్యర్థన చూశాక, సరిపోయే ప్రొఫైళ్లతో మీ ఇమెయిల్‌కు రాస్తాం. ఎవరు నచ్చారో ఆ ఇమెయిల్‌కు జవాబివ్వండి, తర్వాతది మేము చూసుకుంటాం.',
     'Do you check horoscopes?': 'జాతకాలు చూస్తారా?',
-    'Horoscope matching is included in the Elite plan. You can also try our free rashi compatibility check on the Horoscope page.':
-      'ఎలైట్ ప్లాన్‌లో జాతక పొంతన ఉంది. జాతకం పేజీలో ఉచిత రాశి పొంతన కూడా చూసుకోవచ్చు.',
+    'Horoscope matching is included in the Elite plan. You can also try our free rashi compatibility check at manavideos.com/horoscope.':
+      'ఎలైట్ ప్లాన్‌లో జాతక పొంతన ఉంది. manavideos.com/horoscope లో ఉచిత రాశి పొంతన కూడా చూసుకోవచ్చు.',
     'How do I pay for Premium or Elite?': 'ప్రీమియం, ఎలైట్‌కు ఎలా చెల్లించాలి?',
     'Tell us your plan in the form and we confirm everything by email before any payment. Never pay anyone who contacts you claiming to be a match.':
       'ఫారంలో మీ ప్లాన్ చెప్పండి, ఏ చెల్లింపుకైనా ముందు అన్నీ ఇమెయిల్‌లో నిర్ధారిస్తాం. సంబంధం అని చెప్పి వచ్చినవారికి ఎప్పుడూ డబ్బు ఇవ్వకండి.',
