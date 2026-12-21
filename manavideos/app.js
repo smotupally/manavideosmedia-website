@@ -198,7 +198,7 @@
       var b = e.target.closest("[data-filter]"); if (!b) return;
       $$(".chip", chips).forEach(function (c) { c.classList.remove("active"); });
       b.classList.add("active");
-      buildItems(b.getAttribute("data-filter")); idx = 0; render();
+      buildItems(b.getAttribute("data-filter")); idx = 0; render(); restartAuto();
     });
 
     buildItems(startChannel);
@@ -208,18 +208,50 @@
     }
     render();
 
-    $("#watch-next").addEventListener("click", function () { go(1); });
-    $("#watch-prev").addEventListener("click", function () { go(-1); });
+    $("#watch-next").addEventListener("click", function () { go(1); restartAuto(); });
+    $("#watch-prev").addEventListener("click", function () { go(-1); restartAuto(); });
+
+    /* Auto-play loop: advance by itself, wrap to the first reel.
+       Instagram embeds do not report "ended", so each reel gets a
+       fixed window; tap Auto to cycle 30s -> 15s -> 45s -> off. */
+    var autoSecs = 0, autoTimer = null, autoLeft = 0;
+    var autoBtn = $("#watch-auto"), autoLabel = $("#watch-auto-label");
+    function paintAuto() {
+      if (!autoBtn) return;
+      autoBtn.classList.toggle("on", autoSecs > 0);
+      autoBtn.setAttribute("aria-pressed", autoSecs > 0 ? "true" : "false");
+      autoLabel.textContent = autoSecs ? "Auto " + autoLeft + "s" : "Auto";
+    }
+    function stopAutoTimer() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+    function restartAuto() {
+      stopAutoTimer();
+      if (!autoSecs) { paintAuto(); return; }
+      autoLeft = autoSecs; paintAuto();
+      autoTimer = setInterval(function () {
+        if (document.hidden) return;
+        autoLeft--;
+        if (autoLeft <= 0) {
+          idx = idx + 1 >= items.length ? 0 : idx + 1;
+          update(true);
+          autoLeft = autoSecs;
+        }
+        paintAuto();
+      }, 1000);
+    }
+    if (autoBtn) autoBtn.addEventListener("click", function () {
+      autoSecs = autoSecs === 0 ? 30 : autoSecs === 30 ? 15 : autoSecs === 15 ? 45 : 0;
+      restartAuto();
+    });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { go(1); restartAuto(); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { go(-1); restartAuto(); }
     });
     var shell = $("#watch-shell"), ty = null;
     shell.addEventListener("touchstart", function (e) { ty = e.touches[0].clientY; }, { passive: true });
     shell.addEventListener("touchend", function (e) {
       if (ty === null) return;
       var dy = e.changedTouches[0].clientY - ty; ty = null;
-      if (Math.abs(dy) > 55) go(dy < 0 ? 1 : -1);
+      if (Math.abs(dy) > 55) { go(dy < 0 ? 1 : -1); restartAuto(); }
     }, { passive: true });
 
     $("#watch-share").addEventListener("click", function () {
