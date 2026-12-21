@@ -35,7 +35,7 @@
    Search button + EN | తెలుగు toggle appear in the header everywhere
    without editing 320+ article files. Bump the ?v= when either changes. */
 (function () {
-  ['/chrome.js?v=20261221b', '/a11y.js?v=20261219a', '/lang.js?v=20261221a', '/search.js?v=20261221c', '/related.js?v=20261221c', '/top.js?v=20261218a', '/share.js?v=20261221c', '/print.js?v=20261218a', '/saved.js?v=20261221c', '/fontsize.js?v=20261221c', '/recent.js?v=20261221c', '/listen.js?v=20261221c', '/theme.js?v=20261221b', '/article.js?v=20261221a', '/weather.js?v=20261221a'].forEach(function (src) {
+  ['/track.js?v=20261221a', '/chrome.js?v=20261221b', '/a11y.js?v=20261219a', '/lang.js?v=20261221b', '/search.js?v=20261221d', '/related.js?v=20261221c', '/top.js?v=20261218a', '/share.js?v=20261221d', '/print.js?v=20261218a', '/saved.js?v=20261221d', '/fontsize.js?v=20261221c', '/recent.js?v=20261221c', '/listen.js?v=20261221d', '/theme.js?v=20261221c', '/article.js?v=20261221a', '/weather.js?v=20261221b', '/digest.js?v=20261221a'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src;
     s.defer = true;

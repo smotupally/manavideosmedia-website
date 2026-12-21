@@ -115,6 +115,7 @@
       setTimeout(labels, 60);
     }
     playBtn.addEventListener('click', function () {
+      if (window.mvTrack && !speechSynthesis.speaking) mvTrack('listen-play');
       if (speechSynthesis.speaking && !speechSynthesis.paused) speechSynthesis.pause();
       else if (speechSynthesis.paused) speechSynthesis.resume();
       else speak();

@@ -643,7 +643,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v9" in sw and "styles.css?v=20261221a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v10" in sw and "styles.css?v=20261221a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -809,11 +809,11 @@ def test_mobile_nav_single_row():
         ("matchMedia('(max-width: 768px)')" in lang
          and "'.topbar .container'" in lang,
          "language toggle moves to topbar on phones, nav on desktop"),
-        ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221a" in nav,
+        ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221b" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v9" in sw and "a11y.js?v=20261219a" in sw
-         and "lang.js?v=20261221a" in sw,
-         "service worker shell v8 precaches bumped scripts"),
+        ("mvm-shell-v10" in sw and "a11y.js?v=20261219a" in sw
+         and "lang.js?v=20261221b" in sw,
+         "service worker shell v10 precaches bumped scripts"),
         (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
          and ".section-head .more { flex: 0 0 auto; }" in a11y,
          "section-head shrinks/wraps at 360px (no View-all overflow)"),
@@ -859,8 +859,8 @@ def test_enhancements_20261221():
     ok = "mv-chip" in search and "mv-search-sort" in search and "activeCat" in search
     (result.ok if ok else result.fail)("search category chips + sort")
     sw = (SITE / "sw.js").read_text()
-    (result.ok if "mvm-shell-v9" in sw and "recent.js" in sw else result.fail)(
-        "service worker shell v8 includes recent.js")
+    (result.ok if "mvm-shell-v10" in sw and "recent.js" in sw else result.fail)(
+        "service worker shell v10 includes recent.js")
 
 
 def test_enhancements_batch2_20261221():
@@ -944,14 +944,69 @@ def test_enhancements_batch3_20261221():
           and "https://api.open-meteo.com" in headers)
     (result.ok if ok else result.fail)("weather strip + CSP connect-src")
     sw = (SITE / "sw.js").read_text()
-    ok = ("mvm-shell-v9" in sw and "theme.js" in sw and "article.js" in sw
+    ok = ("mvm-shell-v10" in sw and "theme.js" in sw and "article.js" in sw
           and "weather.js" in sw)
-    (result.ok if ok else result.fail)("SW shell v9 precaches batch-3 JS")
+    (result.ok if ok else result.fail)("SW shell v10 precaches batch-3 JS")
     sync = (SITE / "sync.py").read_text()
     ok = ("rss-{cat}.xml" in sync and "mvThemeChoice" in sync
           and "prefers-color-scheme" not in sync
           and "styles.css?v=20261221a" in sync)
     (result.ok if ok else result.fail)("batch-3 folded into sync.py")
+
+def test_enhancements_batch4_20261221():
+    """Batch 4 (2026-12-21): WhatsApp digest, popular topics,
+    saved tags, Umami events, image sitemap + FAQ schema."""
+    print("\n--- Enhancements batch 4 (2026-12-21) ---")
+    navfix = (SITE / "navfix.js").read_text()
+    digest = (SITE / "digest.js").read_text() if (SITE / "digest.js").exists() else ""
+    ok = ("wa.me" in digest and "search-index.json" in digest
+          and "digest.js" in navfix and "whatsapp-digest" in digest)
+    (result.ok if ok else result.fail)("WhatsApp daily digest wired")
+    search = (SITE / "search.js").read_text()
+    ok = ("Popular topics" in search and "mv-popular-chip" in search
+          and ">= 5" in search)
+    (result.ok if ok else result.fail)("popular topics chips count-based")
+    saved = (SITE / "saved.js").read_text()
+    ok = ("tagsFor" in saved and "mv-saved-tags" in saved and "activeTag" in saved)
+    (result.ok if ok else result.fail)("saved article auto-tags + filter")
+    track = (SITE / "track.js").read_text() if (SITE / "track.js").exists() else ""
+    events = all(x in (SITE / f).read_text() for f, x in [
+        ("listen.js", "listen-play"), ("saved.js", "mvTrack('save')"),
+        ("share.js", "mvTrack('share'"), ("search.js", "search-submit"),
+        ("theme.js", "theme-toggle"), ("theme.js", "lite-toggle"),
+        ("weather.js", "weather-tap")])
+    headers = (SITE / "_headers").read_text()
+    ok = ("umami.track" in track and "track.js" in navfix and events
+          and "https://gateway.umami.is" in headers)
+    (result.ok if ok else result.fail)("Umami click events guarded + CSP")
+    import xml.etree.ElementTree as ET
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+          "i": "http://www.google.com/schemas/sitemap-image/1.1"}
+    root = ET.parse(SITE / "sitemap.xml").getroot()
+    imgs = root.findall(".//i:image", ns)
+    ok = len(imgs) >= 300
+    (result.ok if ok else result.fail)(f"image sitemap entries={len(imgs)}")
+    import json as _json, re as _re
+    faq_ok = True
+    for page in ("visa-help.html", "corrections.html"):
+        html = (SITE / page).read_text()
+        if "Frequently asked questions" not in html:
+            faq_ok = False
+        found = False
+        for b in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S):
+            d = _json.loads(b)
+            types = [d.get("@type")] + [x.get("@type") for x in d.get("@graph", [])]
+            if "FAQPage" in types:
+                found = True
+        faq_ok = faq_ok and found
+    (result.ok if faq_ok else result.fail)("FAQ visible + FAQPage schema visa-help/corrections")
+    sw = (SITE / "sw.js").read_text()
+    ok = ("mvm-shell-v10" in sw and "track.js" in sw and "digest.js" in sw)
+    (result.ok if ok else result.fail)("SW shell v10 precaches batch-4 JS")
+    sync = (SITE / "sync.py").read_text()
+    ok = ("rebuild_sitemap_images" in sync and "FAQPage" in sync
+          and "track.js" in sync and "digest.js" in sync)
+    (result.ok if ok else result.fail)("batch-4 folded into sync.py")
 
 
 def main():
@@ -988,6 +1043,7 @@ def main():
     test_enhancements_20261221()
     test_enhancements_batch2_20261221()
     test_enhancements_batch3_20261221()
+    test_enhancements_batch4_20261221()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

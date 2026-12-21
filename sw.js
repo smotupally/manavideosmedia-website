@@ -3,28 +3,30 @@
 // shell, network-first with cache fallback for pages. Cross-origin
 // requests — Instagram embeds, Google Fonts, analytics — are never
 // intercepted, and nothing here touches the hourly sync.
-var CACHE = 'mvm-shell-v9';
+var CACHE = 'mvm-shell-v10';
 var SAVED_CACHE = 'mvm-saved-v1'; // offline saved articles (cap 50, set by saved.js)
 var SHELL = [
   '/',
   '/index.html',
   '/styles.css?v=20261221a',
   '/navfix.js',
+  '/track.js?v=20261221a',
   '/chrome.js?v=20261221b',
   '/a11y.js?v=20261219a',
-  '/lang.js?v=20261221a',
-  '/search.js?v=20261221c',
+  '/lang.js?v=20261221b',
+  '/search.js?v=20261221d',
   '/related.js?v=20261221c',
   '/top.js?v=20261218a',
-  '/share.js?v=20261221c',
+  '/share.js?v=20261221d',
   '/print.js?v=20261218a',
-  '/saved.js?v=20261221c',
+  '/saved.js?v=20261221d',
   '/fontsize.js?v=20261221c',
   '/recent.js?v=20261221c',
-  '/listen.js?v=20261221c',
-  '/theme.js?v=20261221b',
+  '/listen.js?v=20261221d',
+  '/theme.js?v=20261221c',
   '/article.js?v=20261221a',
-  '/weather.js?v=20261221a',
+  '/weather.js?v=20261221b',
+  '/digest.js?v=20261221a',
   '/saved.html',
   '/install.js',
   '/manifest.json',

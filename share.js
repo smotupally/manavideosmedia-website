@@ -52,6 +52,7 @@
       b.textContent = lang() === 'te' ? 'షేర్' : 'Share';
       b.style.cssText = 'background:#0a1628;color:#f6dc8f;border:1px solid #d4af37;min-height:44px;display:inline-flex;align-items:center;';
       b.addEventListener('click', function () {
+        if (window.mvTrack) mvTrack('share', { method: 'native' });
         navigator.share({ title: document.title, url: location.href }).catch(function () {});
       });
       row.appendChild(b);
@@ -73,6 +74,12 @@
   }
 
   function run() {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.share-btn');
+      if (b && window.mvTrack) {
+        mvTrack('share', { method: (b.className.match(/whatsapp|x|facebook|copy/) || ['link'])[0] });
+      }
+    });
     if (!isArticle()) return;
     ensureShareRow();
     renderReadingTime();

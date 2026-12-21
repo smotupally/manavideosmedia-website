@@ -60,12 +60,14 @@
       var next = theme() === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('mvThemeChoice', next); } catch (e) {}
+      if (window.mvTrack) mvTrack('theme-toggle', { to: next });
       paint();
     });
     liteBtn.addEventListener('click', function () {
       var on = !lite();
       document.documentElement.classList.toggle('mv-lite', on);
       try { localStorage.setItem('mvLite', on ? '1' : '0'); } catch (e) {}
+      if (window.mvTrack) mvTrack('lite-toggle', { on: on });
       paint();
     });
     paint();

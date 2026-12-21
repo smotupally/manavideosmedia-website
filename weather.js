@@ -60,6 +60,9 @@
       var a = document.createElement('a');
       a.href = 'https://www.google.com/search?q=weather+' + encodeURIComponent(c.en);
       a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', function () {
+        if (window.mvTrack) mvTrack('weather-tap', { city: c.en });
+      });
       a.innerHTML = '<span class="city"></span><span class="temp"></span> ' +
         '<span class="cond"></span>';
       a.querySelector('.city').textContent = te ? c.te : c.en;

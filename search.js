@@ -27,6 +27,8 @@
     'color:var(--text);border-radius:8px;padding:0 16px;min-height:44px;font:600 14px "Noto Sans",sans-serif;cursor:pointer}',
     '.mv-search-close:hover{border-color:#d4af37;color:#d4af37}',
     '.mv-search-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}',
+    '.mv-popular{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}',
+    '.mv-popular-label{color:var(--muted);font:600 12.5px "Noto Sans","Noto Sans Telugu",sans-serif;text-transform:uppercase;letter-spacing:.6px}',
     '.mv-chip{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:999px;',
     'padding:7px 13px;min-height:40px;font:600 13px "Noto Sans","Noto Sans Telugu",sans-serif;cursor:pointer}',
     '.mv-chip:hover{border-color:#d4af37;color:#d4af37}',
@@ -81,6 +83,7 @@
       'aria-label="Search all stories">' +
       '<button type="button" class="mv-search-close">Close</button>' +
       '</div>' +
+      '<div class="mv-popular" hidden></div>' +
       '<div class="mv-search-filters" hidden></div>' +
       '<p class="mv-search-status" aria-live="polite"></p>' +
       '<ul class="mv-search-results"></ul>' +
@@ -92,6 +95,7 @@
     var results = panel.querySelector('.mv-search-results');
     var index = null, loading = null;
     var filters = panel.querySelector('.mv-search-filters');
+    var popular = panel.querySelector('.mv-popular');
     var activeCat = '', sortMode = 'relevance';
 
     function loadIndex() {
@@ -99,7 +103,7 @@
       if (!loading) {
         loading = fetch('/search-index.json', { credentials: 'same-origin' })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (data) { index = data.articles || data; buildFilters(); return index; });
+          .then(function (data) { index = data.articles || data; buildFilters(); buildPopular(); return index; });
       }
       return loading;
     }
@@ -133,6 +137,41 @@
       filters.querySelector('.mv-search-sort').addEventListener('change', function (e) {
         sortMode = e.target.value;
         render(input.value);
+      });
+    }
+
+    /* Popular topics (2026-12-21): candidate terms counted in the
+       real search index (word-boundary, headline+keywords); only
+       terms in >=5 stories show, top 8 by count. Count-based, so
+       labelled "Popular topics", never "trending". */
+    function buildPopular() {
+      if (!index || popular.childNodes.length) return;
+      var terms = ['H-1B', 'Visa', 'USCIS', 'Dallas', 'Houston', 'PERM',
+        'OPT', 'Green Card', 'Chicago', 'Telangana', 'Passport', 'OCI',
+        'Andhra Pradesh', 'H-4', 'Powerball'];
+      var counted = terms.map(function (term) {
+        var pat = new RegExp('(?<![A-Za-z])' +
+          term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])', 'i');
+        var n = 0;
+        index.forEach(function (a) { if (pat.test(a.t + ' ' + a.k)) n++; });
+        return { term: term, n: n };
+      }).filter(function (x) { return x.n >= 5; })
+        .sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
+      if (!counted.length) return;
+      var html = '<span class="mv-popular-label">Popular topics</span>';
+      counted.forEach(function (x) {
+        html += '<button type="button" class="mv-chip mv-popular-chip" data-q="' +
+          x.term + '">' + x.term + ' (' + x.n + ')</button>';
+      });
+      popular.innerHTML = html;
+      popular.hidden = false;
+      popular.querySelectorAll('.mv-popular-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          input.value = chip.dataset.q;
+          if (window.mvTrack) mvTrack('search-submit', { source: 'popular-chip' });
+          render(input.value);
+          input.focus();
+        });
       });
     }
 
@@ -236,6 +275,7 @@
     });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
+        if (window.mvTrack) mvTrack('search-submit', { source: 'enter' });
         var first = results.querySelector('a');
         if (first) window.location.href = first.href;
       }

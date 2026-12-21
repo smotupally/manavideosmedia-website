@@ -2621,6 +2621,15 @@ def build_corrections_page():
  <p>When a story develops, we update the original post with a timestamped update note rather than quietly changing it. When we get something wrong, we correct it in the open: the corrected fact replaces the error, and the update is noted on the post. We do not delete published posts to hide a mistake.</p>
  <h2>Report an error</h2>
  <p>Spotted something wrong? Email us at <a href="mailto:manavideosmedia@gmail.com">manavideosmedia@gmail.com</a> with the story link and what is incorrect, or use the <a href="/contact">contact page</a>. Corrections from readers are checked against primary sources the same way as our own reporting.</p>
+ <h2>Frequently asked questions</h2>
+ <h3>How does Mana Videos Media verify a story?</h3>
+ <p>Every story is checked against a primary source before it goes out: a wire service (AP, Reuters, PTI, ANI), an official source, or a major established news outlet, with the source's own current publication date inside our coverage window.</p>
+ <h3>What happens when you get something wrong?</h3>
+ <p>We correct it in the open: the corrected fact replaces the error, the update is noted on the post with a timestamp, and we do not delete published posts to hide a mistake.</p>
+ <h3>How do I report an error?</h3>
+ <p>Email manavideosmedia@gmail.com with the story link and what is incorrect, or use the contact page. Reader corrections are checked against primary sources the same way as our own reporting.</p>
+ <h3>Is the Telugu voice in your reels AI-generated?</h3>
+ <p>Yes. Our Telugu news roundup reels use an AI-generated Telugu voice for narration. The reporting, story selection, scripts and verification are done by our team.</p>
  <h2>AI and voice disclosure</h2>
  <p>Our Telugu news roundup reels use an AI-generated Telugu voice for narration, and some graphics use AI-assisted imagery. The reporting, story selection, scripts and verification are done by our team, and every fact in a reel or article comes from the verified sources described above. Photos of named people are checked against official or authoritative sources before use; if we cannot verify a photo, we do not use a face.</p>
  </div>
@@ -2640,6 +2649,16 @@ def build_corrections_page():
                  "item": "https://manavideosmedia.com/"},
                 {"@type": "ListItem", "position": 2, "name": "Corrections",
                  "item": url}]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": "How does Mana Videos Media verify a story?",
+                 "acceptedAnswer": {"@type": "Answer", "text": "Every story is checked against a primary source before it goes out: a wire service (AP, Reuters, PTI, ANI), an official source, or a major established news outlet, with the source's own current publication date inside our coverage window."}},
+                {"@type": "Question", "name": "What happens when you get something wrong?",
+                 "acceptedAnswer": {"@type": "Answer", "text": "We correct it in the open: the corrected fact replaces the error, the update is noted on the post with a timestamp, and we do not delete published posts to hide a mistake."}},
+                {"@type": "Question", "name": "How do I report an error?",
+                 "acceptedAnswer": {"@type": "Answer", "text": "Email manavideosmedia@gmail.com with the story link and what is incorrect, or use the contact page. Reader corrections are checked against primary sources the same way as our own reporting."}},
+                {"@type": "Question", "name": "Is the Telugu voice in your reels AI-generated?",
+                 "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our Telugu news roundup reels use an AI-generated Telugu voice for narration. The reporting, story selection, scripts and verification are done by our team."}},
+            ]},
         ],
     }
     html = _page_shell(
@@ -2679,6 +2698,40 @@ def ensure_indexnow_key_file():
     fp.write_text(INDEXNOW_KEY + "\n")
     print("IndexNow key file written")
     return True
+
+
+def rebuild_sitemap_images():
+    """Add image:image entries to sitemap.xml (2026-12-21): each
+    article URL gets its hero images/<slug>.webp when that file
+    exists, else the site OG image. Idempotent: existing image tags
+    are stripped and rebuilt; returns True only on real change."""
+    smp = SITE / "sitemap.xml"
+    if not smp.exists():
+        return False
+    sm = smp.read_text()
+    orig = sm
+    sm = re.sub(r"\s*<image:image>.*?</image:image>", "", sm, flags=re.DOTALL)
+    if "xmlns:image" not in sm:
+        sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+                        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">', 1)
+    def _add(m):
+        block, loc = m.group(0), m.group(1)
+        am = re.search(r"/articles/([a-z0-9-]+)\.html$", loc)
+        if not am:
+            return block
+        slug = am.group(1)
+        img = f"https://manavideosmedia.com/images/{slug}.webp" \
+            if (SITE / "images" / f"{slug}.webp").exists() \
+            else "https://manavideosmedia.com/og-image.png"
+        return block.replace("</url>",
+            f"    <image:image><image:loc>{img}</image:loc></image:image>\n  </url>", 1)
+    sm = re.sub(r"<url>\s*<loc>([^<]+)</loc>.*?</url>", _add, sm, flags=re.DOTALL)
+    if sm != orig:
+        smp.write_text(sm)
+        print("Sitemap image entries rebuilt")
+        return True
+    return False
 
 
 def build_news_sitemap():
@@ -2772,7 +2825,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "listen.js", "theme.js", "article.js", "weather.js", "rss-visa.xml", "rss-community.xml", "rss-politics.xml", "rss-nri.xml", "styles.css", "visa-help.html", "topic-h1b.html", "topic-opt.html", "topic-houston.html", "reels.html", "events.html", "corrections.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "listen.js", "theme.js", "article.js", "weather.js", "track.js", "digest.js", "rss-visa.xml", "rss-community.xml", "rss-politics.xml", "rss-nri.xml", "styles.css", "visa-help.html", "topic-h1b.html", "topic-opt.html", "topic-houston.html", "reels.html", "events.html", "corrections.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
@@ -2963,6 +3016,7 @@ def main():
                       or build_events_page() or build_corrections_page())
     # NEWS SITEMAP + INDEXNOW (2026-12-18): last-48h Google News
     # sitemap from the search index; key file ensured for pings.
+    sitemap_img_changed = rebuild_sitemap_images()
     news_changed = build_news_sitemap()
     key_changed = ensure_indexnow_key_file()
     if push_list:
@@ -2979,7 +3033,7 @@ def main():
                   + (f", {len(recovery)} stranded recovered" if recovery else ""))
         else:
             print("SYNC: push failed, state NOT saved (will retry next run)")
-    elif today_changed or search_changed or notfound_changed or category_changed or batch2_changed or news_changed or key_changed:
+    elif today_changed or search_changed or notfound_changed or category_changed or batch2_changed or news_changed or key_changed or sitemap_img_changed:
         # Nothing new to publish, but the Today page, search index
         # and/or 404 latest list changed — push them on their own.
         if push_to_github():

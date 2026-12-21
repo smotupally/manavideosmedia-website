@@ -16,12 +16,12 @@
   var T = {
     en: { save: 'Save', saved: 'Saved', saveAria: 'Save this story',
       unsaveAria: 'Remove from saved stories', savedLink: 'Saved stories',
-      empty: 'No saved stories yet. Tap Save on any story and it will wait for you here.',
+      all: 'All', empty: 'No saved stories yet. Tap Save on any story and it will wait for you here.',
       clear: 'Clear all', remove: 'Remove',
       note: 'Saved on this device only — no account needed. Saved stories are kept for offline reading.', offline: 'Offline available' },
     te: { save: 'సేవ్ చేయండి', saved: 'సేవ్ అయింది', saveAria: 'ఈ వార్తను సేవ్ చేయండి',
       unsaveAria: 'సేవ్ చేసిన వాటి నుంచి తీసేయండి', savedLink: 'సేవ్ చేసిన వార్తలు',
-      empty: 'ఇంకా సేవ్ చేసిన వార్తలు లేవు. ఏ వార్తకైనా సేవ్ నొక్కితే అది ఇక్కడ ఉంటుంది.',
+      all: 'అన్నీ', empty: 'ఇంకా సేవ్ చేసిన వార్తలు లేవు. ఏ వార్తకైనా సేవ్ నొక్కితే అది ఇక్కడ ఉంటుంది.',
       clear: 'అన్నీ తీసేయండి', remove: 'తీసేయండి',
       note: 'ఈ ఫోన్/కంప్యూటర్‌లోనే ఉంటుంది — అకౌంట్ అక్కర్లేదు. సేవ్ చేసిన వార్తలు ఆఫ్‌లైన్‌లో కూడా చదవచ్చు.', offline: 'ఆఫ్‌లైన్‌లో ఉంది' }
   };
@@ -57,12 +57,28 @@
     var n = norm(url);
     return load().some(function (x) { return norm(x.url) === n; });
   }
+  /* Auto-tags (2026-12-21): category + topic matching on title/url.
+     Existing mvSaved entries without tags are tagged on the fly. */
+  function tagsFor(item) {
+    var tags = [];
+    var cat = (item.cat || '').toLowerCase();
+    if (/visa|వీసా/.test(cat)) tags.push('Visa');
+    else if (/politic|రాజకీయ/.test(cat)) tags.push('Politics');
+    else if (/nri|ఎన్నారై/.test(cat)) tags.push('NRI Hub');
+    else if (/community|కమ్యూనిటీ/.test(cat)) tags.push('Community');
+    var hay = (item.title + ' ' + item.url).toLowerCase();
+    if (/h-1b|h1b/.test(hay)) tags.push('H-1B');
+    if (/(?<![a-z])opt(?![a-z])|stem opt/.test(hay)) tags.push('OPT');
+    if (/houston/.test(hay)) tags.push('Houston');
+    return tags;
+  }
   function toggle(item) {
     var a = load(), n = norm(item.url);
     var i = a.findIndex(function (x) { return norm(x.url) === n; });
-    if (i >= 0) a.splice(i, 1);
-    else a.unshift({ url: n, title: item.title, date: item.date || '',
-      cat: item.cat || '', savedAt: Date.now() });
+    if (i >= 0) { a.splice(i, 1); if (window.mvTrack) mvTrack('unsave'); }
+    else { a.unshift({ url: n, title: item.title, date: item.date || '',
+      cat: item.cat || '', tags: tagsFor(item), savedAt: Date.now() });
+      if (window.mvTrack) mvTrack('save'); }
     store(a.slice(0, 200));
     syncOffline();
     refresh();
@@ -93,6 +109,9 @@
     '.mv-saved-remove{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;',
     'border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;',
     'font:600 14px "Noto Sans","Noto Sans Telugu",sans-serif}',
+    '.mv-saved-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}',
+    '.mv-saved-tag{min-height:40px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font:600 13px "Noto Sans","Noto Sans Telugu",sans-serif}',
+    '.mv-saved-tag[aria-pressed="true"]{background:#d4af37;border-color:#d4af37;color:#0a1628}',
     '.mv-saved-clear{min-height:44px;padding:8px 16px;border-radius:999px;margin-top:18px;',
     'border:1px solid #d4af37;background:transparent;color:var(--gold-light);cursor:pointer;',
     'font:600 14px "Noto Sans","Noto Sans Telugu",sans-serif}'
@@ -174,11 +193,11 @@
     });
   }
 
-  var lastSig = '';
+  var lastSig = '', activeTag = '';
   function renderSavedPage() {
     var host = document.getElementById('mv-saved-list');
     if (!host) return;
-    var sig = lang() + '|' + load().map(function (x) { return x.url; }).join(',');
+    var sig = lang() + '|' + activeTag + '|' + load().map(function (x) { return x.url; }).join(',');
     if (sig === lastSig && host.childNodes.length) return;
     lastSig = sig;
     var items = load();
@@ -192,9 +211,29 @@
       host.appendChild(p);
       return;
     }
+    var counts = {};
+    items.forEach(function (x) {
+      (x.tags || tagsFor(x)).forEach(function (tg) { counts[tg] = (counts[tg] || 0) + 1; });
+    });
+    var tagNames = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    if (tagNames.length) {
+      var bar = document.createElement('div');
+      bar.className = 'mv-saved-tags';
+      ['' ].concat(tagNames).forEach(function (tg) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mv-saved-tag';
+        b.setAttribute('aria-pressed', String(activeTag === tg));
+        b.textContent = tg ? tg + ' (' + counts[tg] + ')' : t().all + ' (' + items.length + ')';
+        b.addEventListener('click', function () { activeTag = tg; lastSig = ''; renderSavedPage(); });
+        bar.appendChild(b);
+      });
+      host.appendChild(bar);
+    }
+    var shown = activeTag ? items.filter(function (x) {
+      return (x.tags || tagsFor(x)).indexOf(activeTag) !== -1; }) : items;
     var ul = document.createElement('ul');
     ul.className = 'mv-saved-list';
-    items.forEach(function (x) {
+    shown.forEach(function (x) {
       var li = document.createElement('li');
       li.className = 'mv-saved-item';
       var a = document.createElement('a');
@@ -202,7 +241,7 @@
       a.textContent = x.title;
       var meta = document.createElement('span');
       meta.className = 'mv-saved-meta';
-      meta.textContent = [x.cat, x.date].filter(Boolean).join(' • ');
+      meta.textContent = [x.cat, x.date].concat(x.tags || tagsFor(x)).filter(Boolean).join(' • ');
       a.appendChild(meta);
       if ('caches' in window) {
         caches.match(x.url).then(function (hit) {
