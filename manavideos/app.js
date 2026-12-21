@@ -140,6 +140,7 @@
             "</strong> "+(days===0?"today":days===1?"tomorrow":"in "+days+" days")+"</span>";
         }
         var abbr=function(tz){
+          if(tz==="Asia/Kolkata")return "IST";
           var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"})
             .formatToParts(now).filter(function(x){return x.type==="timeZoneName";})[0];
           return p?p.value:"";};
