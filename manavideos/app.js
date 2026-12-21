@@ -1553,40 +1553,57 @@
         if(cell){cell.classList.add("found");cell.style.background="var(--gold)";cell.style.color="#1a1206";}
       });}
 
-    /* ---- india usa time converter ---- */
+    /* ---- india usa time: live clocks + optional call planner ---- */
+    var TC_ZONES=[["India (IST)","Asia/Kolkata"],["Houston / Dallas / Chicago","America/Chicago"],
+      ["New York / Atlanta","America/New_York"],["California","America/Los_Angeles"]];
+    var tcCard=function(label,t,highlight){
+      return '<div class="phrase-card" style="cursor:default;'+(highlight?"border-color:var(--gold)":"")+
+        '"><span><strong>'+label+'</strong><br><span style="color:var(--muted)">'+t+"</span></span></div>";};
+    var tcLive=function(){
+      var out=$("#tc-result");if(!out)return;
+      var now=new Date();
+      out.innerHTML=TC_ZONES.map(function(z){
+        var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",
+          hour12:true,timeZone:z[1],weekday:"short",day:"numeric",month:"short"}).format(now);
+        return tcCard(z[0],t,z[1]==="Asia/Kolkata");
+      }).join("");
+    };
     var tcRun=function(){
-      var from=$("#tc-from"),out=$("#tc-result");if(!from||!out)return;
+      var from=$("#tc-from"),out=$("#tc-plan-result");if(!from||!out)return;
       var h=Number($("#tc-hour").value||12)%12;
       if($("#tc-ampm").value==="PM")h+=12;
       var min=Number($("#tc-min").value||0);
-      var zones=[["India (IST)","Asia/Kolkata"],["Houston / Dallas / Chicago","America/Chicago"],
-        ["New York / Atlanta","America/New_York"],["California","America/Los_Angeles"]];
       var now=new Date();
       var base=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),h,min));
-      var fmt=function(tz){return new Intl.DateTimeFormat("en-US",
-        {hour:"numeric",minute:"2-digit",hour12:true,timeZone:tz,weekday:"short"}).format(base);};
-      var fromFmt=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
-        timeZone:from.value,weekday:"short"}).format(base);
       var diff=(base-new Date(base.toLocaleString("en-US",{timeZone:from.value})));
       var target=new Date(base.getTime()+diff);
-      out.innerHTML=zones.map(function(z){
+      out.innerHTML=TC_ZONES.map(function(z){
         var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
           timeZone:z[1],weekday:"short"}).format(target);
-        var sel=z[1]===from.value;
-        return '<div class="phrase-card" style="cursor:default;'+(sel?"border-color:var(--gold)":"")+
-          '"><span style="font-size:1.5rem">'+(sel?"📍":"🕐")+'</span><span><strong>'+z[0]+
-          "</strong><br><span style=\"color:var(--muted)\">"+t+"</span></span></div>";
+        return tcCard(z[0],t,z[1]===from.value);
       }).join("");
     };
-    if($("#tc-from")){
+    if($("#tc-result")){
+      tcLive();setInterval(tcLive,1000);
       $("#tc-hour").innerHTML=Array.from({length:12},function(_,i){
         return '<option value="'+(i+1)+'">'+(i+1)+"</option>";}).join("");
       $("#tc-min").innerHTML=[0,15,30,45].map(function(m){
         return '<option value="'+m+'">'+String(m).padStart(2,"0")+"</option>";}).join("");
-      $("#tc-hour").value=7;$("#tc-ampm").value="PM";
+      /* preset planner to current Houston time, rounded to next quarter */
+      var parts=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"numeric",hour12:false,
+        timeZone:"America/Chicago"}).formatToParts(new Date());
+      var ph=Number(parts.find(function(x){return x.type==="hour";}).value)%24;
+      var pm=Number(parts.find(function(x){return x.type==="minute";}).value);
+      pm=Math.ceil(pm/15)*15;if(pm===60){pm=0;ph=(ph+1)%24;}
+      $("#tc-hour").value=(ph%12)||12;$("#tc-min").value=pm;
+      $("#tc-ampm").value=ph>=12?"PM":"AM";
       ["#tc-from","#tc-hour","#tc-min","#tc-ampm"].forEach(function(id){
         $(id).addEventListener("change",tcRun);});
-      tcRun();}
+      $("#tc-plan-toggle").addEventListener("click",function(){
+        var plan=$("#tc-plan");plan.hidden=!plan.hidden;
+        this.textContent=plan.hidden?"Plan a call time":"Hide call planner";
+        if(!plan.hidden)tcRun();});
+    }
 
     /* ---- telugu typing pad ---- */
     var typeRun=function(){
