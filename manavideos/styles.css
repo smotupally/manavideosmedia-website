@@ -595,3 +595,7 @@ border-right:1px solid var(--line);white-space:nowrap}
 .util-fest strong{color:var(--gold2)}
 @media(max-width:640px){.util-cell{padding:2px 11px}.util-cell strong{font-size:.88rem}
 .utility-bar{justify-content:flex-start}}
+.kids-stars{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:16px;font-size:1.15rem}
+.kids-stars strong{margin-right:8px;color:#fff;font-size:1rem}
+.star-on{color:var(--gold)}
+.star-off{color:#3a4a63}

@@ -894,10 +894,39 @@
     var deck = decks[0], i = 0, timer = null, startedAt = 0, remaining = 5000, raf = null;
     var DURATION = 5000;
 
+    var isLearn=rootId==="learn-player";
+    var learnProg={};
+    try{learnProg=JSON.parse(localStorage.getItem("mv-learn")||"{}");}catch(e){}
+    var flash=false,flashRevealed=false;
     picker.innerHTML = decks.map(function (d, di) {
+      var done=isLearn&&learnProg[d.id]&&learnProg[d.id].done;
       return '<button class="chip' + (di === 0 ? " active" : "") + '" data-deck="' + di + '">' +
-        esc(d.title) + "</button>";
+        esc(d.title) + (done?" ✓":"") + "</button>";
     }).join("");
+    if(isLearn){
+      var cont=$("#learn-continue");
+      var lastId=null;try{lastId=localStorage.getItem("mv-learn-last");}catch(e){}
+      var lastDeck=decks.filter(function(d){return d.id===lastId;})[0];
+      if(cont&&lastDeck&&learnProg[lastId]&&!learnProg[lastId].done){
+        cont.innerHTML='<button type="button" class="phrase-card" id="learn-continue-btn" style="margin-bottom:14px">'+
+          '<span><strong>Continue: '+esc(lastDeck.title)+'</strong><br><span style="color:var(--muted)">Slide '+
+          (learnProg[lastId].i+1)+" of "+lastDeck.slides.length+"</span></span></button>";
+        $("#learn-continue-btn").addEventListener("click",function(){
+          var di=decks.indexOf(lastDeck);
+          $$(".chip",picker).forEach(function(c,ci){c.classList.toggle("active",ci===di);});
+          deck=lastDeck;i=learnProg[lastId].i||0;show();play();});
+      }
+      var ft=$("#flash-toggle");
+      if(ft)ft.addEventListener("click",function(){
+        flash=!flash;flashRevealed=false;
+        ft.classList.toggle("gold",flash);ft.classList.toggle("ghost",!flash);
+        ft.setAttribute("aria-pressed",flash?"true":"false");
+        ft.textContent=flash?"Flashcard mode ON":"Flashcard mode";
+        if(flash)pause();else play();
+        show();});
+      stage.addEventListener("click",function(){
+        if(!flash)return;flashRevealed=!flashRevealed;show();});
+    }
     picker.addEventListener("click", function (e) {
       var b = e.target.closest("[data-deck]"); if (!b) return;
       $$(".chip", picker).forEach(function (c) { c.classList.remove("active"); });
@@ -911,8 +940,18 @@
         return '<i class="' + (bi < i ? "done" : "") + '"><b></b></i>';
       }).join("");
       var bigCls = s.big.length > 3 ? "big word te" : "big te";
-      stage.innerHTML = '<div class="' + bigCls + '">' + esc(s.big) + "</div>" +
-        '<h3 class="te">' + esc(s.head) + '</h3><p class="te">' + esc(s.body) + "</p>";
+      if(flash&&!flashRevealed){
+        stage.innerHTML='<div class="'+bigCls+'">'+esc(s.big)+"</div>"+
+          '<h3 class="te">'+esc(s.head)+'</h3><p class="te" style="color:var(--gold2)">Tap card to reveal answer</p>';
+      }else{
+        stage.innerHTML = '<div class="' + bigCls + '">' + esc(s.big) + "</div>" +
+          '<h3 class="te">' + esc(s.head) + '</h3><p class="te">' + esc(s.body) + "</p>";
+      }
+      if(isLearn){
+        learnProg[deck.id]={i:i,done:i>=deck.slides.length-1};
+        try{localStorage.setItem("mv-learn",JSON.stringify(learnProg));
+          localStorage.setItem("mv-learn-last",deck.id);}catch(e){}
+      }
       pos.textContent = (i + 1) + " / " + deck.slides.length;
       remaining = DURATION;
     }
@@ -936,8 +975,9 @@
       $(".btn-pause", player).setAttribute("aria-label", "Play");
       $(".btn-pause", player).innerHTML = PLAY_SVG;
     }
-    function next() { i = (i + 1) % deck.slides.length; show(); play(); }
-    function prev() { i = (i - 1 + deck.slides.length) % deck.slides.length; show(); play(); }
+    function next() { if(flash&&!flashRevealed){flashRevealed=true;show();return;}
+      i = (i + 1) % deck.slides.length; flashRevealed=false; show(); if(!flash)play(); }
+    function prev() { i = (i - 1 + deck.slides.length) % deck.slides.length; flashRevealed=false; show(); if(!flash)play(); }
 
     $(".zone-prev", player).addEventListener("click", prev);
     $(".zone-next", player).addEventListener("click", next);
@@ -2169,6 +2209,70 @@
             inp.scrollIntoView({behavior:"smooth",block:"center"});});});
       });
     }
+
+
+    /* ---- kids stars ---- */
+    var starsBox=$("#kids-stars");
+    if(starsBox){
+      var STAR_SECTIONS=["vowels","consonants","numbers","guninthalu","shapes","family","fruits","vegetables","colors","body","tables"];
+      var stars={};try{stars=JSON.parse(localStorage.getItem("mv-kids-stars")||"{}");}catch(e){}
+      var paintStars=function(){
+        var earned=STAR_SECTIONS.filter(function(id){return stars[id];}).length;
+        starsBox.innerHTML="<strong>Your stars: "+earned+" / "+STAR_SECTIONS.length+"</strong> "+
+          STAR_SECTIONS.map(function(id){
+            return '<span class="'+(stars[id]?"star-on":"star-off")+'" title="'+id+'">★</span>';}).join("");
+      };
+      paintStars();
+      STAR_SECTIONS.forEach(function(id){
+        var sec=document.getElementById(id);if(!sec)return;
+        sec.addEventListener("click",function(){
+          if(!stars[id]){stars[id]=1;
+            try{localStorage.setItem("mv-kids-stars",JSON.stringify(stars));}catch(e){}
+            paintStars();}});});
+    }
+
+    /* ---- channel page related tool ---- */
+    if(page==="channel"){
+      var REL={kitchen:["Spice Names in Telugu","/play#spice-tool"],
+        kathalu:["Kids Zone — letters, numbers, shapes","/kids"],
+        devops:["Learn decks — Docker, Kubernetes, Interview Q&A","/learn"],
+        history:["Daily Quiz — history & cinema","/play#quiz-tool"],
+        music:["Festival Greeting Maker","/play#greeting-tool"],
+        beauty:["Name Meaning Finder","/play#meaning-tool"],
+        automotive:["India ↔ USA Converter","/play#converter-tool"],
+        dj:["Tambola Caller","/play#tambola-tool"],
+        horoscope:["2027 Telugu Calendar & Muhurtham","/calendar"]};
+      var rel=REL[document.body.getAttribute("data-channel")];
+      var chanBox=$("#channel-page");
+      if(rel&&chanBox){
+        var card=document.createElement("section");card.className="block";
+        card.innerHTML='<a class="teaser" href="'+rel[1]+'"><h3>Try this tool</h3><p>'+esc(rel[0])+
+          '</p><div class="go">Open →</div></a>';
+        chanBox.appendChild(card);
+      }
+    }
+
+    /* ---- studio media kit (print to PDF) ---- */
+    var mkBtn=$("#media-kit");
+    if(mkBtn)mkBtn.addEventListener("click",function(){
+      var rows=window.MV_CHANNELS.map(function(ch){
+        return "<tr><td><strong>"+esc(ch.name)+"</strong></td><td>@"+esc(ch.handle)+
+          "</td><td>"+esc(ch.tagline)+"</td><td>manavideos.com/"+ch.id+"</td></tr>";}).join("");
+      var w=window.open("","_blank");
+      if(!w)return;
+      w.document.write("<html><head><title>Mana Videos Media Kit</title><style>"+
+        "body{font-family:Arial,sans-serif;color:#0a1628;padding:40px}h1{margin:0}"+
+        ".gold{color:#b8860b}table{border-collapse:collapse;width:100%;margin:20px 0}"+
+        "td,th{border:1px solid #ccc;padding:9px;text-align:left;font-size:14px}"+
+        "th{background:#0a1628;color:#fff}</style></head><body>"+
+        "<h1>MANA <span class='gold'>VIDEOS</span></h1><p>Watch · Learn · Play — Telugu entertainment family</p>"+
+        "<p>Website: <strong>manavideos.com</strong> · News sister site: manavideosmedia.com</p>"+
+        "<table><tr><th>Channel</th><th>Instagram</th><th>About</th><th>Page</th></tr>"+rows+"</table>"+
+        "<p>Collaborations: DM <strong>@manavideos_official</strong> on Instagram or visit manavideos.com/studio.</p>"+
+        "<p>Every collaboration is clearly disclosed to viewers.</p>"+
+        "<script>window.onload=function(){window.print();}<\/script></body></html>");
+      w.document.close();
+    });
 
     /* ---- professional icon set (gold line icons, no emoji UI) ---- */
     var ICONS={
