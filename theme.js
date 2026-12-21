@@ -1,6 +1,6 @@
 /* Mana Videos Media — dark/light theme + lite mode (2026-12-21).
-   Site brand default is dark navy. First visit respects
-   prefers-color-scheme; choice persists (mvTheme). Lite mode
+   Site brand default is dark navy. Brand dark is ALWAYS the default;
+   light only on explicit toggle tap, persisted (mvThemeChoice). Lite mode
    (mvLite) hides images/embeds/ticker for slow connections.
    The early inline script in <head> sets data-theme/.mv-lite
    before first paint; this file only adds the toggles. */
@@ -59,7 +59,7 @@
     themeBtn.addEventListener('click', function () {
       var next = theme() === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('mvTheme', next); } catch (e) {}
+      try { localStorage.setItem('mvThemeChoice', next); } catch (e) {}
       paint();
     });
     liteBtn.addEventListener('click', function () {

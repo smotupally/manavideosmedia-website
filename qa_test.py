@@ -643,7 +643,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v8" in sw and "styles.css?v=20261221a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v9" in sw and "styles.css?v=20261221a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -811,7 +811,7 @@ def test_mobile_nav_single_row():
          "language toggle moves to topbar on phones, nav on desktop"),
         ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221a" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v8" in sw and "a11y.js?v=20261219a" in sw
+        ("mvm-shell-v9" in sw and "a11y.js?v=20261219a" in sw
          and "lang.js?v=20261221a" in sw,
          "service worker shell v8 precaches bumped scripts"),
         (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
@@ -859,7 +859,7 @@ def test_enhancements_20261221():
     ok = "mv-chip" in search and "mv-search-sort" in search and "activeCat" in search
     (result.ok if ok else result.fail)("search category chips + sort")
     sw = (SITE / "sw.js").read_text()
-    (result.ok if "mvm-shell-v8" in sw and "recent.js" in sw else result.fail)(
+    (result.ok if "mvm-shell-v9" in sw and "recent.js" in sw else result.fail)(
         "service worker shell v8 includes recent.js")
 
 
@@ -917,7 +917,8 @@ def test_enhancements_batch3_20261221():
     theme = (SITE / "theme.js").read_text() if (SITE / "theme.js").exists() else ""
     index = (SITE / "index.html").read_text()
     styles = (SITE / "styles.css").read_text()
-    ok = ("mvTheme" in theme and "prefers-color-scheme" in index
+    ok = ("mvThemeChoice" in theme and "mvThemeChoice" in index
+          and "prefers-color-scheme" not in index
           and "dataset.theme" in index and 'html[data-theme="light"]' in styles
           and "styles.css?v=20261221a" in index and "theme.js" in navfix)
     (result.ok if ok else result.fail)("dark/light toggle + early script + light CSS")
@@ -943,11 +944,12 @@ def test_enhancements_batch3_20261221():
           and "https://api.open-meteo.com" in headers)
     (result.ok if ok else result.fail)("weather strip + CSP connect-src")
     sw = (SITE / "sw.js").read_text()
-    ok = ("mvm-shell-v8" in sw and "theme.js" in sw and "article.js" in sw
+    ok = ("mvm-shell-v9" in sw and "theme.js" in sw and "article.js" in sw
           and "weather.js" in sw)
-    (result.ok if ok else result.fail)("SW shell v8 precaches batch-3 JS")
+    (result.ok if ok else result.fail)("SW shell v9 precaches batch-3 JS")
     sync = (SITE / "sync.py").read_text()
-    ok = ("rss-{cat}.xml" in sync and "mvTheme" in sync
+    ok = ("rss-{cat}.xml" in sync and "mvThemeChoice" in sync
+          and "prefers-color-scheme" not in sync
           and "styles.css?v=20261221a" in sync)
     (result.ok if ok else result.fail)("batch-3 folded into sync.py")
 
