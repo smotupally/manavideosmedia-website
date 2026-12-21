@@ -56,6 +56,33 @@
           '<div class="row-scroll">' + cards + "</div></section>";
       }).join("");
     }
+    var fest = $("#festival-strip");
+    if (fest) {
+      var FESTIVALS = [
+        ["2027-01-01", "New Year", "నూతన సంవత్సరం"],
+        ["2027-01-14", "Bhogi", "భోగి"],
+        ["2027-01-15", "Makara Sankranti", "మకర సంక్రాంతి"],
+        ["2027-04-07", "Ugadi", "ఉగాది"],
+        ["2027-04-15", "Sri Rama Navami", "శ్రీరామ నవమి"],
+        ["2027-09-04", "Vinayaka Chavithi", "వినాయక చవితి"],
+        ["2027-10-09", "Dasara", "దసరా"],
+        ["2027-10-29", "Deepavali", "దీపావళి"]
+      ];
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var next = null;
+      for (var fi = 0; fi < FESTIVALS.length; fi++) {
+        var fd = new Date(FESTIVALS[fi][0] + "T00:00:00");
+        if (fd >= today) { next = { f: FESTIVALS[fi], d: fd }; break; }
+      }
+      if (next) {
+        var days = Math.round((next.d - today) / 86400000);
+        var when = days === 0 ? "Today!" : days === 1 ? "Tomorrow!" : days + " days to go";
+        fest.innerHTML = '<a class="festival-card" href="/calendar">' +
+          '<span class="festival-emoji">🪔</span><span><strong>' + esc(next.f[1]) +
+          ' <span class="te">' + esc(next.f[2]) + "</span></strong> · " + when +
+          '<br><span style="color:var(--muted)">Full 2027 Telugu calendar →</span></span></a>';
+      }
+    }
     var feat = $("#featured-row");
     if (feat) {
       var picks = [];
@@ -81,6 +108,19 @@
           return '<a class="chan-chip" href="/' + c.id + '"><span class="dot" style="background:' +
             c.color + '"></span>' + esc(c.name) + "</a>";
         }).join("");
+      var rasiHtml = "";
+      if (ch.id === "horoscope" && ch.videos.length >= 12) {
+        var saved = "";
+        try { saved = localStorage.getItem("mv-rasi") || ""; } catch (e) {}
+        rasiHtml = '<section class="block"><div class="sec-head"><h2>Select your rasi</h2>' +
+          '<span class="te">మీ రాశిని ఎంచుకోండి</span></div>' +
+          '<div class="rasi-grid">' + ch.videos.slice(0, 12).map(function (v) {
+            var name = v.title.replace(/ —.*$/, "");
+            return '<button type="button" class="rasi-btn' + (saved === v.reel ? " mine" : "") +
+              '" data-reel="' + esc(v.reel) + '">' + esc(name) +
+              (saved === v.reel ? '<span class="rasi-mine">Your rasi</span>' : "") + "</button>";
+          }).join("") + "</div></section>";
+      }
       box.innerHTML =
         '<section class="block chan-hero" style="--thumb:' + ch.color + '">' +
         '<div class="sec-head"><h2>' + esc(ch.name) + '</h2><span class="te">' + esc(ch.telugu) + "</span></div>" +
@@ -90,17 +130,118 @@
         '<a class="btn gold" href="/watch?channel=' + ch.id + '">▶ Watch feed</a>' +
         '<a class="btn ghost" href="' + profileUrl(ch.handle) + '" target="_blank" rel="noopener">Follow on Instagram</a>' +
         '<button class="btn ghost" id="chan-share" type="button">Share this page</button></div></section>' +
+        rasiHtml +
         '<section class="block"><div class="sec-head"><h2>Videos</h2>' +
         '<span style="color:var(--muted)">' + (ch.videos.length ? ch.videos.length + " videos — tap to play here" : "Coming soon here — watch on Instagram meanwhile") + "</span></div>" +
         '<div class="chan-grid">' + cards + "</div></section>" +
         '<section class="block"><div class="sec-head"><h2>More channels</h2></div>' +
         '<div class="chan-chips">' + others + "</div></section>";
+      box.addEventListener("click", function (e) {
+        var rb = e.target.closest(".rasi-btn"); if (!rb) return;
+        try { localStorage.setItem("mv-rasi", rb.getAttribute("data-reel")); } catch (err) {}
+        location.href = "/watch?channel=horoscope&v=" + rb.getAttribute("data-reel");
+      });
       var sb = $("#chan-share");
       if (sb) sb.addEventListener("click", function () {
         var url = "https://manavideos.com/" + ch.id;
         var text = ch.name + " — " + ch.tagline + " | Mana Videos";
         if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
         else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener");
+      });
+    }
+  }
+
+
+  /* ================= 2027 TELUGU CALENDAR ================= */
+  if (page === "calendar") {
+    var cbox = $("#calendar-page");
+    if (cbox && window.MV_CALENDAR_2027) {
+      var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      var todayC = new Date(); todayC.setHours(0,0,0,0);
+      var nextIdx = window.MV_CALENDAR_2027.findIndex(function (f) {
+        return new Date(f[0] + "T00:00:00") >= todayC;
+      });
+      var html = '<section class="block"><div class="sec-head"><h2>2027 Telugu Calendar</h2>' +
+        '<span class="te">తెలుగు క్యాలెండర్ 2027</span></div>' +
+        '<p class="prose">Sri Parabhava nama samvatsaram until 6 April, then ' +
+        '<strong>Sri Plavanga nama samvatsaram</strong> from Ugadi, Wednesday 7 April 2027. ' +
+        'Shalivahana Shaka 1949. Dates follow the Hyderabad (Amanta) panchangam — every Telugu month ' +
+        'ends on Amavasya. In the USA some festivals fall a day earlier; your temple calendar decides local puja days.</p>' +
+        '<div class="btn-row" style="margin:14px 0">' +
+        '<a class="btn gold" href="/horoscope">Rasi phalalu</a>' +
+        '<a class="btn ghost" href="/play">Make a greeting card</a>' +
+        '<button class="btn ghost" id="cal-print" type="button">Print calendar</button></div>' +
+        '<div class="field"><label for="cal-search">Search festival</label>' +
+        '<input type="text" id="cal-search" placeholder="e.g. Ugadi, Deepavali, Bathukamma"></div></section>';
+      var curMonth = -1;
+      window.MV_CALENDAR_2027.forEach(function (f, i) {
+        var d = new Date(f[0] + "T00:00:00");
+        if (d.getMonth() !== curMonth) {
+          if (curMonth !== -1) html += "</div></section>";
+          curMonth = d.getMonth();
+          html += '<section class="block cal-month"><div class="sec-head"><h2>' +
+            MONTHS[curMonth] + ' 2027</h2></div><div class="cal-list">';
+        }
+        var days = Math.round((d - todayC) / 86400000);
+        var when = days === 0 ? "Today" : days === 1 ? "Tomorrow" :
+          days > 1 ? "in " + days + " days" : "";
+        html += '<div class="cal-row' + (f[4] ? " major" : "") + (i === nextIdx ? " next" : "") +
+          '" data-search="' + esc((f[1] + " " + f[2]).toLowerCase()) + '">' +
+          '<div class="cal-date"><strong>' + d.getDate() + "</strong><span>" +
+          MONTHS[d.getMonth()].slice(0,3) + " · " + DAYS[d.getDay()].slice(0,3) + "</span></div>" +
+          '<div class="cal-info"><strong>' + esc(f[1]) + ' <span class="te">' + esc(f[2]) + "</span></strong>" +
+          (i === nextIdx ? ' <span class="badge">Next</span>' : "") +
+          (f[3] ? '<div class="cal-note">' + esc(f[3]) + "</div>" : "") +
+          (when ? '<div class="cal-when">' + when + "</div>" : "") + "</div>" +
+          '<button class="btn small ghost cal-add" type="button" data-i="' + i +
+          '" aria-label="Add ' + esc(f[1]) + ' to my calendar">+ Cal</button></div>';
+      });
+      html += "</div></section>";
+      html += '<section class="block"><div class="sec-head"><h2>Telugu months (masams)</h2>' +
+        '<span class="te">మాసాలు</span></div><div class="cal-list">' +
+        (window.MV_MASAMS_2027 || []).map(function (m) {
+          return '<div class="cal-row"><div class="cal-info"><strong>' + esc(m[0]) +
+            ' <span class="te">' + esc(m[1]) + '</span></strong></div>' +
+            '<div class="cal-note">' + esc(m[2]) + "</div></div>";
+        }).join("") + "</div></section>";
+      html += '<section class="block"><div class="sec-head"><h2>Good to know</h2></div>' +
+        '<p class="prose">• No Vaikunta Ekadasi falls inside calendar 2027 — previous 20 Dec 2026, next 8 Jan 2028.<br>' +
+        '• Bonalu is celebrated on Sundays through Ashadham in Hyderabad.<br>' +
+        '• Bathukamma runs from Engili Pula (29 Sep) to Saddula Bathukamma (7 Oct).<br>' +
+        '• Dates cross-checked against Hyderabad panchangam sources in Dec 2026; where calendars differ by a day, both are noted. Confirm important puja dates with your temple or priest.</p></section>';
+      cbox.innerHTML = html;
+      var search = $("#cal-search");
+      if (search) search.addEventListener("input", function () {
+        var q = search.value.trim().toLowerCase();
+        $$(".cal-row[data-search]", cbox).forEach(function (r) {
+          r.style.display = !q || r.getAttribute("data-search").indexOf(q) !== -1 ? "" : "none";
+        });
+        $$(".cal-month", cbox).forEach(function (sec) {
+          var any = $$(".cal-row[data-search]", sec).some(function (r) { return r.style.display !== "none"; });
+          sec.style.display = any ? "" : "none";
+        });
+      });
+      var printBtn = $("#cal-print");
+      if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+      cbox.addEventListener("click", function (e) {
+        var b = e.target.closest(".cal-add"); if (!b) return;
+        var f = window.MV_CALENDAR_2027[+b.getAttribute("data-i")];
+        var dt = f[0].replace(/-/g, "");
+        var end = new Date(f[0] + "T00:00:00"); end.setDate(end.getDate() + 1);
+        var endStr = end.toISOString().slice(0,10).replace(/-/g, "");
+        var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mana Videos//Telugu Calendar 2027//EN",
+          "BEGIN:VEVENT","UID:" + dt + "-" + f[1].replace(/[^A-Za-z0-9]+/g,"") + "@manavideos.com",
+          "DTSTART;VALUE=DATE:" + dt,"DTEND;VALUE=DATE:" + endStr,
+          "SUMMARY:" + f[1] + " (" + f[2] + ")",
+          "DESCRIPTION:" + (f[3] || "Telugu festival") + " — manavideos.com/calendar",
+          "END:VEVENT","END:VCALENDAR"].join("\r\n");
+        var blob = new Blob([ics], { type: "text/calendar" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = f[1].replace(/[^A-Za-z0-9]+/g,"-") + "-2027.ics";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       });
     }
   }

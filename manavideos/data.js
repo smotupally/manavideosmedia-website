@@ -272,3 +272,67 @@ window.MV_QUIZ = [
   { q: "Who is called Aadi Kavi, the first poet of Telugu literature?",
     options: ["Nannaya", "Errana", "Srinatha", "Vemana"], answer: 0, topic: "Telugu" }
 ];
+
+/* ---------- 2027 Telugu Calendar (Hyderabad panchangam) ----------
+   Cross-checked Dec 2026 against multiple panchangam sources.
+   USA observance can be a day earlier for some festivals. */
+window.MV_CALENDAR_2027 = [
+  ["2027-01-03","Saphala Ekadasi","సఫల ఏకాదశి","Margasira Krishna Ekadasi — Vishnu fasting day"],
+  ["2027-01-14","Bhogi","భోగి","Bhogi mantalu bonfires at dawn, Bhogi pallu for children",1],
+  ["2027-01-15","Makara Sankranti","మకర సంక్రాంతి","Sun enters Makara — Pedda Panduga, pongali, muggulu, kites",1],
+  ["2027-01-16","Kanuma","కనుమ","Cattle honoured and decorated",1],
+  ["2027-01-17","Mukkanuma","ముక్కనుమ","Family visits, last day of Sankranti season"],
+  ["2027-01-22","Pushya Pournami","పుష్య పౌర్ణమి","Satyanarayana vratam in many homes"],
+  ["2027-02-11","Vasantha Panchami","వసంత పంచమి","Sri Panchami — Saraswati puja, learning begins"],
+  ["2027-02-13","Ratha Saptami","రథ సప్తమి","Surya Jayanti — Sun god's birthday"],
+  ["2027-02-20","Magha Pournami","మాఘ పౌర్ణమి","Holy dip and charity day"],
+  ["2027-03-06","Maha Shivaratri","మహా శివరాత్రి","Night-long Shiva worship, fasting and jagaram",1],
+  ["2027-03-22","Kamuni Pournami / Holi","కాముని పౌర్ణమి / హోళీ","Kama Dahanam and festival of colours (some Hyderabad calendars keep colours on 23 Mar)",1],
+  ["2027-04-07","Ugadi","ఉగాది","Telugu New Year — Sri Plavanga nama samvatsaram begins; ugadi pachadi, panchanga sravanam",1],
+  ["2027-04-15","Sri Rama Navami","శ్రీరామ నవమి","Birth of Lord Rama — Sita Rama kalyanam, notably at Bhadrachalam",1],
+  ["2027-04-20","Chaitra Pournami","చైత్ర పౌర్ణమి","Hanuman Jayanti in North Indian tradition"],
+  ["2027-05-08","Akshaya Tritiya","అక్షయ తృతీయ","Golden day for new beginnings (some calendars 9 May)"],
+  ["2027-05-18","Narasimha Jayanti","నరసింహ జయంతి","Birth of Lord Narasimha"],
+  ["2027-05-20","Vaisakha Pournami","వైశాఖ పౌర్ణమి","Buddha Pournami"],
+  ["2027-05-31","Hanuman Jayanti (Telugu)","హనుమాన్ జయంతి","Vaisakha Krishna Dashami — ends 41-day Hanuman deeksha",1],
+  ["2027-06-14","Nirjala Ekadasi","నిర్జల ఏకాదశి","Strictest Ekadasi fast"],
+  ["2027-06-18","Jyeshta Pournami","జ్యేష్ఠ పౌర్ణమి",""],
+  ["2027-07-14","Toli Ekadasi","తొలి ఏకాదశి","Ashadha Shukla Ekadasi — Chaturmasam begins",1],
+  ["2027-07-18","Guru Pournami","గురు పౌర్ణమి","Honouring gurus and Vyasa"],
+  ["2027-08-06","Naga Panchami","నాగ పంచమి","Worship of serpent deities"],
+  ["2027-08-13","Varalakshmi Vratam","వరలక్ష్మీ వ్రతం","Friday before Sravana Pournami — married women pray for family prosperity",1],
+  ["2027-08-17","Rakhi Pournami","రాఖీ పౌర్ణమి","Raksha Bandhan — sisters tie rakhi; Jandhyala Pournami",1],
+  ["2027-08-24","Krishnashtami","కృష్ణాష్టమి","Birth of Lord Krishna at midnight (Vaishnava/ISKCON: 25 Aug)",1],
+  ["2027-09-04","Vinayaka Chavithi","వినాయక చవితి","Ganesh Chaturthi — clay Ganesha, undrallu, patri puja",1],
+  ["2027-09-14","Ananta Chaturdasi","అనంత చతుర్దశి","Ganesh visarjan / nimajjanam"],
+  ["2027-09-29","Mahalaya Amavasya","మహాలయ అమావాస్య","Pitru tarpanam; Engili Pula Bathukamma begins in Telangana (some calendars 30 Sep)"],
+  ["2027-09-30","Devi Navaratrulu begins","దేవీ నవరాత్రులు","Nine nights of Devi worship; Bathukamma season",1],
+  ["2027-10-07","Saddula Bathukamma / Durgashtami","సద్దుల బతుకమ్మ","Grand Bathukamma in Telangana",1],
+  ["2027-10-09","Vijaya Dasami (Dasara)","విజయదశమి","Victory of good over evil — Ayudha puja, jammi puja",1],
+  ["2027-10-17","Atla Taddi","అట్ల తద్ది","Women's vratam for husbands' well-being"],
+  ["2027-10-28","Naraka Chaturdasi","నరక చతుర్దశి","Dawn oil bath, Deepavali eve"],
+  ["2027-10-29","Deepavali","దీపావళి","Lakshmi puja at pradosham — festival of lights",1],
+  ["2027-11-02","Nagula Chavithi","నాగుల చవితి","Milk offered at anthills for Naga devatas"],
+  ["2027-11-10","Utthana Ekadasi","ఉత్థాన ఏకాదశి","Vishnu wakes — Chaturmasam ends"],
+  ["2027-11-11","Ksheerabdi Dwadasi","క్షీరాబ్ధి ద్వాదశి","Tulasi vivaham begins"],
+  ["2027-11-13","Karthika Pournami","కార్తీక పౌర్ణమి","Deepam in temples and rivers (some calendars 14 Nov)",1],
+  ["2027-12-04","Subrahmanya Shashti","సుబ్రహ్మణ్య షష్ఠి",""],
+  ["2027-12-09","Gita Jayanti","గీతా జయంతి","Bhagavad Gita revealed"],
+  ["2027-12-13","Datta Jayanti","దత్త జయంతి","Margasira Pournami"],
+  ["2027-12-16","Dhanurmasam begins","ధనుర్మాసం","Month of early-morning Vishnu worship, tiruppavai"]
+];
+window.MV_MASAMS_2027 = [
+  ["Margasiram (ends)","మార్గశిరం","1 Jan – 7 Jan 2027"],
+  ["Pushyam","పుష్యం","8 Jan – 6 Feb"],
+  ["Magham","మాఘం","7 Feb – 8 Mar"],
+  ["Phalgunam","ఫాల్గుణం","9 Mar – 6 Apr"],
+  ["Chaitram","చైత్రం","7 Apr – 6 May"],
+  ["Vaisakham","వైశాఖం","7 May – 4 Jun"],
+  ["Jyeshtam","జ్యేష్ఠం","5 Jun – 4 Jul"],
+  ["Ashadham","ఆషాఢం","5 Jul – 2 Aug"],
+  ["Sravanam","శ్రావణం","3 Aug – 31 Aug"],
+  ["Bhadrapadam","భాద్రపదం","1 Sep – 30 Sep"],
+  ["Aswayujam","ఆశ్వయుజం","30 Sep – 29 Oct"],
+  ["Karthikam","కార్తీకం","30 Oct – 28 Nov"],
+  ["Margasiram","మార్గశిరం","29 Nov – 27 Dec"]
+];

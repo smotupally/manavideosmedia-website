@@ -344,3 +344,29 @@ img.logo,img.logo-big{content:url("data:image/webp;base64,UklGRlY+AABXRUJQVlA4IE
 
 .watch-side button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 .watch-side button.on svg{fill:var(--navy)}
+
+/* festival countdown + rasi picker */
+.festival-card{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#3d0a14,#7a1e12);
+  border:1px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin:18px 0 4px;color:var(--text)}
+.festival-card:hover{text-decoration:none;transform:translateY(-1px)}
+.festival-emoji{font-size:2rem}
+.rasi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rasi-btn{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 12px;font-size:1.05rem;font-weight:700;color:var(--text);cursor:pointer;font-family:inherit}
+.rasi-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.rasi-btn.mine{border-color:var(--gold);background:var(--navy3);box-shadow:0 0 0 2px rgba(212,175,55,.45)}
+.rasi-mine{display:block;font-size:.75rem;color:var(--gold2);margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+
+/* calendar */
+.cal-list{display:flex;flex-direction:column;gap:10px}
+.cal-row{display:flex;gap:14px;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.cal-row.major{border-left:4px solid var(--gold)}
+.cal-row.next{box-shadow:0 0 0 2px rgba(212,175,55,.5)}
+.cal-date{text-align:center;min-width:64px}
+.cal-date strong{display:block;font-size:1.6rem;line-height:1;color:var(--gold2)}
+.cal-date span{color:var(--muted);font-size:.8rem}
+.cal-info{flex:1}
+.cal-note{color:var(--muted);margin-top:3px}
+.cal-when{color:var(--gold2);font-weight:700;margin-top:3px;font-size:.9rem}
+@media print{header.site,nav.bottom,footer.site,.btn-row,.field{display:none!important}}
