@@ -387,3 +387,5 @@ img.logo,img.logo-big{content:url("data:image/webp;base64,UklGRlY+AABXRUJQVlA4IE
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:16px 18px;margin:12px 0 4px;color:var(--text);font-family:inherit;font-size:1rem}
 .phrase-card:hover{border-color:var(--gold)}
+
+.watch-side button.on{background:var(--gold);color:#1a1206}

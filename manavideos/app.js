@@ -106,6 +106,65 @@
         } catch (e) {}
       });
     }
+    function favList() {
+      try { return JSON.parse(localStorage.getItem("mv-favs") || "[]"); } catch (e) { return []; }
+    }
+    function findVideo(reel) {
+      for (var ci = 0; ci < window.MV_CHANNELS.length; ci++) {
+        var ch = window.MV_CHANNELS[ci];
+        for (var vi = 0; vi < ch.videos.length; vi++) {
+          if (ch.videos[vi].reel === reel) return { ch: ch, v: ch.videos[vi] };
+        }
+      }
+      return null;
+    }
+    var searchInput = $("#home-search"), searchResults = $("#search-results");
+    if (searchInput && searchResults) {
+      searchInput.addEventListener("input", function () {
+        var q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchResults.style.display = "none"; searchResults.innerHTML = ""; return; }
+        var SYN = { coffee: "కాఫీ", dosa: "దోసె", hair: "జుట్టు", skin: "చర్మం",
+          car: "కార్లు suv", bike: "బైక్", song: "music", songs: "music",
+          story: "kathalu కథ", stories: "kathalu", kids: "kathalu",
+          rasi: "horoscope", zodiac: "horoscope", astrology: "horoscope",
+          aries: "మేష", taurus: "వృషభ", gemini: "మిథున", cancer: "కర్కాటక",
+          leo: "సింహ", virgo: "కన్య", libra: "తులా", scorpio: "వృశ్చిక",
+          sagittarius: "ధనుస్సు", capricorn: "మకర", aquarius: "కుంభ", pisces: "మీన" };
+        var terms = [q].concat((SYN[q] || "").split(" ").filter(Boolean));
+        var hits = [];
+        window.MV_CHANNELS.forEach(function (ch) {
+          ch.videos.forEach(function (v) {
+            var hay = (v.title + " " + ch.name + " " + ch.telugu + " " + ch.handle).toLowerCase();
+            if (terms.some(function (t) { return hay.indexOf(t) !== -1; })) {
+              hits.push(videoCard(ch, v));
+            }
+          });
+        });
+        searchResults.style.display = "";
+        searchResults.innerHTML = hits.length ? hits.join("") :
+          '<p class="prose">No videos match "' + esc(searchInput.value.trim()) + '" yet.</p>';
+      });
+    }
+    var contBox = $("#continue-row");
+    if (contBox) {
+      try {
+        var last = JSON.parse(localStorage.getItem("mv-last") || "null");
+        if (last && last.reel && findVideo(last.reel)) {
+          var lf = findVideo(last.reel);
+          contBox.innerHTML = '<section class="block"><div class="sec-head"><h2>Continue watching</h2></div>' +
+            '<div class="row-scroll">' + videoCard(lf.ch, lf.v) + "</div></section>";
+        }
+      } catch (e) {}
+    }
+    var favBox = $("#favorites-row");
+    if (favBox) {
+      var favCards = favList().map(findVideo).filter(Boolean)
+        .map(function (x) { return videoCard(x.ch, x.v); });
+      if (favCards.length) {
+        favBox.innerHTML = '<section class="block"><div class="sec-head"><h2>Your favorites ❤️</h2></div>' +
+          '<div class="row-scroll">' + favCards.join("") + "</div></section>";
+      }
+    }
     var feat = $("#featured-row");
     if (feat) {
       var picks = [];
@@ -323,6 +382,10 @@
       metaTi.className = "ti te";
       progress.style.width = ((idx + 1) / items.length * 100) + "%";
       count.textContent = (idx + 1) + " / " + items.length;
+      if (it.v) {
+        try { localStorage.setItem("mv-last", JSON.stringify({ reel: it.v.reel, channel: it.ch.id })); } catch (e) {}
+      }
+      paintFav();
       syncEmbed();
     }
     /* Exactly ONE live embed at a time: destroy every iframe except the
@@ -372,6 +435,25 @@
     }
     render();
 
+    function favIds() {
+      try { return JSON.parse(localStorage.getItem("mv-favs") || "[]"); } catch (e) { return []; }
+    }
+    function paintFav() {
+      var btn = $("#watch-fav"), lab = $("#watch-fav-label");
+      if (!btn || !items[idx] || !items[idx].v) return;
+      var on = favIds().indexOf(items[idx].v.reel) !== -1;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (lab) lab.textContent = on ? "Saved" : "Fav";
+    }
+    var favBtn = $("#watch-fav");
+    if (favBtn) favBtn.addEventListener("click", function () {
+      var it = items[idx]; if (!it || !it.v) return;
+      var ids = favIds(), pos = ids.indexOf(it.v.reel);
+      if (pos === -1) ids.unshift(it.v.reel); else ids.splice(pos, 1);
+      try { localStorage.setItem("mv-favs", JSON.stringify(ids.slice(0, 60))); } catch (e) {}
+      paintFav();
+    });
     $("#watch-next").addEventListener("click", function () { go(1); restartAuto(); });
     $("#watch-prev").addEventListener("click", function () { go(-1); restartAuto(); });
 
