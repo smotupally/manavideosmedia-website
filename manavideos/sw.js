@@ -1,9 +1,10 @@
 /* Mana Videos service worker — offline shell, always fresh when online */
-var CACHE = "manavideos-v5";
+var CACHE = "manavideos-v6";
 var SHELL = [
   "/", "/watch", "/kids", "/learn", "/play", "/studio",
   "/kathalu", "/history", "/music", "/kitchen", "/beauty", "/automotive", "/devops", "/dj", "/horoscope", "/calendar",
-  "/styles.css", "/app.js", "/data.js",
+  "/styles.css", "/app.js", "/data.js", "/sd.js",
+  "/kids-audio.js", "/phrase-audio.js", "/twister-audio.js", "/proverb-audio.js",
   "/favicon.svg", "/icon-192.png", "/icon-512.png", "/manifest.json"
 ];
 self.addEventListener("install", function (e) {
