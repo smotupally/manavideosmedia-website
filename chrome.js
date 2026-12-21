@@ -137,7 +137,7 @@
 })();
 
   // Reading progress + fade-in: only the pages that always had them.
-  if (/^\/(index|about|archive|channels|contact|stories)?(\.html)?$/.test(window.location.pathname)) {
+  if (/^\/(index|about|archive|contact|stories)?(\.html)?$/.test(window.location.pathname)) {
   (function() {
     // 1. Reading progress bar
     var progress = document.createElement('div');

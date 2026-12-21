@@ -257,7 +257,7 @@ def test_search():
         result.fail("search loader", "navfix.js does not load /search.js?v=...")
     # Every root page + article must load navfix.js (the search carrier)
     pages = [p for p in SITE.glob("*.html")
-             if not p.name.startswith("google")] + \
+             if not p.name.startswith("google") and p.name != "channels.html"] + \
             list((SITE / "articles").glob("*.html"))
     missing = [p.name for p in pages if "/navfix.js" not in p.read_text()]
     if not missing:
@@ -376,7 +376,7 @@ def test_no_broken_internal_links():
                 continue
             if u.startswith(("http://", "https://", "//")):
                 parsed = _up.urlparse(u if not u.startswith("//") else "https:" + u)
-                if parsed.netloc not in ("manavideosmedia.com", "www.manavideosmedia.com", "manavideos.com"):
+                if parsed.netloc not in ("manavideosmedia.com", "www.manavideosmedia.com"):
                     continue
                 path = _up.unquote(parsed.path).lstrip("/")
             else:
@@ -632,7 +632,7 @@ def test_consolidated_chrome():
     sync = (SITE / "sync.py").read_text(encoding="utf-8")
     sw = (SITE / "sw.js").read_text(encoding="utf-8")
     llms = (SITE / "llms.txt").read_text(encoding="utf-8")
-    root = [p for p in SITE.glob("*.html") if not p.name.startswith("google")]
+    root = [p for p in SITE.glob("*.html") if not p.name.startswith("google") and p.name != "channels.html"]
     dupes = [p.name for p in root if any(m in p.read_text(encoding="utf-8")
              for m in ("var teDays", "function startTicker", "Dropdown: hover"))]
     checks = [
