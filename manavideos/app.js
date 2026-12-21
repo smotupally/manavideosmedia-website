@@ -119,6 +119,33 @@
           '<div class="row-scroll">' + cards + "</div></section>";
       }).join("");
     }
+
+    /* ---- homepage utility strip: live India/USA time + next festival ---- */
+    var util=$("#utility-strip");
+    if(util){
+      var FEST=[["2027-01-03","Saphala Ekadasi"],["2027-01-14","Bhogi"],
+        ["2027-01-15","Makara Sankranti"],["2027-04-07","Ugadi"],
+        ["2027-04-15","Sri Rama Navami"],["2027-09-04","Vinayaka Chavithi"],
+        ["2027-10-09","Dasara"],["2027-10-29","Deepavali"]];
+      var paintUtil=function(){
+        var now=new Date();
+        var fmt=function(tz){return new Intl.DateTimeFormat("en-US",
+          {hour:"numeric",minute:"2-digit",hour12:true,timeZone:tz,weekday:"short"}).format(now);};
+        var today=new Date();today.setHours(0,0,0,0);
+        var next=FEST.filter(function(f){return new Date(f[0]+"T00:00:00")>=today;})[0];
+        var festTxt="";
+        if(next){
+          var days=Math.round((new Date(next[0]+"T00:00:00")-today)/86400000);
+          festTxt='<span class="util-sep">·</span><span>Next festival: <strong>'+next[1]+
+            "</strong> "+(days===0?"today":days===1?"tomorrow":"in "+days+" days")+"</span>";
+        }
+        util.innerHTML='<span>🇮🇳 India <strong>'+fmt("Asia/Kolkata")+'</strong></span>'+
+          '<span class="util-sep">·</span><span>🇺🇸 Houston <strong>'+fmt("America/Chicago")+
+          "</strong></span>"+festTxt;
+      };
+      paintUtil();setInterval(paintUtil,30000);
+    }
+
     var fest = $("#festival-strip");
     if (fest) {
       var FESTIVALS = [

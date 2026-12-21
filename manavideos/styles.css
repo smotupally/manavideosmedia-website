@@ -576,3 +576,9 @@ border:1.5px solid var(--line);color:var(--text);font-weight:800}
 .cal-rail{position:sticky;top:96px;margin:0}
 .cal-rail .wp-card{background:var(--card)}
 }
+.utility-strip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;
+background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.35);border-radius:999px;
+padding:11px 18px;margin:18px 0 4px;color:var(--text);font-size:.95rem;text-align:center}
+.utility-strip strong{color:var(--gold2)}
+.utility-strip:hover{text-decoration:none;border-color:var(--gold)}
+.util-sep{color:var(--muted)}
