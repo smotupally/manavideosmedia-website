@@ -560,7 +560,6 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
           <li><a href="../archive.html">Archive</a></li>
         </ul>
       </li>
-      <li><a href="../channels.html">Channels</a></li>
       <li class="has-dropdown" style="position:relative;">
         <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
         <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
@@ -618,7 +617,6 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
       </div>
       <div class="foot-links">
         <a href="../stories.html">Stories</a>
-        <a href="../channels.html">Channels</a>
         <a href="../about.html">About</a>
         <a href="../contact.html">Contact</a>
       </div>
@@ -873,7 +871,7 @@ def update_ticker():
     ticker_text = " • ".join(rotation)
     ticker_html = f"{ticker_text} &nbsp;•&nbsp; {ticker_text}"
     
-    for page in ["index.html", "stories.html", "archive.html", "channels.html", "about.html", "contact.html", "today.html"]:
+    for page in ["index.html", "stories.html", "archive.html", "about.html", "contact.html", "today.html"]:
         pp = SITE / page
         if not pp.exists():
             continue
@@ -1313,7 +1311,6 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <li><a href="archive.html">Archive</a></li>
  </ul>
  </li>
- <li><a href="channels.html">Channels</a></li>
  <li class="has-dropdown" style="position:relative;">
  <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
  <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
@@ -1376,7 +1373,6 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <li><a href="today.html">Today</a></li>
  <li><a href="index.html">Home</a></li>
  <li><a href="stories.html">Stories</a></li>
- <li><a href="channels.html">Channels</a></li>
  <li><a href="horoscope.html">Horoscope</a></li>
  <li><a href="matrimony.html">Matrimony</a></li>
  <li><a href="about.html">About</a></li>
@@ -1966,7 +1962,6 @@ def build_category_pages():
 {nav_cats} <li><a href="/archive">Archive</a></li>
  </ul>
  </li>
- <li><a href="/channels">Channels</a></li>
  <li class="has-dropdown" style="position:relative;">
  <a href="#">Services ▾</a><label class="mnav-label" for="mnav-services">Services ▾</label>
  <ul class="dropdown" style="display:none;position:absolute;top:100%;left:0;background:#1a1a2e;border:1px solid #333;border-radius:8px;min-width:220px;padding:8px 0;z-index:1000;list-style:none;margin:0;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
@@ -2006,7 +2001,6 @@ def build_category_pages():
  <ul>
  <li><a href="/">Home</a></li>
  <li><a href="/stories">Stories</a></li>
- <li><a href="/channels">Channels</a></li>
  <li><a href="/horoscope">Horoscope</a></li>
  <li><a href="/matrimony">Matrimony</a></li>
  <li><a href="/about">About</a></li>
@@ -2178,7 +2172,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "channels.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})
