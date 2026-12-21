@@ -643,7 +643,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v5" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v6" in sw and "styles.css?v=20261129a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -809,10 +809,10 @@ def test_mobile_nav_single_row():
         ("matchMedia('(max-width: 768px)')" in lang
          and "'.topbar .container'" in lang,
          "language toggle moves to topbar on phones, nav on desktop"),
-        ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261218h" in nav,
+        ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221a" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v5" in sw and "a11y.js?v=20261219a" in sw
-         and "lang.js?v=20261218h" in sw,
+        ("mvm-shell-v6" in sw and "a11y.js?v=20261219a" in sw
+         and "lang.js?v=20261221a" in sw,
          "service worker shell v5 precaches bumped scripts"),
         (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
          and ".section-head .more { flex: 0 0 auto; }" in a11y,
@@ -820,6 +820,47 @@ def test_mobile_nav_single_row():
     ]
     for good, label in checks:
         result.ok(label) if good else result.fail("mobile nav", label)
+
+
+def test_enhancements_20261221():
+    """Six enhancements approved 2026-12-21: RSS enrichment, page
+    weight, recently viewed, prev/next, visa-help, search filters."""
+    print("\n[Enhancements 2026-12-21]")
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(SITE / "rss.xml").getroot()
+        items = root.findall("./channel/item")
+        ok = bool(items) and all(
+            it.findtext("description") and it.findtext("category") and
+            it.find("{http://search.yahoo.com/mrss/}content") is not None
+            for it in items)
+        if ok: result.ok(f"RSS items carry description+category+media ({len(items)})")
+        else: result.fail("RSS items carry description+category+media")
+    except Exception as e:
+        result.fail("RSS parses", str(e))
+    for name, cap in [("stories.html", 290000), ("community.html", 125000),
+                      ("index.html", 115000)]:
+        size = (SITE / name).stat().st_size
+        (result.ok if size <= cap else result.fail)(
+            f"{name} page weight {size} <= {cap}")
+    recent = (SITE / "recent.js").read_text()
+    navfix = (SITE / "navfix.js").read_text()
+    ok = "mvRecent" in recent and "Continue Reading" in recent and "recent.js" in navfix
+    (result.ok if ok else result.fail)("recently viewed strip wired via navfix")
+    related = (SITE / "related.js").read_text()
+    ok = "mv-prevnext" in related and "Newer Story" in related and "Older Story" in related
+    (result.ok if ok else result.fail)("prev/next article links in related.js")
+    vh = SITE / "visa-help.html"
+    ok = vh.exists() and "cgihouston.gov.in" in vh.read_text() and \
+        "visa-help" in (SITE / "visa.html").read_text() and \
+        "visa-help" in (SITE / "sitemap.xml").read_text()
+    (result.ok if ok else result.fail)("visa-help page + links + sitemap")
+    search = (SITE / "search.js").read_text()
+    ok = "mv-chip" in search and "mv-search-sort" in search and "activeCat" in search
+    (result.ok if ok else result.fail)("search category chips + sort")
+    sw = (SITE / "sw.js").read_text()
+    (result.ok if "mvm-shell-v6" in sw and "recent.js" in sw else result.fail)(
+        "service worker shell v6 includes recent.js")
 
 
 def main():
@@ -853,6 +894,7 @@ def main():
     test_font_size_toggle()
     test_news_sitemap_indexnow()
     test_mobile_nav_single_row()
+    test_enhancements_20261221()
     
     print("\n" + "=" * 60)
     print(f"RESULTS: {result.passed} passed, {result.failed} failed")

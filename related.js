@@ -3,7 +3,7 @@
    related-card CSS, heading translated by lang.js dictionary. */
 (function () {
   if (!/^\/articles\//.test(location.pathname)) return;
-  if (document.querySelector('.related-stories')) return;
+  var hasStaticRelated = !!document.querySelector('.related-stories');
   var self = location.pathname.replace(/\.html$/, '');
   var title = (document.querySelector('h1') || {}).textContent || '';
   var pill = (document.querySelector('.pill') || {}).textContent || '';
@@ -22,7 +22,38 @@
       Object.keys(tw).forEach(function(w){ if (kw.indexOf(w) > -1) s += 0.5; });
       return {it: it, s: s};
     }).sort(function(a,b){ return b.s - a.s || (b.it.d||'').localeCompare(a.it.d||''); });
-    var picked = scored.slice(0, 4);
+    var picked = hasStaticRelated ? [] : scored.slice(0, 4);
+    // Prev/next (newer/older) by search-index order (newest first).
+    var pos = -1;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].u && items[i].u.replace(/\.html$/, '') === self) { pos = i; break; }
+    }
+    if (pos >= 0 && (pos > 0 || pos < items.length - 1)) {
+      var newer = pos > 0 ? items[pos - 1] : null;
+      var older = pos < items.length - 1 ? items[pos + 1] : null;
+      var st = document.createElement('style');
+      st.textContent = '.mv-prevnext{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}' +
+        '.mv-prevnext a{display:block;background:#101f38;border:1px solid #1b2c4a;border-radius:10px;padding:14px;text-decoration:none}' +
+        '.mv-prevnext a:hover{border-color:#d4af37}' +
+        '.mv-pn-label{display:block;color:#d4af37;font:700 12px "Noto Sans","Noto Sans Telugu",sans-serif;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}' +
+        '.mv-pn-title{display:block;color:#e6ecf5;font:600 15px/1.45 "Noto Sans","Noto Sans Telugu",sans-serif}' +
+        '.mv-pn-older{text-align:right}.mv-pn-empty{visibility:hidden}' +
+        '@media (max-width:640px){.mv-prevnext{grid-template-columns:1fr}.mv-pn-older{text-align:left}.mv-pn-empty{display:none}}';
+      document.head.appendChild(st);
+      function esc2(x){return String(x||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+      var nav = document.createElement('nav');
+      nav.className = 'mv-prevnext';
+      nav.setAttribute('aria-label', 'More stories');
+      nav.innerHTML =
+        (newer ? '<a class="mv-pn-newer" href="' + esc2(newer.u) + '"><span class="mv-pn-label">&larr; Newer Story</span><span class="mv-pn-title">' + esc2(newer.t) + '</span></a>'
+               : '<span class="mv-pn-empty"></span>') +
+        (older ? '<a class="mv-pn-older" href="' + esc2(older.u) + '"><span class="mv-pn-label">Older Story &rarr;</span><span class="mv-pn-title">' + esc2(older.t) + '</span></a>'
+               : '<span class="mv-pn-empty"></span>');
+      var rel = document.querySelector('.related-stories');
+      var body = document.querySelector('.article-body') || document.querySelector('article');
+      if (rel && rel.parentNode) rel.parentNode.insertBefore(nav, rel.nextSibling);
+      else if (body && body.parentNode) body.parentNode.insertBefore(nav, body.nextSibling);
+    }
     if (!picked.length) return;
     function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     var sec = document.createElement('div');

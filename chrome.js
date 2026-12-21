@@ -174,5 +174,24 @@
   });
 })();
 
+// Visa Help footer link (2026-12-21): added at runtime to the footer
+// Explore list so all pages get it without a 337-file sweep.
+(function () {
+  var foot = document.querySelector('footer');
+  if (!foot || foot.querySelector('a[href="/visa-help"],a[href="visa-help.html"]')) return;
+  var heads = foot.querySelectorAll('h2,h4');
+  for (var i = 0; i < heads.length; i++) {
+    if (/Explore|చూడండి/.test(heads[i].textContent)) {
+      var ul = heads[i].parentNode.querySelector('ul');
+      if (ul) {
+        var li = document.createElement('li');
+        li.innerHTML = '<a href="/visa-help">Visa Help</a>';
+        ul.appendChild(li);
+      }
+      break;
+    }
+  }
+})();
+
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 })();

@@ -261,9 +261,9 @@ def cover_thumb_b64(run_dir):
         w, h = im.size
         bh = int(w * 9 / 16)
         y0 = min(max(0, (h - bh) // 2 - int(h * 0.08)), h - bh)
-        im = im.crop((0, y0, w, y0 + bh)).resize((220, 124), Image.LANCZOS)
+        im = im.crop((0, y0, w, y0 + bh)).resize((200, 113), Image.LANCZOS)
         buf = io.BytesIO()
-        im.save(buf, "WEBP", quality=45)
+        im.save(buf, "WEBP", quality=38)
         return base64.b64encode(buf.getvalue()).decode()
     except Exception:
         return None
@@ -274,7 +274,7 @@ def cover_card_b64(run_dir):
     cover = _cover_path(run_dir)
     if not cover:
         return None
-    return webp_b64(cover.read_bytes(), max_w=300, quality=52)
+    return webp_b64(cover.read_bytes(), max_w=260, quality=45)
 
 
 def get_reel_url(run_dir):
@@ -801,7 +801,7 @@ def sync_posts(state):
                 hero_b64 = webp_b64(raw, max_w=1080, quality=72)
                 if hero_b64:
                     image_html = f'<div class="article-image"><img src="data:image/webp;base64,{hero_b64}" alt="{headline[:50]}" style="width:100%;height:auto;border-radius:8px" decoding="async"></div>'
-                    thumb_b64 = webp_b64(raw, max_w=220, quality=45)
+                    thumb_b64 = webp_b64(raw, max_w=200, quality=38)
                 else:
                     image_html = ""
             else:
@@ -1607,42 +1607,56 @@ def update_listings(new_articles):
 
 
 def rebuild_rss():
-    """Rebuild rss.xml from all articles in the articles folder."""
-    import glob as globmod
+    """Rebuild rss.xml from all articles in the articles folder.
+
+    Enriched 2026-12-21: each item carries a description (article
+    summary), its category, and a media:content image (the article's
+    images/<slug>.webp when present, else the site OG image) so feed
+    readers/apps render proper cards.
+    """
     from xml.sax.saxutils import escape as xesc
+    def _txt(fragment):
+        fragment = re.sub(r'<script.*?</script>', ' ', fragment, flags=re.S)
+        fragment = re.sub(r'<style.*?</style>', ' ', fragment, flags=re.S)
+        fragment = re.sub(r'<[^>]+>', ' ', fragment)
+        return re.sub(r'\s+', ' ', htmlmod.unescape(fragment)).strip()
     items = []
     for fp in sorted((ARTICLES_DIR).glob("*.html"), reverse=True):
         content = fp.read_text()
-        h = re.search(r'<h1>([^<]+)</h1>', content)
+        h = re.search(r'<h1[^>]*>(.*?)</h1>', content, re.S)
         if not h:
             continue
-        title = re.sub(r'<[^>]+>', '', h.group(1))
-        # Try YYYY-MM-DD first, then MM/DD/YYYY
+        title = _txt(h.group(1))
         date_str = None
-        m = re.search(r'<span>(2026-[0-9-]+)</span>', content)
+        m = re.search(r'class="meta"[^>]*>\s*(?:<span>)?\s*'
+                      r'(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})', content)
         if m:
             date_str = m.group(1)
-        else:
-            m2 = re.search(r'<span>([0-9]{2})/([0-9]{2})/(2026)</span>', content)
-            if m2:
-                date_str = f"{m2.group(1)}/{m2.group(2)}/{m2.group(3)}"
         if not date_str:
             continue
-        # Normalize MM/DD/YYYY (roundup articles) to ISO: string-sorting
-        # "11/28/2026" puts every roundup below all "2026-..." statics, so
-        # with the 50-item cap no roundup ever made the feed (found 2026-11-28).
         m_norm = re.match(r'(\d{2})/(\d{2})/(\d{4})$', date_str)
         if m_norm:
             date_str = f"{m_norm.group(3)}-{m_norm.group(1)}-{m_norm.group(2)}"
-        try:
-            from datetime import datetime as dt
-            pubdate = dt.strptime(date_str, '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0000')
-        except:
-            pubdate = date_str
-        items.append((date_str, title, fp.stem))
-    items.sort(reverse=True)
+        te = re.search(r'class="te-sub">(.*?)</div>', content, re.S)
+        category = _txt(te.group(1)) if te else ""
+        desc = ""
+        bm = re.search(r'<div class="article-body">(.*?)(?:<div class="ad-slot">'
+                       r'|<div class="share|</article>)', content, re.S)
+        if not bm:
+            bm = re.search(r'<article[^>]*>(.*?)</article>', content, re.S)
+        if bm:
+            desc = _txt(bm.group(1))
+        desc = re.sub(r'Follow @manavideos_media.*$', '', desc).strip()
+        if len(desc) > 320:
+            desc = desc[:317].rsplit(' ', 1)[0] + '...'
+        img = SITE / "images" / f"{fp.stem}.webp"
+        img_url = (f"https://manavideosmedia.com/images/{fp.stem}.webp"
+                   if img.exists() else
+                   "https://manavideosmedia.com/og-image.png")
+        items.append((date_str, title, fp.stem, desc, category, img_url))
+    items.sort(key=lambda x: (x[0], x[1]), reverse=True)
     rss = """<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
   <title>Mana Videos Media</title>
   <link>https://manavideosmedia.com/</link>
@@ -1650,19 +1664,26 @@ def rebuild_rss():
   <language>en</language>
   <atom:link href="https://manavideosmedia.com/rss.xml" rel="self" type="application/rss+xml" />
 """
-    for date_str, title, stem in items[:50]:
+    for date_str, title, stem, desc, category, img_url in items[:50]:
         try:
             from datetime import datetime as dt
             pubdate = dt.strptime(date_str, '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0000')
-        except:
+        except Exception:
             pubdate = date_str
         rss += f"""  <item>
     <title>{xesc(title)}</title>
     <link>https://manavideosmedia.com/articles/{stem}.html</link>
     <guid isPermaLink="true">https://manavideosmedia.com/articles/{stem}.html</guid>
     <pubDate>{pubdate}</pubDate>
-  </item>
 """
+        if desc:
+            rss += f"    <description>{xesc(desc)}</description>\n"
+        if category:
+            rss += f"    <category>{xesc(category)}</category>\n"
+        rss += (f'    <media:content url="{xesc(img_url)}" medium="image" />\n'
+                f'    <enclosure url="{xesc(img_url)}" type="image/'
+                f'{"webp" if img_url.endswith(".webp") else "png"}" />\n'
+                "  </item>\n")
     rss += "</channel>\n</rss>\n"
     (SITE / "rss.xml").write_text(rss)
     print(f"RSS rebuilt: {len(items)} articles")
@@ -1850,15 +1871,15 @@ def build_category_pages():
         items = sorted(by_cat.get(cat, []), key=lambda x: (x[0], x[1]), reverse=True)
         label = CATEGORY_LABELS[cat]
         url = f"https://manavideosmedia.com/{page['slug']}"
-        cards = "\n".join(
-            f'''        <article class="card" data-category="{cat}">
-          <div class="body">
-            <span class="pill">{esc(label)}</span>
-            <h3><a href="/articles/{stem}">{esc(headline)}</a></h3>
-            <div class="te-sub">{TE_SUBS[cat]}</div>
-            <div class="meta"><span>{dt.strftime("%Y-%m-%d")}</span></div>
-          </div>
-        </article>'''
+        # Compact card markup (2026-12-21 page-weight trim): no
+        # indentation/newlines and no repeated te-sub line per card —
+        # the pill already names the category. Same content/links.
+        cards = "".join(
+            f'<article class="card" data-category="{cat}"><div class="body">'
+            f'<span class="pill">{esc(label)}</span>'
+            f'<h3><a href="/articles/{stem}">{esc(headline)}</a></h3>'
+            f'<div class="meta"><span>{dt.strftime("%Y-%m-%d")}</span></div>'
+            f'</div></article>'
             for dt, headline, stem in items)
         schema = {
             "@context": "https://schema.org",
@@ -1903,7 +1924,7 @@ def build_category_pages():
  <meta property="og:image" content="https://manavideosmedia.com/og-image.png">
  <meta name="twitter:card" content="summary_large_image">
  <script type="application/ld+json">
- {json.dumps(schema, ensure_ascii=False)}
+ {json.dumps(schema, ensure_ascii=False, separators=(',', ':'))}
  </script>
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1950,6 +1971,7 @@ def build_category_pages():
  </ul>
  </li>
  <li><a href="/matrimony">Matrimony</a></li>
+ <li><a href="/visa-help">Visa Help</a></li>
  <li><a href="/about">About</a></li>
  <li><a href="/contact">Contact</a></li>
  </ul>
@@ -1963,6 +1985,7 @@ def build_category_pages():
  <p class="te-sub">{TE_SUBS[cat]}</p>
  <p class="category-intro">{esc(page['intro'])}</p>
  <p class="category-count"><span>{len(items)}</span> <span>stories</span></p>
+ {'<p class="category-intro"><a href="/visa-help"><strong>Visa &amp; Consulate Help</strong></a> — official links for OCI, passport renewal, USCIS case status and consular services.</p>' if cat == 'visa' else ''}
  <div class="grid" id="category-grid">
 {cards}
  </div>
@@ -1983,6 +2006,7 @@ def build_category_pages():
  <li><a href="/">Home</a></li>
  <li><a href="/stories">Stories</a></li>
  <li><a href="/matrimony">Matrimony</a></li>
+ <li><a href="/visa-help">Visa Help</a></li>
  <li><a href="/about">About</a></li>
  </ul>
  </div>
@@ -2152,7 +2176,7 @@ def push_to_github(new_articles=None):
             fp = ARTICLES_DIR / f"{a['slug']}.html"
             if fp.exists():
                 files.append({"path": f"articles/{fp.name}", "content": fp.read_text()})
-    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
+    for f in ["stories.html", "sitemap.xml", "rss.xml", "index.html", "archive.html", "about.html", "contact.html", "today.html", "manifest.json", "sw.js", "search-index.json", "search.js", "lang.js", "navfix.js", "a11y.js", "related.js", "top.js", "share.js", "print.js", "saved.js", "saved.html", "recent.js", "visa-help.html", "fontsize.js", "chrome.js", "llms.txt", "matrimony.html", "_headers", "_redirects", "404.html", "visa.html", "community.html", "politics.html", "nri-hub.html", "news-sitemap.xml", "robots.txt", f"{INDEXNOW_KEY}.txt"]:
         fp = SITE / f
         if fp.exists():
             files.append({"path": f, "content": fp.read_text()})

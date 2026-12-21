@@ -27,7 +27,9 @@
     'Follow →': 'ఫాలో అవ్వండి →', 'Read Latest Stories': 'తాజా వార్తలు చదవండి',
     'Follow on Instagram': 'ఇన్‌స్టాగ్రామ్‌లో ఫాలో అవ్వండి',
     'Get in Touch': 'మమ్మల్ని సంప్రదించండి',
-    'Reach out →': 'మాట్లాడండి →', 'Related Stories': 'ఇంకా వార్తలు', 'Saved Stories': 'సేవ్ చేసిన వార్తలు',
+    'Reach out →': 'మాట్లాడండి →', 'Related Stories': 'ఇంకా వార్తలు', 'Continue Reading': 'చదవడం కొనసాగించండి', 'Clear': 'తుడిచేయండి',
+    '← Newer Story': '← కొత్త వార్త', 'Older Story →': 'పాత వార్త →',
+    'Visa Help': 'వీసా సహాయం', 'Visa & Consulate Help': 'వీసా, కాన్సులేట్ సహాయం', 'Saved Stories': 'సేవ్ చేసిన వార్తలు',
     'Browse all stories →': 'అన్ని వార్తలు చూడండి →',
     'stories': 'వార్తలు',
     'H-1B, H-4, green card, PERM and USCIS updates that affect Telugu families in the USA, newest first.':
@@ -184,7 +186,7 @@
      and known-label buttons are handled by exact-text match below. */
   var SCOPE = 'header,.topbar,.mainnav,footer,.kicker,.mv-search-panel,.mv-search-btn,' +
     '#mv-install,.section-head,.more,.share-label,.share-btn,.ticker-label,' +
-    '.related-stories>h2,.related-stories>h3,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found,.saved-page,.category-intro,.category-count';
+    '.related-stories>h2,.related-stories>h3,.mv-recent,.mv-prevnext,.mv-search-filters,label,.btn,button,a.more,.mat-hero,.mat-section,.not-found,.saved-page,.category-intro,.category-count';
   var originals = new WeakMap();
 
   function translateNode(node) {

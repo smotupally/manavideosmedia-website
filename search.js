@@ -26,6 +26,14 @@
     '.mv-search-close{flex:0 0 auto;background:transparent;border:1px solid #2a3f63;',
     'color:#e6ecf5;border-radius:8px;padding:0 16px;min-height:44px;font:600 14px "Noto Sans",sans-serif;cursor:pointer}',
     '.mv-search-close:hover{border-color:#d4af37;color:#d4af37}',
+    '.mv-search-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}',
+    '.mv-chip{background:transparent;border:1px solid #2a3f63;color:#c9d6ea;border-radius:999px;',
+    'padding:7px 13px;min-height:40px;font:600 13px "Noto Sans","Noto Sans Telugu",sans-serif;cursor:pointer}',
+    '.mv-chip:hover{border-color:#d4af37;color:#d4af37}',
+    '.mv-chip[aria-pressed="true"]{background:#d4af37;border-color:#d4af37;color:#0a1628}',
+    '.mv-search-sort{margin-left:auto;background:#101f38;color:#e6ecf5;border:1px solid #2a3f63;',
+    'border-radius:999px;padding:7px 12px;min-height:40px;font:600 13px "Noto Sans",sans-serif;cursor:pointer}',
+    '@media (max-width:640px){.mv-search-sort{margin-left:0}}',
     '.mv-search-status{color:#8fa3c4;font:400 13px "Noto Sans",sans-serif;margin:10px 2px 0}',
     '.mv-search-results{list-style:none;margin:10px 0 0;padding:0;max-height:60vh;overflow-y:auto}',
     '.mv-search-results li{border-top:1px solid #1b2c4a}',
@@ -73,6 +81,7 @@
       'aria-label="Search all stories">' +
       '<button type="button" class="mv-search-close">Close</button>' +
       '</div>' +
+      '<div class="mv-search-filters" hidden></div>' +
       '<p class="mv-search-status" aria-live="polite"></p>' +
       '<ul class="mv-search-results"></ul>' +
       '</div>';
@@ -82,15 +91,49 @@
     var status = panel.querySelector('.mv-search-status');
     var results = panel.querySelector('.mv-search-results');
     var index = null, loading = null;
+    var filters = panel.querySelector('.mv-search-filters');
+    var activeCat = '', sortMode = 'relevance';
 
     function loadIndex() {
       if (index) return Promise.resolve(index);
       if (!loading) {
         loading = fetch('/search-index.json', { credentials: 'same-origin' })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (data) { index = data.articles || data; return index; });
+          .then(function (data) { index = data.articles || data; buildFilters(); return index; });
       }
       return loading;
+    }
+
+    function buildFilters() {
+      if (!index || filters.childNodes.length) return;
+      var cats = [];
+      index.forEach(function (a) {
+        if (activeCat && a.c !== activeCat) return; if (a.c && cats.indexOf(a.c) === -1) cats.push(a.c); });
+      cats.sort();
+      var html = '<button type="button" class="mv-chip" data-cat="" aria-pressed="true">All</button>';
+      cats.forEach(function (c) {
+        html += '<button type="button" class="mv-chip" data-cat="' +
+          c.replace(/"/g, '&quot;') + '" aria-pressed="false">' + c + '</button>';
+      });
+      html += '<select class="mv-search-sort" aria-label="Sort results">' +
+        '<option value="relevance">Best match</option>' +
+        '<option value="newest">Newest first</option>' +
+        '<option value="oldest">Oldest first</option></select>';
+      filters.innerHTML = html;
+      filters.hidden = false;
+      filters.querySelectorAll('.mv-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCat = chip.dataset.cat;
+          filters.querySelectorAll('.mv-chip').forEach(function (x) {
+            x.setAttribute('aria-pressed', String(x === chip));
+          });
+          render(input.value);
+        });
+      });
+      filters.querySelector('.mv-search-sort').addEventListener('change', function (e) {
+        sortMode = e.target.value;
+        render(input.value);
+      });
     }
 
     function norm(s) {
@@ -104,6 +147,7 @@
       var phrase = terms.join(' ');
       var scored = [];
       index.forEach(function (a) {
+        if (activeCat && a.c !== activeCat) return;
         var title = norm(a.t), cat = norm(a.c), body = norm(a.k);
         var hay = title + ' ' + cat + ' ' + body;
         var score = 0;
@@ -117,9 +161,15 @@
         if (terms.length > 1 && title.indexOf(phrase) !== -1) score += 8;
         scored.push({ a: a, score: score });
       });
-      scored.sort(function (x, y) {
-        return y.score - x.score || String(y.a.d).localeCompare(String(x.a.d));
-      });
+      if (sortMode === 'newest') {
+        scored.sort(function (x, y) { return String(y.a.d).localeCompare(String(x.a.d)) || y.score - x.score; });
+      } else if (sortMode === 'oldest') {
+        scored.sort(function (x, y) { return String(x.a.d).localeCompare(String(y.a.d)) || y.score - x.score; });
+      } else {
+        scored.sort(function (x, y) {
+          return y.score - x.score || String(y.a.d).localeCompare(String(x.a.d));
+        });
+      }
       return scored.slice(0, 12).map(function (s) { return s.a; });
     }
 
