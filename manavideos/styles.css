@@ -405,3 +405,16 @@ img.logo,img.logo-big{content:url("data:image/webp;base64,UklGRlY+AABXRUJQVlA4IE
 button.cal-grid-day{border:1px solid var(--gold);background:rgba(212,175,55,.14);
   color:var(--text);font-weight:800;cursor:pointer;font-family:inherit}
 button.cal-grid-day.major{background:var(--gold);color:#1a1206}
+
+.muh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.muh-chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700}
+.muh-chip.weekend{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.12)}
+
+.breadcrumbs{padding:14px 20px 0;color:var(--muted);font-size:.92rem}
+.breadcrumbs a{color:var(--gold2)}
+#back-top{position:fixed;right:18px;bottom:84px;width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--navy2);color:var(--gold2);font-size:1.3rem;
+  cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#back-top.show{opacity:1;pointer-events:auto}
+@media(min-width:769px){#back-top{bottom:24px}}

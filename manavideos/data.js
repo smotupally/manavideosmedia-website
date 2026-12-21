@@ -419,3 +419,18 @@ window.MV_HOLIDAYS_2027 = [
   ["2027-11-25","Thanksgiving","USA federal"],
   ["2027-12-25","Christmas","USA + India (USA observed Fri 24 Dec)"]
 ];
+/* Pelli muhurtham (wedding) dates 2027 — Telugu (AP/TG) list Jan–Jul,
+   Hyderabad Telugu-custom dates Nov–Dec. Panchangams differ; confirm
+   with family priest and the couple's stars before fixing a date. */
+window.MV_MUHURTHAM_2027 = [
+  ["January", [1,2,26,27,28,29]],
+  ["February", [10,11,12,19,23,25,26]],
+  ["March", [10,11]],
+  ["April", [18,19,21,23,24,25,26,27,28]],
+  ["May", [4,7,9,13,14,15,16,17,18,19,20,21,22,23,24,25,30,31]],
+  ["June", [1,5,9,10,11,12,13,15,16,17,19,20,21,26,27,28]],
+  ["July", [1,7,8,9,11,12]],
+  ["August – October", []],
+  ["November", [1,3,10,11,15,24]],
+  ["December", [2,9,13]]
+];

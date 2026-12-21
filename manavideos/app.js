@@ -23,6 +23,47 @@
     if (a.getAttribute("data-nav") === page) a.classList.add("active");
   });
 
+  /* breadcrumbs + back-to-top */
+  if (page && page !== "home" && page !== "watch") {
+    var NAMES = { kids: "Kids Zone", learn: "Learn", play: "Play & Create",
+      studio: "Studio", calendar: "2027 Telugu Calendar" };
+    var crumbName = NAMES[page];
+    if (page === "channel") {
+      var chId2 = document.body.getAttribute("data-channel");
+      var ch2 = (window.MV_CHANNELS || []).filter(function (c) { return c.id === chId2; })[0];
+      crumbName = ch2 ? ch2.name : "Channel";
+    }
+    if (crumbName) {
+      var nav = document.createElement("nav");
+      nav.className = "breadcrumbs wrap";
+      nav.setAttribute("aria-label", "Breadcrumb");
+      nav.innerHTML = '<a href="/">Home</a> <span aria-hidden="true">›</span> ' +
+        (page === "channel" ? '<a href="/watch">Watch</a> <span aria-hidden="true">›</span> ' : "") +
+        '<span aria-current="page">' + esc(crumbName) + "</span>";
+      var header = document.querySelector("header.site");
+      if (header && header.parentNode) header.parentNode.insertBefore(nav, header.nextSibling);
+    }
+  }
+  if (page !== "watch") {
+    var topBtn = document.createElement("button");
+    topBtn.id = "back-top"; topBtn.type = "button";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.textContent = "↑";
+    document.body.appendChild(topBtn);
+    window.addEventListener("scroll", function () {
+      topBtn.classList.toggle("show", window.scrollY > 700);
+    }, { passive: true });
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  var nfSearch = document.getElementById("nf-search");
+  if (nfSearch) nfSearch.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && nfSearch.value.trim()) {
+      location.href = "/?q=" + encodeURIComponent(nfSearch.value.trim());
+    }
+  });
+
   /* ================= HOME ================= */
   function videoCard(ch, v) {
     var cover = ch.id === "music"
@@ -123,6 +164,7 @@
       return null;
     }
     var searchInput = $("#home-search"), searchResults = $("#search-results");
+    var qParam = new URLSearchParams(location.search).get("q");
     if (searchInput && searchResults) {
       searchInput.addEventListener("input", function () {
         var q = searchInput.value.trim().toLowerCase();
@@ -148,6 +190,11 @@
         searchResults.innerHTML = hits.length ? hits.join("") :
           '<p class="prose">No videos match "' + esc(searchInput.value.trim()) + '" yet.</p>';
       });
+      if (qParam) {
+        searchInput.value = qParam;
+        searchInput.dispatchEvent(new Event("input"));
+        searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
     var contBox = $("#continue-row");
     if (contBox) {
@@ -305,6 +352,26 @@
             DAYS[hd.getDay()].slice(0,3) + '</span></div><div class="cal-info"><strong>' +
             esc(h[1]) + '</strong><div class="cal-note">' + esc(h[2]) + "</div></div></div>";
         }).join("") + "</div></section>";
+      html += '<section class="block"><div class="sec-head"><h2>Pelli Muhurtham Dates 2027</h2>' +
+        '<span class="te">పెళ్లి ముహూర్తాలు</span></div>' +
+        '<p class="prose">Telugu (AP &amp; Telangana) wedding dates. Panchangams differ by tradition ' +
+        'and city, and a muhurtham also depends on the couple\'s stars — please confirm with your ' +
+        'family priest before booking a venue. No dates Aug–Oct (Chaturmasam / Shukra moudhyami season).</p>' +
+        '<div class="cal-list">' + (window.MV_MUHURTHAM_2027 || []).map(function (m) {
+          var monthIdx = MONTHS.indexOf(m[0]);
+          var chips = m[1].length ? m[1].map(function (day) {
+            var wd = monthIdx >= 0 ? DAYS[new Date(2027, monthIdx, day).getDay()].slice(0, 3) : "";
+            var weekend = wd === "Sat" || wd === "Sun";
+            return '<span class="muh-chip' + (weekend ? " weekend" : "") + '">' + day +
+              (wd ? " " + wd : "") + "</span>";
+          }).join("") : '<span class="cal-note">No muhurtham dates</span>';
+          return '<div class="cal-row"><div class="cal-info"><strong>' + esc(m[0]) +
+            ' 2027</strong> <span class="cal-note">(' + m[1].length + ' dates)</span>' +
+            '<div class="muh-chips">' + chips + "</div></div></div>";
+        }).join("") + "</div>" +
+        '<p class="prose" style="margin-top:12px">Gold chips fall on a weekend. ' +
+        'January 1–2 fall in Dhanurmasam in some traditions — ask your priest. ' +
+        'Housewarming (gruhapravesam) dates follow similar rules but differ; confirm separately.</p></section>';
       html += '<section class="block"><div class="sec-head"><h2>Good to know</h2></div>' +
         '<p class="prose">• No Vaikunta Ekadasi falls inside calendar 2027 — previous 20 Dec 2026, next 8 Jan 2028.<br>' +
         '• Bonalu is celebrated on Sundays through Ashadham in Hyderabad.<br>' +
