@@ -502,3 +502,7 @@ html{scroll-behavior:smooth}
 body{overflow-x:clip}
 
 html{overflow-x:clip}
+
+.dob-row{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.dob-row select{width:100%;min-height:52px;padding:12px 10px;border-radius:12px;border:1.5px solid var(--line);
+background:var(--navy2);color:var(--text);font-size:1.05rem;font-weight:700;font-family:inherit}

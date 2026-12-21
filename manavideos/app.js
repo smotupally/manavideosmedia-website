@@ -1238,8 +1238,8 @@
     }
 
     /* ---- birthday age + star ---- */
-    var dobInput = $("#dob-input"), dobTime = $("#dob-time"), dobResult = $("#dob-result");
-    if (dobInput && dobResult) {
+    var dobResult = $("#dob-result");
+    if (dobResult && $("#dob-day")) {
       var NAK = ["అశ్విని Ashwini","భరణి Bharani","కృత్తిక Krittika","రోహిణి Rohini","మృగశిర Mrigashira",
         "ఆరుద్ర Arudra","పునర్వసు Punarvasu","పుష్యమి Pushyami","ఆశ్లేష Ashlesha","మఖ Magha",
         "పుబ్బ Pubba","ఉత్తర Uttara","హస్త Hasta","చిత్త Chitta","స్వాతి Swati","విశాఖ Vishakha",
@@ -1249,10 +1249,37 @@
       var RASI = ["మేషం Mesham","వృషభం Vrishabham","మిథునం Mithunam","కర్కాటకం Karkatakam",
         "సింహం Simham","కన్య Kanya","తుల Tula","వృశ్చికం Vrishchikam","ధనుస్సు Dhanussu",
         "మకరం Makaram","కుంభం Kumbham","మీనం Meenam"];
+      var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var fillSel = function (id, items) {
+        var el = $(id); if (!el) return;
+        items.forEach(function (it) {
+          var o = document.createElement("option");
+          o.value = it[0]; o.textContent = it[1]; el.appendChild(o);
+        });
+      };
+      fillSel("#dob-day", Array.from({length:31}, function (_, i) { return [i + 1, i + 1]; }));
+      fillSel("#dob-month", MONTH_NAMES.map(function (m, i) { return [i + 1, m]; }));
+      var thisYear = new Date().getFullYear();
+      fillSel("#dob-year", Array.from({length: thisYear - 1929}, function (_, i) {
+        var y = thisYear - i; return [y, y];
+      }));
+      fillSel("#dob-hour", Array.from({length:12}, function (_, i) { return [i + 1, i + 1]; }));
+      fillSel("#dob-min", Array.from({length:12}, function (_, i) {
+        var m = i * 5; return [m, String(m).padStart(2, "0")];
+      }));
       var calcDob = function () {
-        if (!dobInput.value) { dobResult.innerHTML = ""; return; }
-        var parts = dobInput.value.split("-").map(Number);
-        var t = (dobTime && dobTime.value) ? dobTime.value.split(":").map(Number) : [12, 0];
+        var dEl = $("#dob-day"), mEl = $("#dob-month"), yEl = $("#dob-year");
+        if (!dEl.value || !mEl.value || !yEl.value) {
+          dobResult.innerHTML = '<p class="desc">👆 Select day, month and year above.</p>'; return;
+        }
+        var parts = [Number(yEl.value), Number(mEl.value), Number(dEl.value)];
+        var hEl = $("#dob-hour"), minEl = $("#dob-min"), ampmEl = $("#dob-ampm");
+        var t = [12, 0];
+        if (hEl && hEl.value) {
+          var hh = Number(hEl.value) % 12;
+          if (ampmEl && ampmEl.value === "PM") hh += 12;
+          t = [hh, minEl && minEl.value ? Number(minEl.value) : 0];
+        }
         var birth = new Date(parts[0], parts[1] - 1, parts[2], t[0], t[1]);
         var now = new Date();
         if (birth > now) { dobResult.innerHTML = '<p class="desc">That date is in the future.</p>'; return; }
@@ -1298,8 +1325,10 @@
           '<p class="desc" style="margin-top:10px">Star/rasi are approximate from Moon position — ' +
           'confirm exact janma nakshatram with a panchangam or priest.</p>';
       };
-      dobInput.addEventListener("change", calcDob);
-      if (dobTime) dobTime.addEventListener("change", calcDob);
+      ["#dob-day","#dob-month","#dob-year","#dob-hour","#dob-min","#dob-ampm"].forEach(function (id) {
+        var el = $(id); if (el) el.addEventListener("change", calcDob);
+      });
+      calcDob();
       var tzEl = $("#dob-tz"); if (tzEl) tzEl.addEventListener("change", calcDob);
     }
 
