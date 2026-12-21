@@ -599,3 +599,14 @@ border-right:1px solid var(--line);white-space:nowrap}
 .kids-stars strong{margin-right:8px;color:#fff;font-size:1rem}
 .star-on{color:var(--gold)}
 .star-off{color:#3a4a63}
+/* kids letter cards: proper Telugu size + spacing */
+.alpha-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+padding:20px 12px;min-height:118px}
+.alpha-letter{font-family:"Noto Sans Telugu",sans-serif;font-size:2.7rem;font-weight:800;
+color:var(--gold2);line-height:1.35}
+.alpha-mean{color:var(--muted);font-size:1rem;font-weight:700}
+.alpha-card .letter{font-family:"Noto Sans Telugu",sans-serif;line-height:1.35}
+.alpha-card .word{font-family:"Noto Sans Telugu",sans-serif}
+#gun-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+@media(max-width:480px){#gun-grid{grid-template-columns:1fr 1fr}
+.alpha-letter{font-size:2.4rem}}
