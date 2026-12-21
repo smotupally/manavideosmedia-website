@@ -1024,10 +1024,30 @@
     if (gMsg) gMsg.addEventListener("input", drawGreeting);
     if (gPhoto) gPhoto.addEventListener("change", function () {
       var f = gPhoto.files && gPhoto.files[0];
-      if (!f) { gPhotoImg = null; drawGreeting(); return; }
-      var img = new Image();
-      img.onload = function () { gPhotoImg = img; drawGreeting(); };
-      img.src = URL.createObjectURL(f);
+      var status = $("#greeting-photo-status");
+      if (!f) { gPhotoImg = null; if (status) status.textContent = ""; drawGreeting(); return; }
+      if (status) status.textContent = "Adding your photo…";
+      var done = function (img) {
+        gPhotoImg = img; drawGreeting();
+        if (status) status.textContent = "Photo added ✓ — see it in the card preview below";
+        gCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      var fail = function () {
+        if (status) status.textContent = "That photo could not be read — try a JPG or PNG screenshot of it.";
+      };
+      if (window.createImageBitmap) {
+        createImageBitmap(f).then(done).catch(function () {
+          var img = new Image();
+          img.onload = function () { done(img); };
+          img.onerror = fail;
+          img.src = URL.createObjectURL(f);
+        });
+      } else {
+        var img2 = new Image();
+        img2.onload = function () { done(img2); };
+        img2.onerror = fail;
+        img2.src = URL.createObjectURL(f);
+      }
     });
     var waBtn2 = $("#greeting-wa");
     if (waBtn2) waBtn2.addEventListener("click", function () {
