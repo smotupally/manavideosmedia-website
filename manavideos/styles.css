@@ -535,3 +535,25 @@ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;align-self:center}
 #chan-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .chan-card{overflow:hidden}
 .chan-card .handle{font-size:.82rem;overflow-wrap:anywhere;word-break:break-all}
+/* desktop watch info panel */
+.watch-panel{display:none}
+@media(min-width:1024px){
+.watch-panel{display:flex;flex-direction:column;gap:14px;position:absolute;top:96px;right:28px;
+width:320px;max-height:calc(100vh - 130px);overflow:auto;z-index:5;padding-bottom:8px}
+.wp-card{background:rgba(10,22,40,.82);border:1px solid var(--line);border-radius:18px;
+padding:18px;backdrop-filter:blur(8px)}
+.wp-label{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.wp-card h2{font-size:1.35rem;line-height:1.35;color:#fff;margin-bottom:10px}
+.wp-chan{font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.wp-chan .dot,.wp-next .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.wp-handle{color:var(--gold2);font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.wp-tag{color:var(--muted);margin:8px 0 14px;line-height:1.5}
+.wp-next{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;
+border:none;border-top:1px solid var(--line);padding:12px 2px;cursor:pointer;color:var(--text);font-family:inherit}
+.wp-next:first-of-type{border-top:none}
+.wp-next strong{display:block;line-height:1.4}
+.wp-next small{color:var(--muted)}
+.wp-next:hover strong{color:var(--gold2)}
+a.wp-shortcut{display:block;color:#fff}
+a.wp-shortcut:hover{border-color:var(--gold);text-decoration:none}
+}

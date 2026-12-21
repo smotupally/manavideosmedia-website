@@ -601,6 +601,45 @@
       }).join("");
       update(false);
     }
+
+    var SHORTCUTS={horoscope:["Rashi Compatibility","/horoscope#compatibility"],
+      kathalu:["Kids Zone — letters & numbers","/kids"],
+      kitchen:["Spice Names in Telugu","/play#spice-tool"],
+      devops:["DevOps Interview Q&A deck","/learn"],
+      history:["Daily Quiz — history & cinema","/play#quiz-tool"],
+      music:["Festival Greeting Maker","/play#greeting-tool"],
+      beauty:["Name Meaning Finder","/play#meaning-tool"],
+      automotive:["India ↔ USA Converter","/play#converter-tool"],
+      dj:["Tambola Caller","/play#tambola-tool"]};
+    function paintPanel(){
+      var panel=$("#watch-panel");if(!panel||!items[idx])return;
+      var it=items[idx];
+      var up=[1,2,3].map(function(d){return items[(idx+d)%items.length];})
+        .filter(function(x,i,arr){return x&&arr.indexOf(x)===i&&x!==it;});
+      var sc=SHORTCUTS[it.ch.id];
+      panel.innerHTML=
+        '<div class="wp-card"><div class="wp-label">Now playing</div>'+
+        '<h2 class="te">'+esc(it.v?it.v.title:it.ch.name)+"</h2>"+
+        '<p class="wp-chan"><span class="dot" style="background:'+it.ch.color+'"></span>'+
+        esc(it.ch.name)+' · <span class="te">'+esc(it.ch.telugu)+"</span></p>"+
+        '<p class="wp-handle">@'+esc(it.ch.handle)+"</p>"+
+        '<p class="wp-tag">'+esc(it.ch.tagline)+"</p>"+
+        '<div class="btn-row"><a class="btn gold" href="'+profileUrl(it.ch.handle)+
+        '" target="_blank" rel="noopener">Follow</a>'+
+        '<a class="btn ghost" href="/'+it.ch.id+'">Channel page</a></div></div>'+
+        (up.length?'<div class="wp-card"><div class="wp-label">Up next</div>'+
+          up.map(function(x){
+            var pos=items.indexOf(x);
+            return '<button type="button" class="wp-next" data-jump="'+pos+'">'+
+              '<span class="dot" style="background:'+x.ch.color+'"></span><span><strong class="te">'+
+              esc(x.v?x.v.title:x.ch.name)+'</strong><small>@'+esc(x.ch.handle)+"</small></span></button>";
+          }).join("")+"</div>":"")+
+        (sc?'<a class="wp-card wp-shortcut" href="'+sc[1]+'"><div class="wp-label">Try this</div>'+
+          "<strong>"+esc(sc[0])+" →</strong></a>":"");
+      panel.querySelectorAll("[data-jump]").forEach(function(b){
+        b.addEventListener("click",function(){
+          idx=Number(b.getAttribute("data-jump"));update(true);restartAuto();});});
+    }
     function update(animate) {
       if (!items.length) return;
       idx = Math.max(0, Math.min(idx, items.length - 1));
@@ -620,6 +659,7 @@
           localStorage.setItem("mv-history",JSON.stringify(hist)); } catch (e) {}
       }
       paintFav();
+      paintPanel();
       syncEmbed();
     }
     /* Exactly ONE live embed at a time: destroy every iframe except the
