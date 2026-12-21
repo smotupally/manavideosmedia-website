@@ -10,7 +10,9 @@
    - Channels with no verified reel ids yet show a profile card
      with a "Preview" badge and link to the real Instagram profile.
    - NO news channels here. @manavideos_media / _dallas / _chicago
-     and horoscope live on manavideosmedia.com — do not add them.
+     live on manavideosmedia.com — do not add them.
+   - Horoscope IS included (user decision 2026-12-21): reels here,
+     articles on Media.
      Devotional is stopped — do not add it unless reopened.
 
    Reel ids below verified from workspace publish records:
@@ -45,6 +47,26 @@ window.MV_CHANNELS = [
       { reel: "DeCLpi-RQa2", title: "సింధు నాగరికత ఎందుకు అంతరించింది?" },
       { reel: "Dd-gk1QN1Ih", title: "కోహినూర్ వజ్రం ప్రయాణం" },
       { reel: "DdxOVerRceQ", title: "Who Ruled India" }
+    ]
+  },
+  {
+    id: "horoscope", name: "Horoscope", telugu: "రాశి ఫలాలు",
+    handle: "manavideos_horoscope",
+    tagline: "Monthly rasi phalalu in Telugu",
+    color: "#9333ea",
+    videos: [
+      { reel: "DgD3IH-E-5B", title: "♈ మేష రాశి — డిసెంబర్ 2026" },
+      { reel: "DgD3evTk_Fz", title: "♉ వృషభ రాశి — డిసెంబర్ 2026" },
+      { reel: "DgKsAIITEfD", title: "♊ మిథున రాశి — డిసెంబర్ 2026" },
+      { reel: "DgEGRBdjyqz", title: "♋ కర్కాటక రాశి — డిసెంబర్ 2026" },
+      { reel: "DgEGqV7j599", title: "♌ సింహ రాశి — డిసెంబర్ 2026" },
+      { reel: "DgEHC86j2UF", title: "♍ కన్య రాశి — డిసెంబర్ 2026" },
+      { reel: "DgELZyLD8rz", title: "♎ తులా రాశి — డిసెంబర్ 2026" },
+      { reel: "DgKuhsUTaVH", title: "♏ వృశ్చిక రాశి — డిసెంబర్ 2026" },
+      { reel: "DgKvlZ2vFhl", title: "♐ ధనుస్సు రాశి — డిసెంబర్ 2026" },
+      { reel: "DgKxcOMvbBf", title: "♑ మకర రాశి — డిసెంబర్ 2026" },
+      { reel: "DgKyMj_vv2U", title: "♒ కుంభ రాశి — డిసెంబర్ 2026" },
+      { reel: "DgKyo08TpoC", title: "♓ మీన రాశి — డిసెంబర్ 2026" }
     ]
   },
   {
