@@ -459,8 +459,33 @@
     });
 
     function downloadCanvas(canvas, filename) {
-      var a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png"); a.download = filename; a.click();
+      /* iOS Safari ignores a[download] with data URLs (blank page) —
+         use a Blob, and on iOS go through the share sheet / open the
+         image so it can be saved with a long-press. */
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function saveBlob(blob) {
+        if (!blob) return;
+        if (isIOS && navigator.canShare) {
+          var file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file] }).catch(function () {});
+            return;
+          }
+        }
+        var url = URL.createObjectURL(blob);
+        if (isIOS) { window.open(url, "_blank"); return; }
+        var a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      if (canvas.toBlob) canvas.toBlob(saveBlob, "image/png");
+      else {
+        var a2 = document.createElement("a");
+        a2.href = canvas.toDataURL("image/png"); a2.download = filename;
+        document.body.appendChild(a2); a2.click(); a2.remove();
+      }
     }
     function shareCanvas(canvas, filename, text) {
       if (canvas.toBlob && navigator.canShare) {
