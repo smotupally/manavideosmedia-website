@@ -610,11 +610,12 @@ color:var(--gold2);line-height:1.35}
 #gun-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 @media(max-width:480px){#gun-grid{grid-template-columns:1fr 1fr}
 .alpha-letter{font-size:2.4rem}}
-/* homepage: bigger header logo spanning header + timezone row height */
-body[data-page="home"] .header-in .logo{width:84px;height:84px;border-width:3px}
-body[data-page="home"] .header-in{padding:8px 18px}
-body[data-page="home"] .utility-bar{top:103px}
+/* homepage: logo spans header row + timezone row, nothing else moves */
+body[data-page="home"] .header-in{position:relative}
+body[data-page="home"] .header-in .logo{position:absolute;left:14px;top:4px;width:112px;height:112px;border-width:3px;z-index:60}
+body[data-page="home"] .brand{margin-left:60px}
+body[data-page="home"] .utility-bar{top:63px;padding-left:132px;justify-content:flex-start}
 @media(max-width:640px){
-body[data-page="home"] .header-in .logo{width:62px;height:62px}
-body[data-page="home"] .utility-bar{top:81px}
+body[data-page="home"] .header-in .logo{width:96px;height:96px;left:10px}
+body[data-page="home"] .utility-bar{top:63px;padding-left:112px}
 }
