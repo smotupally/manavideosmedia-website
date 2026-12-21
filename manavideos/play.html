@@ -6,7 +6,8 @@
 <link rel="canonical" href="https://manavideos.com/play">
 <meta property="og:title" content="Play & Create — Mana Videos | ఆడండి, సృష్టించండి"><meta property="og:type" content="website">
 <meta property="og:image" content="https://manavideos.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://manavideos.com/play">
-<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="shortcut icon" href="icon-192.png" type="image/png"><link rel="alternate" type="application/rss+xml" title="Mana Videos RSS" href="/feed.xml">
+<link rel="mask-icon" href="/mask-icon.svg" color="#d4af37">
+<link rel="icon" sizes="192x192" href="icon-192.png" type="image/png"><link rel="shortcut icon" href="icon-192.png" type="image/png"><link rel="alternate" type="application/rss+xml" title="Mana Videos RSS" href="/feed.xml">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mana Videos">
 <link rel="preconnect" href="https://www.instagram.com">
 <link rel="preconnect" href="https://scontent.cdninstagram.com" crossorigin>
@@ -14,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221zy"></head>
+<link rel="stylesheet" href="styles.css?v=20261221zz"></head>
 <body data-page="play">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="header-in">
@@ -68,6 +69,23 @@
 <select id="greeting-font"><option value="modern">Modern Bold</option>
 <option value="serif">Classic Serif</option><option value="rounded">Soft Rounded</option>
 <option value="elegant">Elegant Light</option></select></div>
+
+<div class="field"><label>✍️ Message writer — pick &amp; generate</label>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+<select id="writer-occasion" aria-label="Occasion">
+<option value="festival">Festival</option><option value="birthday">Birthday</option>
+<option value="wedding">Wedding</option><option value="newhome">New home</option>
+<option value="success">Success</option><option value="morning">Good morning</option></select>
+<select id="writer-relation" aria-label="For whom">
+<option value="family">Family</option><option value="friend">Friend</option>
+<option value="parents">Parents</option><option value="elder">Elder</option>
+<option value="colleague">Colleague</option></select>
+<select id="writer-tone" aria-label="Tone">
+<option value="warm">Warm</option><option value="formal">Formal</option>
+<option value="fun">Fun</option><option value="telugu">Telugu</option></select>
+</div>
+<button class="btn ghost" id="writer-generate" type="button" style="margin-top:8px">Generate messages</button>
+<div id="writer-results" style="margin-top:10px;display:grid;gap:8px"></div></div>
 <div class="field"><label for="greeting-message">Your message (optional)</label>
 <input type="text" id="greeting-message" placeholder="e.g. Wishing you and family great health" maxlength="90"></div>
 <div class="field"><label for="greeting-photo">Your photo (optional)</label>
@@ -306,7 +324,7 @@
 <p class="fine">© Mana Videos · Watch · Learn · Play · <span class="te">నిజాయితీగా, ప్రతిరోజూ ఎదుగుదాం.</span></p>
 </div></footer>
 <nav class="bottom" aria-label="Mobile"><a href="/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a><a href="/watch" data-nav="watch"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>Watch</a><a href="/kids" data-nav="kids"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.6-1.4 2.4H9c0-.8-.5-1.5-1.4-2.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 19h6v1.5a2.5 2.5 0 0 1-6 0z"/></svg>Kids</a><a href="/learn" data-nav="learn"><svg viewBox="0 0 24 24"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 15h13v-2H7a1 1 0 0 0 0 2z"/></svg>Learn</a><a href="/play" data-nav="play"><svg viewBox="0 0 24 24"><path d="M21.6 16.2 12 3 2.4 16.2a2.4 2.4 0 0 0 2 3.8h15.2a2.4 2.4 0 0 0 2-3.8zM12 17.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg>Play</a></nav>
-<script src="data.js?v=20261221zy"></script>
-<script src="twister-audio.js?v=20261221zy"></script><script src="app.js?v=20261221zy"></script>
-<script src="sd.js?v=20261221zy"></script>
+<script src="data.js?v=20261221zz"></script>
+<script src="twister-audio.js?v=20261221zz"></script><script src="app.js?v=20261221zz"></script>
+<script src="sd.js?v=20261221zz"></script>
 </body></html>

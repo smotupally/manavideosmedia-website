@@ -614,7 +614,10 @@
       count.textContent = (idx + 1) + " / " + items.length;
       count.setAttribute("aria-label", "Video " + (idx + 1) + " of " + items.length);
       if (it.v) {
-        try { localStorage.setItem("mv-last", JSON.stringify({ reel: it.v.reel, channel: it.ch.id })); } catch (e) {}
+        try { localStorage.setItem("mv-last", JSON.stringify({ reel: it.v.reel, channel: it.ch.id }));
+          var hist=JSON.parse(localStorage.getItem("mv-history")||"[]");
+          hist.unshift(it.ch.id);hist=hist.slice(0,30);
+          localStorage.setItem("mv-history",JSON.stringify(hist)); } catch (e) {}
       }
       paintFav();
       syncEmbed();
@@ -1932,6 +1935,84 @@
 
 
 
+
+
+    /* ---- smart recommendations + voice search (home) ---- */
+    var recBox=$("#rec-row");
+    if(recBox){
+      try{
+        var hist2=JSON.parse(localStorage.getItem("mv-history")||"[]");
+        if(hist2.length>=2){
+          var counts={};hist2.forEach(function(c){counts[c]=(counts[c]||0)+1;});
+          var top=Object.keys(counts).sort(function(x,y){return counts[y]-counts[x];})[0];
+          var topCh=channelById(top);
+          if(topCh&&topCh.videos.length){
+            recBox.innerHTML='<section class="block"><div class="sec-head"><h2>Because you watch '+esc(topCh.name)+'</h2></div>'+
+              '<div class="row-scroll">'+topCh.videos.slice(0,6).map(function(v){return videoCard(topCh,v);}).join("")+"</div></section>";
+          }
+        }
+      }catch(e){}
+    }
+    var voiceBtn=$("#voice-search");
+    if(voiceBtn){
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){voiceBtn.style.display="none";}
+      else voiceBtn.addEventListener("click",function(){
+        var rec=new SR();rec.lang="te-IN";rec.interimResults=false;
+        voiceBtn.textContent="🔴";
+        rec.onresult=function(ev){
+          var text=ev.results[0][0].transcript;
+          var inp=$("#home-search");inp.value=text;
+          inp.dispatchEvent(new Event("input"));};
+        rec.onend=function(){voiceBtn.textContent="🎙️";};
+        rec.onerror=function(){voiceBtn.textContent="🎙️";};
+        try{rec.start();}catch(e){voiceBtn.textContent="🎙️";}
+      });
+    }
+
+    /* ---- greeting message writer ---- */
+    var writerBtn=$("#writer-generate");
+    if(writerBtn){
+      var MSGS={
+        festival:{warm:["Wishing you and your family health, happiness and prosperity!","May this festival fill your home with light and laughter."],
+          formal:["Warm festival greetings to you and your family.","Wishing you a blessed and prosperous festival."],
+          fun:["Eat well, laugh loud, celebrate big — happy festival!","Sweets ready? Smiles ready? Happy festival!"],
+          telugu:["మీకు మీ కుటుంబానికి ఆరోగ్యం, ఆనందం కలగాలని కోరుకుంటున్నాను!","పండుగ మీ ఇంట్లో వెలుగులు నింపాలని ఆశిస్తున్నాను."]},
+        birthday:{warm:["Happy birthday! May your year be as wonderful as you are.","Wishing you health, success and lots of cake!"],
+          formal:["Warm birthday wishes. May the year ahead bring you success.","Happy birthday — wishing you a year of good health and achievement."],
+          fun:["Another year wiser… or at least older. Party time!","Cake first, age questions later. Happy birthday!"],
+          telugu:["పుట్టినరోజు శుభాకాంక్షలు! మీ జీవితం ఆనందంతో నిండాలని కోరుకుంటున్నాను.","మరో ఏడాది, మరిన్ని విజయాలు — జన్మదిన శుభాకాంక్షలు!"]},
+        wedding:{warm:["Wishing you both a lifetime of love and laughter.","Congratulations! May your journey together be beautiful."],
+          formal:["Heartfelt congratulations on your wedding.","Wishing the couple a blessed married life."],
+          fun:["Game over… I mean, happily ever after begins!","Two hearts, one remote control. Congratulations!"],
+          telugu:["వివాహ శుభాకాంక్షలు! మీ దాంపత్య జీవితం ఆనందమయం కావాలి.","నూతన వధూవరులకు హృదయపూర్వక శుభాకాంక్షలు!"]},
+        newhome:{warm:["Congratulations on your new home — may it be full of love.","Wishing you happiness in every corner of your new home."],
+          formal:["Warm congratulations on your new home.","May your new home bring peace and prosperity."],
+          fun:["New home, new memories, same old family drama!","Housewarming party when? Congratulations!"],
+          telugu:["గృహప్రవేశ శుభాకాంక్షలు! మీ కొత్త ఇల్లు ఆనందంతో నిండాలి.","కొత్త ఇంట్లో సుఖశాంతులు వెల్లివిరియాలని కోరుకుంటున్నాను."]},
+        success:{warm:["Congratulations! Your hard work truly paid off.","So proud of you — this success is well deserved."],
+          formal:["Congratulations on this well-earned achievement.","Wishing you continued success in all your endeavours."],
+          fun:["Told you! Now treat is due. Congratulations!","Level up! Party pending."],
+          telugu:["అభినందనలు! మీ కష్టానికి తగిన ఫలితం దక్కింది.","మీ విజయం మాకు గర్వకారణం — అభినందనలు!"]},
+        morning:{warm:["Good morning! Have a beautiful day ahead.","Wishing you a bright and peaceful morning."],
+          formal:["Good morning. Wishing you a productive day.","Warm morning greetings to you."],
+          fun:["Wake up, coffee up, conquer the day!","Good morning! The bed misses you already."],
+          telugu:["శుభోదయం! మీ రోజు ఆనందంగా గడవాలని కోరుకుంటున్నాను.","ఉదయం శుభాకాంక్షలు — ఈ రోజు మీదే!"]}
+      };
+      writerBtn.addEventListener("click",function(){
+        var occ=$("#writer-occasion").value,tone=$("#writer-tone").value;
+        var list=(MSGS[occ]&&MSGS[occ][tone])||[];
+        $("#writer-results").innerHTML=list.map(function(m){
+          return '<button type="button" class="btn ghost writer-pick" style="text-align:left;white-space:normal">'+esc(m)+"</button>";
+        }).join("");
+        document.querySelectorAll(".writer-pick").forEach(function(b){
+          b.addEventListener("click",function(){
+            var inp=$("#greeting-message");
+            inp.value=b.textContent.slice(0,90);
+            inp.dispatchEvent(new Event("input",{bubbles:true}));
+            inp.scrollIntoView({behavior:"smooth",block:"center"});});});
+      });
+    }
 
     /* ---- professional icon set (gold line icons, no emoji UI) ---- */
     var ICONS={

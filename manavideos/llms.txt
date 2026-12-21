@@ -1,0 +1,26 @@
+# Mana Videos
+> Watch, Learn, Play — the home of the Mana Videos Telugu entertainment family.
+> Free website: https://manavideos.com/
+
+## Channels
+- Kathalu (kids stories): https://manavideos.com/kathalu
+- History: https://manavideos.com/history
+- Horoscope (daily rasi reels, compatibility): https://manavideos.com/horoscope
+- Music: https://manavideos.com/music
+- Kitchen: https://manavideos.com/kitchen
+- Beauty: https://manavideos.com/beauty
+- Automotive: https://manavideos.com/automotive
+- DevOps: https://manavideos.com/devops
+- DJ: https://manavideos.com/dj
+
+## Tools (free, no login)
+- 2027 Telugu calendar, festivals, muhurtham dates: https://manavideos.com/calendar
+- Festival greeting maker, quiz, name meanings, proverbs, slokam: https://manavideos.com/play
+- Kids Telugu letters, numbers, shapes, family, fruits, colors: https://manavideos.com/kids
+- Learn decks (DevOps, Docker, Kubernetes, Telugu phrases): https://manavideos.com/learn
+- Watch feed: https://manavideos.com/watch
+- RSS: https://manavideos.com/feed.xml
+
+## Notes
+- Sister site for USA Telugu news: https://manavideosmedia.com/
+- Contact/collaborations: https://manavideos.com/studio

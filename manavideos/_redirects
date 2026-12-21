@@ -1,3 +1,4 @@
+/favicon.ico /icon-192.png 200
 # Cloudflare Pages redirects (free static hosting)
 # NOTE: Pages auto-serves clean URLs (/watch from watch.html) and
 # 308-redirects .html -> clean. Do NOT add clean-URL 200 rewrites

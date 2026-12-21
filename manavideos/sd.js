@@ -78,4 +78,13 @@
   s.type = "application/ld+json";
   s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
   document.head.appendChild(s);
+
+  if(page==="home"){
+    out.push({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What is Mana Videos?","acceptedAnswer":{"@type":"Answer","text":"Mana Videos is a Telugu entertainment family of Instagram channels — kids stories, history, horoscope, music, kitchen, beauty, automotive and DevOps. Watch free at manavideos.com, no login needed."}},
+      {"@type":"Question","name":"Where can I find the 2027 Telugu calendar and muhurtham dates?","acceptedAnswer":{"@type":"Answer","text":"manavideos.com/calendar has the full 2027 Telugu calendar with festivals, vratams, India and USA holidays, and pelli muhurtham dates, with downloads for your phone calendar."}},
+      {"@type":"Question","name":"Is manavideos.com free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All videos and tools — greeting maker, kids Telugu learning, quiz, name meanings, daily slokam — are free with no login."}},
+      {"@type":"Question","name":"Where is USA Telugu news?","acceptedAnswer":{"@type":"Answer","text":"USA Telugu news is on the sister site manavideosmedia.com. manavideos.com is for watching, learning and playing."}}
+    ]});
+  }
 })();
