@@ -484,3 +484,15 @@ section.block{padding:36px 0 4px}
   .field input[type=text],.field select{padding:13px 14px}
 }
 @media(min-width:769px){main.wrap{padding-bottom:64px}}
+
+/* tool index navigation */
+html{scroll-behavior:smooth}
+.tool,section.block[id]{scroll-margin-top:96px}
+.tool-index{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:6px 0 30px}
+.tool-index a{display:flex;flex-direction:column;gap:3px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--text)}
+.tool-index a:hover{border-color:var(--gold);text-decoration:none}
+.tool-index span{font-size:1.55rem;line-height:1.2}
+.tool-index strong{color:#fff;font-size:1rem}
+.tool-index small{color:var(--muted);font-size:.84rem;line-height:1.4}
+@media(min-width:769px){.tool-index{grid-template-columns:repeat(3,1fr)}}
