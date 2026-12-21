@@ -509,6 +509,62 @@
     }
     renderLetters($("#alpha-grid"), window.MV_ALPHABET);
     renderLetters($("#cons-grid"), window.MV_CONSONANTS);
+    var NUMBERS = [["1","ఒకటి","okati"],["2","రెండు","rendu"],["3","మూడు","moodu"],
+      ["4","నాలుగు","naalugu"],["5","ఐదు","aidu"],["6","ఆరు","aaru"],["7","ఏడు","edu"],
+      ["8","ఎనిమిది","enimidi"],["9","తొమ్మిది","tommidi"],["10","పది","padi"]];
+    var numGrid = $("#num-grid");
+    if (numGrid) {
+      numGrid.innerHTML = NUMBERS.map(function (n) {
+        return '<button type="button" class="alpha-card" data-say="' + esc(n[1]) + '">' +
+          '<span class="alpha-letter">' + n[0] + '</span><span class="alpha-word te">' + esc(n[1]) +
+          '</span><span class="alpha-mean">' + esc(n[2]) + ' 🔊</span></button>';
+      }).join("");
+      numGrid.addEventListener("click", function (e) {
+        var card = e.target.closest(".alpha-card"); if (!card) return;
+        speakTelugu(card.getAttribute("data-say"), card);
+      });
+    }
+    var SIGNS = [["","a"],["ా","aa"],["ి","i"],["ీ","ee"],["ు","u"],["ూ","oo"],["ృ","ru"],
+      ["ె","e"],["ే","ae"],["ై","ai"],["ొ","o"],["ో","oo"],["ౌ","au"],["ం","am"],["ః","aha"]];
+    var gunBase = $("#gun-base"), gunGrid = $("#gun-grid");
+    if (gunBase && gunGrid && window.MV_CONSONANTS) {
+      gunBase.innerHTML = window.MV_CONSONANTS.map(function (c) {
+        return '<option value="' + esc(c[0]) + '">' + esc(c[0]) + "</option>";
+      }).join("");
+      function renderGun() {
+        var base = gunBase.value;
+        gunGrid.innerHTML = SIGNS.map(function (s) {
+          var form = base + s[0];
+          return '<button type="button" class="alpha-card" data-say="' + esc(form) + '">' +
+            '<span class="alpha-letter te">' + esc(form) + '</span>' +
+            '<span class="alpha-mean">' + esc(s[1]) + ' 🔊</span></button>';
+        }).join("");
+      }
+      gunBase.addEventListener("change", renderGun);
+      gunGrid.addEventListener("click", function (e) {
+        var card = e.target.closest(".alpha-card"); if (!card) return;
+        speakTelugu(card.getAttribute("data-say"), card);
+      });
+      renderGun();
+    }
+    var wsBody = $("#ws-body");
+    if (wsBody) {
+      function traceRow(title, letters) {
+        return '<h3 class="ws-title">' + esc(title) + '</h3><div class="ws-grid">' +
+          letters.map(function (l) {
+            return '<div class="ws-cell"><span class="ws-letter te">' + esc(l) + "</span></div>";
+          }).join("") + "</div>";
+      }
+      wsBody.innerHTML =
+        traceRow("Vowels — అచ్చులు", (window.MV_ALPHABET || []).map(function (x) { return x[0]; })) +
+        traceRow("Consonants — హల్లులు", (window.MV_CONSONANTS || []).map(function (x) { return x[0]; })) +
+        traceRow("Numbers — సంఖ్యలు", NUMBERS.map(function (n) { return n[0]; }));
+      var wsPrint = $("#ws-print");
+      if (wsPrint) wsPrint.addEventListener("click", function () {
+        document.body.classList.add("print-ws"); window.print();
+        setTimeout(function () { document.body.classList.remove("print-ws"); }, 500);
+      });
+    }
     initPlayer("kids-player", window.MV_KIDS_DECKS);
   }
   if (page === "learn") initPlayer("learn-player", window.MV_LEARN_DECKS);

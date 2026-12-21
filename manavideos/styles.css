@@ -370,3 +370,15 @@ img.logo,img.logo-big{content:url("data:image/webp;base64,UklGRlY+AABXRUJQVlA4IE
 .cal-note{color:var(--muted);margin-top:3px}
 .cal-when{color:var(--gold2);font-weight:700;margin-top:3px;font-size:.9rem}
 @media print{header.site,nav.bottom,footer.site,.btn-row,.field{display:none!important}}
+
+/* worksheets */
+.ws-title{margin:18px 0 10px}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.ws-cell{border:2px dashed var(--line);border-radius:12px;text-align:center;padding:8px 0;background:#fff}
+.ws-letter{font-size:3rem;line-height:1.3;color:transparent;-webkit-text-stroke:2px #9aa7bd}
+@media print{
+  body.print-ws *{visibility:hidden}
+  body.print-ws #worksheet,body.print-ws #worksheet *{visibility:visible}
+  body.print-ws #worksheet{position:absolute;top:0;left:0;right:0}
+  body.print-ws .no-print{display:none!important}
+}
