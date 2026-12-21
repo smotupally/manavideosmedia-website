@@ -1211,6 +1211,25 @@
       }
     }
 
+    /* ---- name meaning finder ---- */
+    var MV_NAMES = [["Aarav", "ఆరవ్", "Peaceful sound; wisdom"], ["Ananya", "అనన్య", "Unique, without equal"], ["Advait", "అద్వైత్", "Non-duality; one without a second"], ["Aadhya", "ఆధ్య", "First power; Goddess Durga"], ["Anirudh", "అనిరుధ్", "Unstoppable; boundless"], ["Anjali", "అంజలి", "Offering with folded hands"], ["Arjun", "అర్జున్", "Bright, shining; the Mahabharata hero"], ["Aishwarya", "ఐశ్వర్య", "Prosperity, wealth"], ["Bhavya", "భవ్య", "Grand, splendid"], ["Charan", "చరణ్", "Feet of the Lord; humble"], ["Deepika", "దీపిక", "Little lamp; light"], ["Devika", "దేవిక", "Little goddess"], ["Divya", "దివ్య", "Divine, heavenly"], ["Gayatri", "గాయత్రి", "Mother of the Vedas; sacred hymn"], ["Harika", "హారిక", "Wondrous; Goddess Lakshmi"], ["Harsha", "హర్ష", "Joy, happiness"], ["Hyma", "హైమ", "Golden; Goddess Parvati"], ["Ishaan", "ఈశాన్", "Lord Shiva; the sun"], ["Jyothsna", "జ్యోత్స్న", "Moonlight"], ["Kavya", "కావ్య", "Poetry"], ["Keerthi", "కీర్తి", "Fame, glory"], ["Krishna", "కృష్ణ", "Dark, all-attractive; Lord Krishna"], ["Lakshmi", "లక్ష్మి", "Goddess of wealth and fortune"], ["Lalithya", "లాలిత్య", "Grace, elegance"], ["Manasa", "మానస", "Mind, intellect; Goddess Manasa"], ["Meghana", "మేఘన", "Cloud; rain"], ["Naveen", "నవీన్", "New, fresh"], ["Nikhil", "నిఖిల్", "Complete, whole"], ["Nishanth", "నిశాంత్", "Dawn; end of night"], ["Padma", "పద్మ", "Lotus"], ["Pavani", "పావని", "Sacred; River Ganga"], ["Pranav", "ప్రణవ్", "The sacred Om sound"], ["Priya", "ప్రియ", "Beloved, dear"], ["Rahul", "రాహుల్", "Efficient, conqueror of misery"], ["Rajesh", "రాజేష్", "King of kings"], ["Ramya", "రమ్య", "Beautiful, delightful"], ["Ravi", "రవి", "Sun"], ["Rohan", "రోహన్", "Ascending; sandalwood"], ["Sahithi", "సాహితి", "Literature"], ["Sai", "సాయి", "Divine; saintly"], ["Sandeep", "సందీప్", "Lighted lamp"], ["Sanjay", "సంజయ్", "Victorious"], ["Satya", "సత్య", "Truth"], ["Shiva", "శివ", "Auspicious; Lord Shiva"], ["Siri", "సిరి", "Wealth, prosperity; Goddess Lakshmi"], ["Siva", "శివ", "Auspicious; Lord Shiva"], ["Sneha", "స్నేహ", "Friendship, affection"], ["Somesh", "సోమేష్", "Lord Shiva, lord of the moon"], ["Sowmya", "సౌమ్య", "Gentle, calm"], ["Sravani", "శ్రావణి", "Born in Sravana month; Goddess Lakshmi"], ["Srinivas", "శ్రీనివాస్", "Abode of Goddess Lakshmi; Lord Venkateswara"], ["Sruthi", "శ్రుతి", "Melody; the Vedas heard"], ["Sunitha", "సునీత", "Well-behaved; good guidance"], ["Surendra", "సురేంద్ర", "Lord of the gods; Indra"], ["Suresh", "సురేష్", "Lord of the gods"], ["Swapna", "స్వప్న", "Dream"], ["Teja", "తేజ", "Radiance, brilliance"], ["Tejaswi", "తేజస్వి", "Radiant, brilliant"], ["Vamsi", "వంశీ", "Flute; Lord Krishna"], ["Varun", "వరుణ్", "God of water and rain"], ["Vasavi", "వాసవి", "Goddess; wife of Indra"], ["Venkatesh", "వెంకటేష్", "Lord Venkateswara of Tirupati"], ["Vidya", "విద్య", "Knowledge, learning"], ["Vijay", "విజయ్", "Victory"], ["Vikram", "విక్రమ్", "Valour, courage"], ["Vinay", "వినయ్", "Humility, modesty"], ["Vishnu", "విష్ణు", "The all-pervading Lord Vishnu"], ["Yashwanth", "యశ్వంత్", "Glorious, famous"]];
+    var meaningInput = $("#meaning-input"), meaningResult = $("#meaning-result");
+    if (meaningInput && meaningResult) {
+      var renderMeaning = function () {
+        var q = meaningInput.value.trim().toLowerCase();
+        if (!q) { meaningResult.innerHTML = ""; return; }
+        var hits = MV_NAMES.filter(function (n) {
+          return n[0].toLowerCase().indexOf(q) === 0 || n[1].indexOf(meaningInput.value.trim()) === 0;
+        }).slice(0, 6);
+        meaningResult.innerHTML = hits.length ? hits.map(function (n) {
+          return '<div class="phrase-card" style="cursor:default"><span style="font-size:1.6rem">✨</span>' +
+            '<span><strong>' + esc(n[0]) + ' · ' + esc(n[1]) + '</strong><br>' +
+            '<span style="color:var(--muted)">' + esc(n[2]) + '</span></span></div>';
+        }).join("") : '<p class="desc">No match yet — try a common spelling, e.g. Ananya, Aarav, Lakshmi.</p>';
+      };
+      meaningInput.addEventListener("input", renderMeaning);
+    }
+
     /* ---- quiz ---- */
     var quizBox = $("#quiz-box"), qi = 0, score = 0, answered = false;
     function shuffled(arr) {
