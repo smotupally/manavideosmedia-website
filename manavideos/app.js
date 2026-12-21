@@ -139,8 +139,12 @@
           festTxt='<span class="util-sep">·</span><span>Next festival: <strong>'+next[1]+
             "</strong> "+(days===0?"today":days===1?"tomorrow":"in "+days+" days")+"</span>";
         }
+        var abbr=function(tz){
+          var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"})
+            .formatToParts(now).filter(function(x){return x.type==="timeZoneName";})[0];
+          return p?p.value:"";};
         var cell=function(label,tz){
-          return '<span class="util-cell"><small>'+label+'</small><strong>'+fmt(tz)+"</strong></span>";};
+          return '<span class="util-cell"><small>'+label+" ("+abbr(tz)+')</small><strong>'+fmt(tz)+"</strong></span>";};
         util.innerHTML=cell("🇮🇳 India","Asia/Kolkata")+
           cell("Texas","America/Chicago")+
           cell("Eastern","America/New_York")+
