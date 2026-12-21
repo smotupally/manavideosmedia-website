@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://www.instagram.com">
 <link rel="preconnect" href="https://scontent.cdninstagram.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.instagram.com">
-<link rel="stylesheet" href="styles.css?v=20261221zk"></head>
+<link rel="stylesheet" href="styles.css?v=20261221zl"></head>
 <body data-page="play">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="header-in">
@@ -27,6 +27,7 @@
 <a href="#twister-tool"><span>👅</span><strong>Tongue Twisters</strong><small>Listen + 5× speed timer</small></a>
 <a href="#quiz-tool"><span>🏆</span><strong>Quiz</strong><small>History & cinema, daily streak</small></a>
 <a href="#riddle-tool"><span>🧩</span><strong>Riddles</strong><small>Podupu kathalu</small></a>
+<a href="#birthday-tool"><span>🎂</span><strong>Age + Star</strong><small>Birthday finder</small></a>
 <a href="/calendar"><span>🪔</span><strong>2027 Calendar</strong><small>Festivals & muhurtham</small></a>
 </nav>
 
@@ -85,6 +86,20 @@
 <h3>History &amp; Cinema Quiz</h3>
 <p class="desc">Eight questions each time, drawn at random from our bank of 25 — History, Telugu cinema, culture and language. No timer, just fun. Play again for a new set!</p>
 <div id="quiz-box"></div>
+</div>
+
+<div class="tool" id="birthday-tool">
+<h3>Birthday Age + Star Finder</h3>
+<p class="desc">Enter date of birth — age, days lived, next birthday, zodiac and approximate nakshatram.</p>
+<div class="field"><label for="dob-input">Date of birth</label>
+<input type="date" id="dob-input"></div>
+<div class="field"><label for="dob-time">Birth time (optional, for star)</label>
+<input type="time" id="dob-time"></div>
+<div class="field"><label for="dob-tz">Born in</label>
+<select id="dob-tz"><option value="5.5">India (IST)</option>
+<option value="-6">USA Central</option><option value="-5">USA Eastern</option>
+<option value="-8">USA Pacific</option><option value="0">UTC / Other</option></select></div>
+<div id="dob-result"></div>
 </div>
 
 <div class="tool" id="riddle-tool">
@@ -154,6 +169,6 @@
 <p class="fine">© Mana Videos · Watch · Learn · Play · <span class="te">నిజాయితీగా, ప్రతిరోజూ ఎదుగుదాం.</span></p>
 </div></footer>
 <nav class="bottom" aria-label="Mobile"><a href="/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a><a href="/watch" data-nav="watch"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>Watch</a><a href="/kids" data-nav="kids"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.6-1.4 2.4H9c0-.8-.5-1.5-1.4-2.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 19h6v1.5a2.5 2.5 0 0 1-6 0z"/></svg>Kids</a><a href="/learn" data-nav="learn"><svg viewBox="0 0 24 24"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 15h13v-2H7a1 1 0 0 0 0 2z"/></svg>Learn</a><a href="/play" data-nav="play"><svg viewBox="0 0 24 24"><path d="M21.6 16.2 12 3 2.4 16.2a2.4 2.4 0 0 0 2 3.8h15.2a2.4 2.4 0 0 0 2-3.8zM12 17.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg>Play</a></nav>
-<script src="data.js?v=20261221zk"></script><script src="app.js?v=20261221zk"></script>
-<script src="sd.js?v=20261221zk"></script>
+<script src="data.js?v=20261221zl"></script><script src="app.js?v=20261221zl"></script>
+<script src="sd.js?v=20261221zl"></script>
 </body></html>

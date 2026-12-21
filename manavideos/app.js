@@ -1211,6 +1211,72 @@
       }
     }
 
+    /* ---- birthday age + star ---- */
+    var dobInput = $("#dob-input"), dobTime = $("#dob-time"), dobResult = $("#dob-result");
+    if (dobInput && dobResult) {
+      var NAK = ["అశ్విని Ashwini","భరణి Bharani","కృత్తిక Krittika","రోహిణి Rohini","మృగశిర Mrigashira",
+        "ఆరుద్ర Arudra","పునర్వసు Punarvasu","పుష్యమి Pushyami","ఆశ్లేష Ashlesha","మఖ Magha",
+        "పుబ్బ Pubba","ఉత్తర Uttara","హస్త Hasta","చిత్త Chitta","స్వాతి Swati","విశాఖ Vishakha",
+        "అనూరాధ Anuradha","జ్యేష్ఠ Jyeshtha","మూల Moola","పూర్వాషాఢ Poorvashadha",
+        "ఉత్తరాషాఢ Uttarashadha","శ్రవణం Shravanam","ధనిష్ఠ Dhanishtha","శతభిషం Shatabhisham",
+        "పూర్వాభాద్ర Poorvabhadra","ఉత్తరాభాద్ర Uttarabhadra","రేవతి Revati"];
+      var RASI = ["మేషం Mesham","వృషభం Vrishabham","మిథునం Mithunam","కర్కాటకం Karkatakam",
+        "సింహం Simham","కన్య Kanya","తుల Tula","వృశ్చికం Vrishchikam","ధనుస్సు Dhanussu",
+        "మకరం Makaram","కుంభం Kumbham","మీనం Meenam"];
+      var calcDob = function () {
+        if (!dobInput.value) { dobResult.innerHTML = ""; return; }
+        var parts = dobInput.value.split("-").map(Number);
+        var t = (dobTime && dobTime.value) ? dobTime.value.split(":").map(Number) : [12, 0];
+        var birth = new Date(parts[0], parts[1] - 1, parts[2], t[0], t[1]);
+        var now = new Date();
+        if (birth > now) { dobResult.innerHTML = '<p class="desc">That date is in the future.</p>'; return; }
+        var age = now.getFullYear() - birth.getFullYear();
+        var had = (now.getMonth() > birth.getMonth()) ||
+          (now.getMonth() === birth.getMonth() && now.getDate() >= birth.getDate());
+        if (!had) age--;
+        var days = Math.floor((now - birth) / 86400000);
+        var next = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
+        if (next < new Date(now.getFullYear(), now.getMonth(), now.getDate()))
+          next = new Date(now.getFullYear() + 1, birth.getMonth(), birth.getDate());
+        var toNext = Math.round((next - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+        var zodiac = ["Capricorn","Aquarius","Pisces","Aries","Taurus","Gemini","Cancer","Leo",
+          "Virgo","Libra","Scorpio","Sagittarius"][
+          [19,18,20,19,20,20,22,22,22,22,21,21][birth.getMonth()] >= birth.getDate()
+            ? birth.getMonth() : (birth.getMonth() + 1) % 12];
+        /* approximate Moon longitude -> nakshatram (simplified astronomy) */
+        var tzSel = $("#dob-tz");
+        var utcMs = Date.UTC(parts[0], parts[1] - 1, parts[2], t[0], t[1]) -
+          (tzSel ? parseFloat(tzSel.value) : 5.5) * 3600000;
+        var jd = utcMs / 86400000 + 2440587.5;
+        var T = (jd - 2451545.0) / 36525;
+        var L0 = 218.3164477 + 481267.88123421 * T;
+        var M = 357.5291092 + 35999.0502909 * T;
+        var Mm = 134.9633964 + 477198.8675055 * T;
+        var D = 297.8501921 + 445267.1114034 * T;
+        var rad = Math.PI / 180;
+        var lon = L0 + 6.289 * Math.sin(Mm * rad) + 1.274 * Math.sin((2 * D - Mm) * rad)
+          + 0.658 * Math.sin(2 * D * rad) + 0.214 * Math.sin(2 * Mm * rad)
+          - 0.186 * Math.sin(M * rad) - 0.114 * Math.sin(2 * (93.272095 + 483202.0175233 * T) * rad);
+        var ayanamsa = 23.85 + (parts[0] - 2000) * 0.01397;
+        var sidereal = ((lon - ayanamsa) % 360 + 360) % 360;
+        var nak = NAK[Math.floor(sidereal / (360 / 27)) % 27];
+        var rasi = RASI[Math.floor(sidereal / 30) % 12];
+        var weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][birth.getDay()];
+        dobResult.innerHTML =
+          '<div class="phrase-card" style="cursor:default"><span style="font-size:1.8rem">🎂</span><span>' +
+          '<strong>Age: ' + age + ' years</strong> · ' + days.toLocaleString() + ' days lived<br>' +
+          '<span style="color:var(--muted)">Born on a ' + weekday + ' · Next birthday in ' +
+          (toNext === 0 ? "today! 🎉" : toNext + " days") + '<br>' +
+          'Zodiac: ' + zodiac + ' · Rasi (approx): ' + rasi + '<br>' +
+          'Nakshatram (approx): ' + nak + '</span></span></div>' +
+          '<p class="desc" style="margin-top:10px">Star/rasi are approximate from Moon position — ' +
+          'confirm exact janma nakshatram with a panchangam or priest.</p>';
+      };
+      dobInput.addEventListener("change", calcDob);
+      if (dobTime) dobTime.addEventListener("change", calcDob);
+      var tzEl = $("#dob-tz"); if (tzEl) tzEl.addEventListener("change", calcDob);
+    }
+
     /* ---- riddles ---- */
     var MV_RIDDLES = [["కాళ్లు లేవు, నడక ఉంది; నోరు లేదు, మాట ఉంది. ఏమిటి?", "గడియారం (Clock)"], ["పగలు నిద్ర, రాత్రి మేల్కొను. ఏమిటి?", "గబ్బిలం (Bat)"], ["ఇంట్లో ఉంటుంది, ఇల్లు కాదు; నీళ్లలో ఉంటుంది, చేప కాదు. ఏమిటి?", "అద్దం (Mirror)"], ["తల ఉంది, మెదడు లేదు; కాళ్లు ఉన్నాయి, నడవదు. ఏమిటి?", "కుర్చీ (Chair)"], ["ఎంత తీసినా తరగదు, ఎంత వేసినా నిండదు. ఏమిటి?", "గొయ్యి / నుయ్యి (Pit/Well)"], ["ఆకుపచ్చ చొక్కా, ఎర్రని గుండె, నల్లని గింజలు. ఏమిటి?", "పుచ్చకాయ (Watermelon)"], ["చిన్నది కానీ ఇల్లంతా వెలుగు. ఏమిటి?", "దీపం (Lamp)"], ["నోరు తెరిస్తే నీళ్లు, మూస్తే మౌనం. ఏమిటి?", "కుళాయి (Tap)"], ["ఎగరదు కానీ రెక్కలు ఉన్నాయి; మాట్లాడదు కానీ కథలు చెబుతుంది. ఏమిటి?", "పుస్తకం (Book)"], ["పుట్టినప్పుడు నలుపు, పెరిగినప్పుడు తెలుపు. ఏమిటి?", "వెంట్రుకలు (Hair)"], ["రోజూ వస్తుంది, ఎప్పుడూ ఆలస్యం కాదు. ఏమిటి?", "సూర్యోదయం (Sunrise)"], ["చేతిలో పడితే బరువు, నీటిలో పడితే తేలుతుంది. ఏమిటి?", "పడవ (Boat)"]];
     var rdIdx = Math.floor(Math.random() * MV_RIDDLES.length), rdSeen = 1;
