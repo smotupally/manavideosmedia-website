@@ -382,3 +382,8 @@ img.logo,img.logo-big{content:url("data:image/webp;base64,UklGRlY+AABXRUJQVlA4IE
   body.print-ws #worksheet{position:absolute;top:0;left:0;right:0}
   body.print-ws .no-print{display:none!important}
 }
+
+.phrase-card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;margin:12px 0 4px;color:var(--text);font-family:inherit;font-size:1rem}
+.phrase-card:hover{border-color:var(--gold)}

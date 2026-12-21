@@ -336,3 +336,37 @@ window.MV_MASAMS_2027 = [
   ["Karthikam","కార్తీకం","30 Oct – 28 Nov"],
   ["Margasiram","మార్గశిరం","29 Nov – 27 Dec"]
 ];
+
+/* Telugu phrase of the day — rotates daily by date */
+window.MV_PHRASES = [
+  ["శుభోదయం","Shubhodayam","Good morning"],
+  ["ఎలా ఉన్నారు?","Ela unnaru?","How are you?"],
+  ["నేను బాగున్నాను","Nenu baagunnanu","I am fine"],
+  ["ధన్యవాదాలు","Dhanyavaadaalu","Thank you"],
+  ["దయచేసి","Dayachesi","Please"],
+  ["క్షమించండి","Kshaminchandi","Sorry / excuse me"],
+  ["మీ పేరు ఏమిటి?","Mee peru emiti?","What is your name?"],
+  ["నా పేరు...","Naa peru...","My name is..."],
+  ["మీరు ఎక్కడి నుంచి?","Meeru ekkadi nunchi?","Where are you from?"],
+  ["మళ్లీ కలుద్దాం","Malli kaluddaam","Let us meet again"],
+  ["శుభ రాత్రి","Shubha raatri","Good night"],
+  ["అభినందనలు","Abhinandanalu","Congratulations"],
+  ["అదృష్టం కలిసి రావాలి","Adrushtam kalisi raavaali","Good luck"],
+  ["జాగ్రత్త","Jaagratta","Take care / be careful"],
+  ["త్వరగా రండి","Tvaraga randi","Please come quickly"],
+  ["ఎంత?","Enta?","How much?"],
+  ["ఇది బాగుంది","Idi baagundi","This is good"],
+  ["చాలా బాగుంది","Chaala baagundi","Very nice"],
+  ["నాకు అర్థం కాలేదు","Naaku artham kaaledu","I did not understand"],
+  ["మెల్లగా చెప్పండి","Mellaga cheppandi","Please speak slowly"],
+  ["భోజనం చేశారా?","Bhojanam chesaara?","Have you eaten?"],
+  ["కాఫీ తాగుదామా?","Coffee taagudaama?","Shall we have coffee?"],
+  ["ఇంటికి వెళ్తున్నాను","Intiki veltunnaanu","I am going home"],
+  ["రేపు కలుద్దాం","Repu kaluddaam","See you tomorrow"],
+  ["ఈరోజు మంచి రోజు","Eeroju manchi roju","Today is a good day"],
+  ["ప్రయత్నిస్తే సాధ్యం","Prayatnisthe saadhyam","If you try, it is possible"],
+  ["ఓపిక పట్టండి","Opika pattandi","Please be patient"],
+  ["సంతోషంగా ఉండండి","Santoshanga undandi","Be happy"],
+  ["ఆరోగ్యం ముఖ్యం","Aarogyam mukhyam","Health is important"],
+  ["ప్రతిరోజూ ఎదగండి","Pratiroju edagandi","Grow every day"]
+];

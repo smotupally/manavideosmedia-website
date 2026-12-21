@@ -83,6 +83,29 @@
           '<br><span style="color:var(--muted)">Full 2027 Telugu calendar →</span></span></a>';
       }
     }
+    var festWrap = $("#festival-strip");
+    if (festWrap && window.MV_PHRASES && window.MV_PHRASES.length) {
+      var dayNum = Math.floor(Date.now() / 86400000);
+      var ph = window.MV_PHRASES[dayNum % window.MV_PHRASES.length];
+      var pdiv = document.createElement("div");
+      pdiv.innerHTML = '<button type="button" class="phrase-card" id="phrase-card">' +
+        '<span class="festival-emoji">💬</span><span><strong>Phrase of the day · ' +
+        '<span class="te">' + esc(ph[0]) + "</span></strong><br>" +
+        '<span style="color:var(--muted)">' + esc(ph[1]) + " — " + esc(ph[2]) +
+        " · tap to hear 🔊</span></span></button>";
+      festWrap.parentNode.insertBefore(pdiv, festWrap.nextSibling);
+      pdiv.querySelector("#phrase-card").addEventListener("click", function () {
+        try {
+          var u = new SpeechSynthesisUtterance(ph[0]);
+          u.lang = "te-IN"; u.rate = 0.85;
+          var v = speechSynthesis.getVoices().filter(function (x) {
+            return x.lang && x.lang.toLowerCase().indexOf("te") === 0;
+          })[0];
+          if (v) u.voice = v;
+          speechSynthesis.cancel(); speechSynthesis.speak(u);
+        } catch (e) {}
+      });
+    }
     var feat = $("#featured-row");
     if (feat) {
       var picks = [];
@@ -754,7 +777,19 @@
     function showQuestion() {
       answered = false;
       if (qi >= questions.length) {
-        quizBox.innerHTML = '<div class="quiz-meta">Quiz complete</div>' +
+        var streak = 1, best = 1;
+        try {
+          var todayStr = new Date().toDateString();
+          var yest = new Date(Date.now() - 86400000).toDateString();
+          var rec = JSON.parse(localStorage.getItem("mv-quiz") || "{}");
+          if (rec.last === todayStr) { streak = rec.streak || 1; }
+          else if (rec.last === yest) { streak = (rec.streak || 0) + 1; }
+          best = Math.max(rec.best || 0, streak);
+          localStorage.setItem("mv-quiz", JSON.stringify(
+            { last: todayStr, streak: streak, best: best, plays: (rec.plays || 0) + 1 }));
+        } catch (e) {}
+        quizBox.innerHTML = '<div class="quiz-meta">Quiz complete · 🔥 ' + streak +
+          "-day streak (best " + best + ")</div>" +
           '<div class="quiz-q">You scored ' + score + " / " + questions.length + "</div>" +
           '<p style="color:var(--muted);margin-bottom:16px">' +
           (score >= 7 ? "Superb! You know your history and cinema." :
@@ -795,7 +830,16 @@
         });
       });
     }
-    if (quizBox) showQuestion();
+    if (quizBox) {
+      try {
+        var qrec = JSON.parse(localStorage.getItem("mv-quiz") || "{}");
+        if (qrec.streak) {
+          var qb = $("#quiz-tool h3");
+          if (qb) qb.innerHTML += ' <span class="badge">🔥 ' + qrec.streak + "-day streak</span>";
+        }
+      } catch (e) {}
+      showQuestion();
+    }
   }
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
