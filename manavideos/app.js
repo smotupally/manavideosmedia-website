@@ -1525,6 +1525,82 @@
     if($("#spice-grid")){spiceRender("");
       $("#spice-search").addEventListener("input",function(){spiceRender(this.value);});}
 
+
+    /* ---- tambola ---- */
+    var tamPool=[],tamCalled=[];
+    var tamReset=function(){
+      tamPool=Array.from({length:90},function(_,i){return i+1;});
+      tamCalled=[];
+      var b=$("#tam-board");if(!b)return;
+      b.innerHTML=Array.from({length:90},function(_,i){
+        return '<button type="button" disabled>'+(i+1)+'</button>';}).join("");
+      $("#tam-num").textContent="🎲";$("#tam-status").textContent="Ready?";
+      $("#tam-count").textContent="90 numbers to go";
+    };
+    if($("#tam-call")){tamReset();
+      $("#tam-reset").addEventListener("click",tamReset);
+      $("#tam-call").addEventListener("click",function(){
+        if(!tamPool.length){$("#tam-status").textContent="🏁 Game over — all 90 called!";return;}
+        var idx=Math.floor(Math.random()*tamPool.length);
+        var n=tamPool.splice(idx,1)[0];tamCalled.push(n);
+        $("#tam-num").textContent=n;
+        $("#tam-status").textContent="Number "+n+"!";
+        $("#tam-count").textContent=tamPool.length+" numbers to go · called: "+tamCalled.slice(-8).join(", ");
+        var cell=$("#tam-board").children[n-1];
+        if(cell){cell.classList.add("found");cell.style.background="var(--gold)";cell.style.color="#1a1206";}
+      });}
+
+    /* ---- india usa time converter ---- */
+    var tcRun=function(){
+      var from=$("#tc-from"),out=$("#tc-result");if(!from||!out)return;
+      var h=Number($("#tc-hour").value||12)%12;
+      if($("#tc-ampm").value==="PM")h+=12;
+      var min=Number($("#tc-min").value||0);
+      var zones=[["India (IST)","Asia/Kolkata"],["Houston / Dallas / Chicago","America/Chicago"],
+        ["New York / Atlanta","America/New_York"],["California","America/Los_Angeles"]];
+      var now=new Date();
+      var base=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),h,min));
+      var fmt=function(tz){return new Intl.DateTimeFormat("en-US",
+        {hour:"numeric",minute:"2-digit",hour12:true,timeZone:tz,weekday:"short"}).format(base);};
+      var fromFmt=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
+        timeZone:from.value,weekday:"short"}).format(base);
+      var diff=(base-new Date(base.toLocaleString("en-US",{timeZone:from.value})));
+      var target=new Date(base.getTime()+diff);
+      out.innerHTML=zones.map(function(z){
+        var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
+          timeZone:z[1],weekday:"short"}).format(target);
+        var sel=z[1]===from.value;
+        return '<div class="phrase-card" style="cursor:default;'+(sel?"border-color:var(--gold)":"")+
+          '"><span style="font-size:1.5rem">'+(sel?"📍":"🕐")+'</span><span><strong>'+z[0]+
+          "</strong><br><span style=\"color:var(--muted)\">"+t+"</span></span></div>";
+      }).join("");
+    };
+    if($("#tc-from")){
+      $("#tc-hour").innerHTML=Array.from({length:12},function(_,i){
+        return '<option value="'+(i+1)+'">'+(i+1)+"</option>";}).join("");
+      $("#tc-min").innerHTML=[0,15,30,45].map(function(m){
+        return '<option value="'+m+'">'+String(m).padStart(2,"0")+"</option>";}).join("");
+      $("#tc-hour").value=7;$("#tc-ampm").value="PM";
+      ["#tc-from","#tc-hour","#tc-min","#tc-ampm"].forEach(function(id){
+        $(id).addEventListener("change",tcRun);});
+      tcRun();}
+
+    /* ---- telugu typing pad ---- */
+    var typeRun=function(){
+      var inp=$("#type-input"),out=$("#type-output");if(!inp||!out)return;
+      out.textContent=inp.value.trim()?inp.value.trim().split(/\s+/).map(toTelugu).join(" "):"నమస్తే";
+    };
+    if($("#type-input")){
+      $("#type-input").addEventListener("input",typeRun);
+      $("#type-copy").addEventListener("click",function(){
+        var t=$("#type-output").textContent;
+        if(navigator.clipboard)navigator.clipboard.writeText(t);
+        this.textContent="Copied ✓";var b=this;
+        setTimeout(function(){b.textContent="Copy Telugu";},1600);});
+      $("#type-wa").addEventListener("click",function(){
+        window.open("https://wa.me/?text="+encodeURIComponent($("#type-output").textContent),
+          "_blank","noopener");});}
+
     /* ---- proverbs ---- */
     var MV_PROVERBS = [["అల్పుడెప్పుడు పలుకు నాడంబరముగాను", "A shallow person always speaks pompously"], ["ఆదిలోనే హంసపాదు", "A flaw right at the beginning"], ["ఇంటి గుట్టు లంకకు చేటు", "Family secrets leaking out bring ruin"], ["ఉన్నది ఉన్నట్టు చెప్పితే ఊరంతా కోపం", "Speak the plain truth and the whole village gets angry"], ["ఎక్కడికెళ్లినా కుక్క తోక వంకరే", "A dog's tail stays crooked wherever it goes — nature doesn't change"], ["ఏనుగు ఎక్కిన వాడికి పల్లకీ ఎందుకు", "Why a palanquin for one who rides an elephant"], ["కాకి పిల్ల కాకికి ముద్దు", "A crow's chick is dear to the crow — every child is dear to its mother"], ["కాలం కలిసి వస్తే కర్రే పామవుతుంది", "When time favours you, even a stick becomes a snake (works in your favour)"], ["కుండ పగిలితే కుండే, మనసు పగిలితే మనసే", "A broken pot is just a pot; a broken heart is still a heart"], ["కొండను తవ్వి ఎలుకను పట్టినట్టు", "Digging a mountain to catch a mouse — huge effort, tiny result"], ["గోడ మీద పిల్లి వాటం", "Like a cat on a wall — sitting on the fence"], ["చేతిలో వెన్న ఉండగా నేతికోసం వెదకడం", "Searching for ghee while holding butter in hand"], ["జరిగినదానికి చింతించకు, జరగబోయేదానికి భయపడకు", "Don't grieve the past, don't fear the future"], ["తల్లి దీవెన తలదాచుకొనును", "A mother's blessing protects you"], ["దూరపు కొండలు నునుపు", "Distant hills look smooth — things look better from afar"], ["నిదానమే ప్రధానం", "Patience and steadiness are paramount"], ["పనిలో పని, పాటలో పాట", "Work while working, sing while singing — blend duty with joy"], ["పెద్దల మాట చద్దిమూట", "Elders' words are like packed food for the journey"], ["బుద్ధి గడ్డి తినడానికి పోతే, అదృష్టం అడ్డుపడుతుంది", "When wisdom goes grazing, luck blocks the way"], ["మనసుంటే మార్గముంటుంది", "Where there's a will, there's a way"], ["ముందు నుయ్యి, వెనుక గొయ్యి", "Well in front, pit behind — between a rock and a hard place"], ["రామాయణం విని రాముడికి సీత ఏమవుతుందని అడిగినట్టు", "Asking who Sita is to Rama after hearing the Ramayana"], ["వినదగునెవ్వరు చెప్పిన, వినినంతనె వేగపడక", "Listen to whoever speaks, but don't rush to act on hearing"], ["శ్రమే జయం", "Hard work is victory"], ["సమయానికి లేని సాయం, ఎందుకూ పనికిరాదు", "Help that doesn't come in time is useless"]];
     var pvIdx = Math.floor(Date.now() / 86400000) % MV_PROVERBS.length;
@@ -1760,4 +1836,98 @@
       }).catch(function () {});
     });
   }
+    /* ---- kids shapes + family ---- */
+    var SHAPES=[["వృత్తం", "Circle"], ["చతురస్రం", "Square"], ["త్రిభుజం", "Triangle"], ["దీర్ఘచతురస్రం", "Rectangle"], ["నక్షత్రం", "Star"], ["హృదయం", "Heart"], ["అండాకారం", "Oval"], ["వజ్రం", "Diamond"], ["పంచభుజం", "Pentagon"], ["షడ్భుజం", "Hexagon"], ["అర్ధవృత్తం", "Semicircle"], ["శంకువు", "Cone"]];
+    var SHAPE_ICONS=["⭕","⬛","🔺","▭","⭐","❤️","🥚","🔷","⬠","⬡","🌗","🍦"];
+    var FAMILY=[["అమ్మ", "Amma — mother"], ["నాన్న", "Nanna — father"], ["అన్నయ్య", "Annayya — elder brother"], ["అక్క", "Akka — elder sister"], ["తమ్ముడు", "Tammudu — younger brother"], ["చెల్లి", "Chelli — younger sister"], ["తాతయ్య", "Tatayya — grandfather"], ["నానమ్మ", "Nanamma — paternal grandmother"], ["అమ్మమ్మ", "Ammamma — maternal grandmother"], ["బాబాయి", "Babai — paternal uncle"], ["పిన్ని", "Pinni — paternal aunt"], ["మామయ్య", "Mamayya — maternal uncle"], ["అత్తయ్య", "Attayya — paternal aunt (father's sister)"], ["కొడుకు", "Koduku — son"], ["కూతురు", "Kooturu — daughter"], ["భర్త", "Bharta — husband"], ["భార్య", "Bharya — wife"], ["మనవడు", "Manavadu — grandson"], ["మనవరాలు", "Manavaralu — granddaughter"], ["స్నేహితుడు", "Snehitudu — friend"]];
+    var playFam=function(key){
+      var src=window.MV_FAMILY_AUDIO&&window.MV_FAMILY_AUDIO[key];
+      if(!src)return;
+      if(window.__famAudio)window.__famAudio.pause();
+      window.__famAudio=new Audio(src);
+      window.__famAudio.play().catch(function(){});
+    };
+    var sg=$("#shapes-grid");
+    if(sg){sg.innerHTML=SHAPES.map(function(s,i){
+      return '<button type="button" class="alpha-card" data-key="s'+i+'"><span style="font-size:2rem">'+
+        SHAPE_ICONS[i]+'</span><strong>'+s[0]+'</strong><small>'+s[1]+' 🔊</small></button>';}).join("");
+      sg.querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click",function(){playFam(b.getAttribute("data-key"));});});}
+    var fg=$("#family-grid");
+    if(fg){fg.innerHTML=FAMILY.map(function(f,i){
+      return '<button type="button" class="alpha-card" data-key="f'+i+'"><strong style="font-size:1.25rem">'+
+        f[0]+'</strong><small>'+f[1]+' 🔊</small></button>';}).join("");
+      fg.querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click",function(){playFam(b.getAttribute("data-key"));});});}
+
+    /* ---- multiplication tables ---- */
+    var tableRun=function(){
+      var sel=$("#table-num"),out=$("#table-out");if(!sel||!out)return;
+      var n=Number(sel.value),lines=[];
+      for(var i=1;i<=10;i++)lines.push(n+" × "+i+" = <strong>"+(n*i)+"</strong>");
+      out.innerHTML='<span style="font-size:1.15rem;line-height:1.9">'+lines.join("<br>")+"</span>";
+    };
+    if($("#table-num")){
+      $("#table-num").innerHTML=Array.from({length:19},function(_,i){
+        return '<option value="'+(i+2)+'">Table of '+(i+2)+"</option>";}).join("");
+      $("#table-num").value=7;tableRun();
+      $("#table-num").addEventListener("change",tableRun);
+      $("#table-quiz").addEventListener("click",function(){
+        var n=Number($("#table-num").value),m=2+Math.floor(Math.random()*9);
+        var box=$("#table-quiz-box");
+        box.innerHTML='<div class="field"><label>What is '+n+" × "+m+'?</label>'+
+          '<input type="text" inputmode="numeric" id="tq-input" placeholder="Your answer"></div>'+
+          '<div class="btn-row"><button class="btn gold" id="tq-check" type="button">Check</button></div>'+
+          '<p class="desc" id="tq-result" style="margin-top:10px"></p>';
+        $("#tq-check").addEventListener("click",function(){
+          var v=Number($("#tq-input").value);
+          $("#tq-result").textContent=v===n*m?"🎉 Correct! "+n+" × "+m+" = "+(n*m):
+            "Try again — hint: "+n+" × "+(m-1)+" = "+(n*(m-1))+", add "+n+" more.";
+        });});}
+
+    /* ---- rashi compatibility ---- */
+    var RASHI_DATA=[
+      ["Mesham మేషం","Fire","Deva","Mars"],["Vrishabham వృషభం","Earth","Manushya","Venus"],
+      ["Mithunam మిథునం","Air","Manushya","Mercury"],["Karkatakam కర్కాటకం","Water","Deva","Moon"],
+      ["Simham సింహం","Fire","Rakshasa","Sun"],["Kanya కన్య","Earth","Manushya","Mercury"],
+      ["Tula తుల","Air","Rakshasa","Venus"],["Vrishchikam వృశ్చికం","Water","Rakshasa","Mars"],
+      ["Dhanussu ధనుస్సు","Fire","Manushya","Jupiter"],["Makaram మకరం","Earth","Rakshasa","Saturn"],
+      ["Kumbham కుంభం","Air","Manushya","Saturn"],["Meenam మీనం","Water","Deva","Jupiter"]];
+    var FRIENDLY={Mars:["Sun","Moon","Jupiter"],Venus:["Mercury","Saturn"],Mercury:["Sun","Venus"],
+      Moon:["Sun","Mercury"],Sun:["Moon","Mars","Jupiter"],Jupiter:["Sun","Moon","Mars"],Saturn:["Mercury","Venus"]};
+    var compatRun=function(){
+      var a=$("#compat-a"),b=$("#compat-b"),out=$("#compat-result");
+      if(!a||!b||!out||a.value===""||b.value==="")return;
+      var A=RASHI_DATA[Number(a.value)],B=RASHI_DATA[Number(b.value)];
+      var score=0,good=[],watch=[];
+      if(A[1]===B[1]){score+=3;good.push("Same element ("+A[1]+") — natural understanding");}
+      else if((A[1]==="Fire"&&B[1]==="Air")||(A[1]==="Air"&&B[1]==="Fire")||
+              (A[1]==="Earth"&&B[1]==="Water")||(A[1]==="Water"&&B[1]==="Earth")){
+        score+=3;good.push(A[1]+" + "+B[1]+" elements support each other");}
+      else{score+=1;watch.push(A[1]+" + "+B[1]+" elements need adjustment");}
+      if(A[2]===B[2]){score+=3;good.push("Same gana ("+A[2]+") — similar temperament");}
+      else if(A[2]==="Rakshasa"||B[2]==="Rakshasa"){score+=1;
+        watch.push("Different gana ("+A[2]+" + "+B[2]+") — patience needed");}
+      else{score+=2;good.push("Compatible gana ("+A[2]+" + "+B[2]+")");}
+      if(A[3]===B[3]){score+=3;good.push("Same planetary lord ("+A[3]+")");}
+      else if((FRIENDLY[A[3]]||[]).includes(B[3])&&(FRIENDLY[B[3]]||[]).includes(A[3])){
+        score+=3;good.push("Friendly lords ("+A[3]+" + "+B[3]+")");}
+      else if((FRIENDLY[A[3]]||[]).includes(B[3])||(FRIENDLY[B[3]]||[]).includes(A[3])){
+        score+=2;good.push("Mostly friendly lords ("+A[3]+" + "+B[3]+")");}
+      else{score+=1;watch.push("Lords "+A[3]+" + "+B[3]+" are not natural friends");}
+      var verdict=score>=8?"💛 Excellent match":score>=6?"💚 Good match":score>=4?"💙 Workable with effort":"🧡 Challenging — understanding is key";
+      out.innerHTML='<div class="phrase-card" style="cursor:default;display:block">'+
+        '<strong style="font-size:1.25rem">'+verdict+" · "+score+"/9</strong>"+
+        (good.length?'<p style="margin:10px 0 4px"><strong>Why it works:</strong><br>✅ '+good.join("<br>✅ ")+"</p>":"")+
+        (watch.length?'<p style="margin:10px 0 4px"><strong>Watch out for:</strong><br>⚠️ '+watch.join("<br>⚠️ ")+"</p>":"")+
+        '<p class="desc" style="margin-top:10px">Basic rashi-level check only — full Kundali Milan needs both birth nakshatras.</p></div>';
+    };
+    if($("#compat-a")){
+      var opts=RASHI_DATA.map(function(r,i){return '<option value="'+i+'">'+r[0]+"</option>";}).join("");
+      $("#compat-a").innerHTML='<option value="">Your rashi</option>'+opts;
+      $("#compat-b").innerHTML='<option value="">Partner rashi</option>'+opts;
+      $("#compat-a").addEventListener("change",compatRun);
+      $("#compat-b").addEventListener("change",compatRun);}
+
+
 })();

@@ -31,3 +31,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /feed.xml
   Cache-Control: public, max-age=3600
+
+/family-audio.js
+  Cache-Control: public, max-age=31536000, immutable

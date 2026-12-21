@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221zs"></head>
+<link rel="stylesheet" href="styles.css?v=20261221zu"></head>
 <body data-page="kids">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="header-in">
@@ -42,6 +42,9 @@
 <a href="#numbers"><span>౧</span><strong>Numbers</strong><small>1–10 in Telugu</small></a>
 <a href="#guninthalu"><span>కా</span><strong>Guninthalu</strong><small>Letter combinations</small></a>
 <a href="#worksheet"><span>🖨️</span><strong>Worksheets</strong><small>Print & trace</small></a>
+<a href="#shapes"><span>🔺</span><strong>Shapes</strong><small>Tap to hear</small></a>
+<a href="#family"><span>👨‍👩‍👧</span><strong>Family</strong><small>Relations</small></a>
+<a href="#tables"><span>✖️</span><strong>Tables</strong><small>2–20 practice</small></a>
 <a href="/watch?channel=kathalu"><span>▶️</span><strong>Kathalu Videos</strong><small>Stories to watch</small></a>
 </nav>
 <section class="block" id="vowels"><div class="sec-head"><h2>Vowels</h2><span class="te">అచ్చులు</span></div>
@@ -66,7 +69,19 @@
 <p>All the rhyme and story reels, playing right here on the site.</p><div class="go">Watch now →</div></a>
 <a class="teaser" href="/play"><h3>Make a Name Card</h3>
 <p>Your child's name in beautiful Telugu style — download and share.</p><div class="go">Create →</div></a>
-</div></section></main>
+</div></section>
+<section class="block" id="shapes"><div class="sec-head"><h2>Shapes</h2><span class="te">ఆకారాలు</span></div>
+<p class="prose" style="margin-bottom:16px">Tap any shape to hear it in Telugu. 🔊</p>
+<div class="alpha-grid" id="shapes-grid"></div></section>
+<section class="block" id="family"><div class="sec-head"><h2>Family Relations</h2><span class="te">కుటుంబ బంధాలు</span></div>
+<p class="prose" style="margin-bottom:16px">What we call our family in Telugu — tap to hear. 🔊</p>
+<div class="alpha-grid" id="family-grid"></div></section>
+<section class="block" id="tables"><div class="sec-head"><h2>Multiplication Tables</h2><span class="te">ఎక్కాలు</span></div>
+<div class="field"><label for="table-num">Table of</label><select id="table-num"></select></div>
+<div id="table-out" class="phrase-card" style="cursor:default;display:block"></div>
+<div class="btn-row"><button class="btn gold" id="table-quiz" type="button">Practice quiz</button></div>
+<div id="table-quiz-box" style="margin-top:14px"></div></section>
+</main>
 <footer class="site"><div class="wrap"><div class="cols">
 <div><h4>MANA VIDEOS</h4><ul>
 <li><a href="/watch">Watch</a></li><li><a href="/kids">Kids Zone</a></li>
@@ -83,7 +98,8 @@
 <p class="fine">© Mana Videos · Watch · Learn · Play · <span class="te">నిజాయితీగా, ప్రతిరోజూ ఎదుగుదాం.</span></p>
 </div></footer>
 <nav class="bottom" aria-label="Mobile"><a href="/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a><a href="/watch" data-nav="watch"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>Watch</a><a href="/kids" data-nav="kids"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.6-1.4 2.4H9c0-.8-.5-1.5-1.4-2.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 19h6v1.5a2.5 2.5 0 0 1-6 0z"/></svg>Kids</a><a href="/learn" data-nav="learn"><svg viewBox="0 0 24 24"><path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 15h13v-2H7a1 1 0 0 0 0 2z"/></svg>Learn</a><a href="/play" data-nav="play"><svg viewBox="0 0 24 24"><path d="M21.6 16.2 12 3 2.4 16.2a2.4 2.4 0 0 0 2 3.8h15.2a2.4 2.4 0 0 0 2-3.8zM12 17.5a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg>Play</a></nav>
-<script src="data.js?v=20261221zs"></script><script src="kids-audio.js?v=20261221zs"></script>
-<script src="app.js?v=20261221zs"></script>
-<script src="sd.js?v=20261221zs"></script>
+<script src="data.js?v=20261221zu"></script><script src="kids-audio.js?v=20261221zu"></script>
+<script src="family-audio.js?v=20261221zu"></script>
+<script src="app.js?v=20261221zu"></script>
+<script src="sd.js?v=20261221zu"></script>
 </body></html>
