@@ -889,7 +889,9 @@
   /* ================= PLAY ================= */
   if (page === "play") {
     /* ---- greeting maker ---- */
-    var gCanvas = $("#greeting-canvas"), gName = $("#greeting-name"), gDesign = $("#greeting-design"), gStyle = $("#greeting-style");
+    var gCanvas = $("#greeting-canvas"), gName = $("#greeting-name"), gDesign = $("#greeting-design"), gStyle = $("#greeting-style"), gFont = $("#greeting-font"),
+      gMsg = $("#greeting-message"), gPhoto = $("#greeting-photo");
+    var gPhotoImg = null;
     function drawGreeting() {
       var ctx = gCanvas.getContext("2d"), W = gCanvas.width, H = gCanvas.height;
       var designs = {
@@ -940,19 +942,34 @@
       ctx.fillStyle = d.accent;
       ctx.font = "700 44px system-ui, sans-serif";
       ctx.fillText("MANA VIDEOS", W / 2, 150);
-      if (d.motif) {
+      if (gPhotoImg) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(W / 2, 275, 105, 0, 7); ctx.clip();
+        var s = Math.max(210 / gPhotoImg.width, 210 / gPhotoImg.height);
+        ctx.drawImage(gPhotoImg, W / 2 - gPhotoImg.width * s / 2, 275 - gPhotoImg.height * s / 2,
+          gPhotoImg.width * s, gPhotoImg.height * s);
+        ctx.restore();
+        ctx.strokeStyle = d.accent; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(W / 2, 275, 105, 0, 7); ctx.stroke();
+      } else if (d.motif) {
         ctx.font = "150px system-ui, sans-serif";
         ctx.fillText(d.motif, W / 2, 330);
       }
       ctx.fillStyle = ink;
-      ctx.font = "900 104px system-ui, sans-serif";
+      var fonts = {
+        modern: "900 104px system-ui, sans-serif",
+        serif: "700 100px Georgia, 'Times New Roman', serif",
+        rounded: "800 100px 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif",
+        elegant: "300 108px 'Avenir Next', system-ui, sans-serif"
+      };
+      ctx.font = fonts[gFont ? gFont.value : "modern"] || fonts.modern;
       wrapText(ctx, d.title, W / 2, 480, W - 180, 118);
       ctx.fillStyle = d.accent;
       ctx.font = "700 62px 'Noto Sans Telugu', system-ui, sans-serif";
       wrapText(ctx, d.te, W / 2, 700, W - 180, 82);
       ctx.fillStyle = light ? "rgba(59,47,16,.85)" : "rgba(255,255,255,.88)";
       ctx.font = "400 42px system-ui, sans-serif";
-      wrapText(ctx, d.sub, W / 2, 880, W - 220, 56);
+      wrapText(ctx, (gMsg && gMsg.value.trim()) || d.sub, W / 2, 880, W - 220, 56);
       var name = (gName.value || "").trim();
       if (name) {
         ctx.fillStyle = ink;
@@ -975,6 +992,31 @@
     gName.addEventListener("input", drawGreeting);
     gDesign.addEventListener("change", drawGreeting);
     if (gStyle) gStyle.addEventListener("change", drawGreeting);
+    if (gFont) gFont.addEventListener("change", drawGreeting);
+    if (gMsg) gMsg.addEventListener("input", drawGreeting);
+    if (gPhoto) gPhoto.addEventListener("change", function () {
+      var f = gPhoto.files && gPhoto.files[0];
+      if (!f) { gPhotoImg = null; drawGreeting(); return; }
+      var img = new Image();
+      img.onload = function () { gPhotoImg = img; drawGreeting(); };
+      img.src = URL.createObjectURL(f);
+    });
+    var waBtn2 = $("#greeting-wa");
+    if (waBtn2) waBtn2.addEventListener("click", function () {
+      var probe = new File(["x"], "probe.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [probe] })) {
+        gCanvas.toBlob(function (blob) {
+          var file = new File([blob], "mana-videos-greeting.png", { type: "image/png" });
+          navigator.share({ files: [file], title: "Mana Videos greeting",
+            text: "Greetings from Mana Videos — manavideos.com/play" }).catch(function () {});
+        }, "image/png");
+      } else {
+        downloadCanvas(gCanvas, "mana-videos-greeting.png");
+        window.open("https://wa.me/?text=" + encodeURIComponent(
+          "Greetings from Mana Videos! I made this card at manavideos.com/play — attaching it here."),
+          "_blank", "noopener");
+      }
+    });
     drawGreeting();
     $("#greeting-download").addEventListener("click", function () { downloadCanvas(gCanvas, "mana-videos-greeting.png"); });
     $("#greeting-share").addEventListener("click", function () {
