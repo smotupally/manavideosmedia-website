@@ -549,6 +549,7 @@
       metaTi.className = "ti te";
       progress.style.width = ((idx + 1) / items.length * 100) + "%";
       count.textContent = (idx + 1) + " / " + items.length;
+      count.setAttribute("aria-label", "Video " + (idx + 1) + " of " + items.length);
       if (it.v) {
         try { localStorage.setItem("mv-last", JSON.stringify({ reel: it.v.reel, channel: it.ch.id })); } catch (e) {}
       }

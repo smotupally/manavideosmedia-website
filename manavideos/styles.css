@@ -429,3 +429,15 @@ button.cal-grid-day.major{background:var(--gold);color:#1a1206}
 .sk-line.short{width:55%}
 @keyframes sk-shimmer{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.skeleton .thumb,.sk-line{animation:none}}
+
+/* accessibility */
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:#1a1206;
+  padding:12px 18px;font-weight:800;z-index:100;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}
+.chip,.btn{min-height:44px}
+.watch-side button{min-width:52px;min-height:52px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;
+    scroll-behavior:auto!important}
+}
