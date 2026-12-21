@@ -74,28 +74,52 @@ window.MV_CHANNELS = [
     handle: "manavideos_music",
     tagline: "Evergreen Telugu songs & quotes",
     color: "#7048b6",
-    videos: [] /* no verified reel ids in records yet — profile card shown */
+    videos: [
+      { reel: "DhOBSwDOzTj", title: "Childhood still swings here 🌳" },
+      { reel: "DhOAu36uXVQ", title: "Hills still echo our songs ⛰️" },
+      { reel: "DhOAWohuxgq", title: "Waves still sing the old days 🌊" },
+      { reel: "DhN_lFvO7Be", title: "Every lamp remembers a song 🪔" },
+      { reel: "DhN-2Y_umdj", title: "Dawn still sings our yesterdays 🌅" },
+      { reel: "DhN-eTPOgY_", title: "Moonlight still hums that tune 🌙" },
+      { reel: "DhDbKt9OT18", title: "Rain remembers every old song 🌧️" },
+      { reel: "DhAwLGqOJcX", title: "Some songs never leave your heart 🎶" }
+    ]
   },
   {
     id: "kitchen", name: "Kitchen", telugu: "వంటిల్లు",
     handle: "manavideos_kitchen",
     tagline: "Traditional cooking, made easy",
     color: "#2b8a3e",
-    videos: []
+    videos: [
+      { reel: "DfVj4CuCYgy", title: "ఫిల్టర్ కాఫీ ☕" },
+      { reel: "DeNqfqhDNfX", title: "మసాలా దోసె 🥞" }
+    ]
   },
   {
     id: "beauty", name: "Beauty", telugu: "అందం",
     handle: "manavideos_beauty",
     tagline: "Simple beauty & care tips",
     color: "#c2255c",
-    videos: []
+    videos: [
+      { reel: "DeNud-PDxUE", title: "చిందరవందర జుట్టా? 🙆‍♀️" },
+      { reel: "DeLCbyDNjTn", title: "కళ్ల కింద నల్లటి వలయాలా? 👀" },
+      { reel: "DeFlXRXDN2T", title: "చలికాల చర్మ సంరక్షణ ❄️" },
+      { reel: "DeDz17WD6kO", title: "జిడ్డు చర్మం కోసం 5 చిట్కాలు ✨" },
+      { reel: "DeAsenDj_yF", title: "ఆరోగ్యమైన జుట్టు కోసం 5 చిట్కాలు ✨" },
+      { reel: "Dd96fV-E80r", title: "మెరిసే చర్మం కోసం 5 సులభమైన చిట్కాలు ✨" }
+    ]
   },
   {
     id: "automotive", name: "Automotive", telugu: "వాహనాలు",
     handle: "manavideos_automotive",
     tagline: "Cars, bikes & road stories",
     color: "#1971c2",
-    videos: []
+    videos: [
+      { reel: "DeNwI7fD34H", title: "దీపావళి 2026 — కొనదగ్గ టాప్ 6 SUVలు! 🏆" },
+      { reel: "DeKqIjVDlVF", title: "దీపావళి 2026 — కార్లపై భారీ ఆఫర్లు! 🪔" },
+      { reel: "Dd-gCTzj5wp", title: "అక్టోబర్ 2026 — 6 కొత్త బైక్‌లు! 🏍️" },
+      { reel: "DdxZGFkgkuU", title: "అక్టోబర్ 2026 — 6 కొత్త కార్లు! 🚗" }
+    ]
   },
   {
     id: "devops", name: "DevOps", telugu: "టెక్ నేర్చుకోండి",
@@ -113,7 +137,9 @@ window.MV_CHANNELS = [
     handle: "manavideos_dj",
     tagline: "Beats, mixes & party energy",
     color: "#a61e4d",
-    videos: []
+    videos: [
+      { reel: "DeARkTFDk1z", title: "🎧 MANA VIDEOS DJ IS HERE! 🔥" }
+    ]
   }
 ];
 
