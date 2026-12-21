@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-20-morning</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/20/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-20-evening</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/20/2026 (Evening)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/gill-172-kohli-107-india-win-odi-series-2-1</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20</news:publication_date>
+      <news:title>Gill 172, Kohli 107 India Win ODI Series 2-1</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-the-us-senate-early-sunday-blocked-the-annual-defen</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20</news:publication_date>
+      <news:title>BREAKING The US Senate early Sunday blocked the annual defense policy bill, the NDAA, in a 56-42 vote, four short of th</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-19-morning</loc>
     <news:news>
       <news:publication>
@@ -10,6 +54,17 @@
       </news:publication>
       <news:publication_date>2026-12-19</news:publication_date>
       <news:title>USA Telugu News Roundup — 12/19/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-19-evening</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/19/2026 (Evening)</news:title>
     </news:news>
   </url>
   <url>
@@ -24,113 +79,14 @@
     </news:news>
   </url>
   <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-18-morning</loc>
+    <loc>https://manavideosmedia.com/articles/planning-to-attend-pravasi-bharatiya-divas-2027-in-kolkata-r</loc>
     <news:news>
       <news:publication>
         <news:name>Mana Videos Media</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-18</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/18/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-18-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/18/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/now-speak-to-claude-in-telugu-by-voice</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18</news:publication_date>
-      <news:title>Now Speak to Claude in Telugu by Voice</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-the-trump-administration-has-cleared-the-way-to-beg</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18</news:publication_date>
-      <news:title>BREAKING The Trump administration has cleared the way to begin deporting more than 4,400 Somali nationals admitted to t</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-luigi-mangione-has-been-sentenced-to-just-over-35-y</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18</news:publication_date>
-      <news:title>BREAKING Luigi Mangione has been sentenced to just over 35 years in federal prison for the killing of UnitedHealthcare</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-17-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/17/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-17-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/17/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/telangana-maryland-to-explore-partnership</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17</news:publication_date>
-      <news:title>Telangana, Maryland to Explore Partnership</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-the-us-house-voted-405-7-on-thursday-to-pass-legisl</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17</news:publication_date>
-      <news:title>BREAKING The US House voted 405-7 on Thursday to pass legislation that would ban Chinese cars in the United States unti</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-the-house-voted-415-5-on-thursday-to-override-presi</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17</news:publication_date>
-      <news:title>BREAKING The House voted 415-5 on Thursday to override President Donald Trump's veto of a bill to force the release of</news:title>
+      <news:publication_date>2026-12-19</news:publication_date>
+      <news:title>Planning to attend Pravasi Bharatiya Divas 2027 in Kolkata? Register by Dec 21, 2026 for the 20 early-bird rebate — reg</news:title>
     </news:news>
   </url>
 </urlset>
