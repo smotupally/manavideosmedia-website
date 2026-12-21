@@ -139,9 +139,14 @@
           festTxt='<span class="util-sep">·</span><span>Next festival: <strong>'+next[1]+
             "</strong> "+(days===0?"today":days===1?"tomorrow":"in "+days+" days")+"</span>";
         }
-        util.innerHTML='<span>🇮🇳 India <strong>'+fmt("Asia/Kolkata")+'</strong></span>'+
-          '<span class="util-sep">·</span><span>🇺🇸 Houston <strong>'+fmt("America/Chicago")+
-          "</strong></span>"+festTxt;
+        var cell=function(label,tz){
+          return '<span class="util-cell"><small>'+label+'</small><strong>'+fmt(tz)+"</strong></span>";};
+        util.innerHTML=cell("🇮🇳 India","Asia/Kolkata")+
+          cell("Texas","America/Chicago")+
+          cell("Eastern","America/New_York")+
+          cell("Pacific","America/Los_Angeles")+
+          (next?'<span class="util-cell util-fest"><small>Next festival</small><strong>'+
+            next[1]+" · "+(days===0?"today":days===1?"tomorrow":"in "+days+" days")+"</strong></span>":"");
       };
       paintUtil();setInterval(paintUtil,30000);
     }
