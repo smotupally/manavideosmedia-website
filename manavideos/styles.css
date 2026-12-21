@@ -418,3 +418,14 @@ button.cal-grid-day.major{background:var(--gold);color:#1a1206}
   box-shadow:0 6px 18px rgba(0,0,0,.45)}
 #back-top.show{opacity:1;pointer-events:auto}
 @media(min-width:769px){#back-top{bottom:24px}}
+
+/* skeleton loading */
+.skeleton{pointer-events:none}
+.skeleton .thumb{background:linear-gradient(100deg,var(--navy2) 40%,var(--navy3) 50%,var(--navy2) 60%);
+  background-size:200% 100%;animation:sk-shimmer 1.3s infinite}
+.sk-line{height:14px;border-radius:7px;margin:6px 0;
+  background:linear-gradient(100deg,var(--navy2) 40%,var(--navy3) 50%,var(--navy2) 60%);
+  background-size:200% 100%;animation:sk-shimmer 1.3s infinite}
+.sk-line.short{width:55%}
+@keyframes sk-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton .thumb,.sk-line{animation:none}}

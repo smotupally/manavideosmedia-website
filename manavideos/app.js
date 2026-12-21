@@ -67,7 +67,7 @@
   /* ================= HOME ================= */
   function videoCard(ch, v) {
     var cover = ch.id === "music"
-      ? '<img class="thumb-img" loading="lazy" alt="" src="https://www.instagram.com/p/' +
+      ? '<img class="thumb-img" loading="lazy" decoding="async" fetchpriority="low" alt="" src="https://www.instagram.com/p/' +
         v.reel + '/media/?size=l" onerror="this.remove()">'
       : "";
     return '<a class="vcard" href="/watch?channel=' + ch.id + "&v=" + v.reel + '">' +
