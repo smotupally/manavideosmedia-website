@@ -890,7 +890,7 @@
   if (page === "play") {
     /* ---- greeting maker ---- */
     var gCanvas = $("#greeting-canvas"), gName = $("#greeting-name"), gDesign = $("#greeting-design"), gStyle = $("#greeting-style"), gFont = $("#greeting-font"),
-      gMsg = $("#greeting-message"), gPhoto = $("#greeting-photo");
+      gMsg = $("#greeting-message"), gPhoto = $("#greeting-photo"), gBorder = $("#greeting-border");
     var gPhotoImg = null;
     function drawGreeting() {
       var ctx = gCanvas.getContext("2d"), W = gCanvas.width, H = gCanvas.height;
@@ -929,8 +929,35 @@
       grad.addColorStop(0, d.bg[1]); grad.addColorStop(1, d.bg[0]);
       ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = d.accent; ctx.lineWidth = style === "rich" ? 12 : 6;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
-      if (style === "rich") { ctx.lineWidth = 3; ctx.strokeRect(58, 58, W - 116, H - 116); }
+      var border = gBorder ? gBorder.value : "line";
+      if (border !== "none") ctx.strokeRect(36, 36, W - 72, H - 72);
+      if (style === "rich" || border === "double") {
+        ctx.lineWidth = 3; ctx.strokeRect(58, 58, W - 116, H - 116);
+      }
+      if (border === "marigold") {
+        for (var bx = 70; bx < W - 40; bx += 54) {
+          [46, H - 46].forEach(function (by, ri) {
+            ctx.fillStyle = (bx / 54 + ri) % 2 ? "#f59e0b" : "#facc15";
+            ctx.beginPath(); ctx.arc(bx, by, 17, 0, 7); ctx.fill();
+            ctx.fillStyle = "#b45309";
+            ctx.beginPath(); ctx.arc(bx, by, 7, 0, 7); ctx.fill();
+          });
+        }
+      }
+      if (border === "leaves") {
+        ctx.font = "44px system-ui, sans-serif"; ctx.textAlign = "center";
+        for (var lx = 80; lx < W - 40; lx += 72) ctx.fillText("🌿", lx, 86);
+      }
+      if (border === "rangoli") {
+        [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(function (c) {
+          for (var r = 34; r > 6; r -= 9) {
+            ctx.strokeStyle = d.accent; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, 7); ctx.stroke();
+          }
+          ctx.fillStyle = d.accent;
+          ctx.beginPath(); ctx.arc(c[0], c[1], 5, 0, 7); ctx.fill();
+        });
+      }
       /* decorative dots */
       ctx.fillStyle = d.accent;
       for (var k = 0; k < 46; k++) {
@@ -993,6 +1020,7 @@
     gDesign.addEventListener("change", drawGreeting);
     if (gStyle) gStyle.addEventListener("change", drawGreeting);
     if (gFont) gFont.addEventListener("change", drawGreeting);
+    if (gBorder) gBorder.addEventListener("change", drawGreeting);
     if (gMsg) gMsg.addEventListener("input", drawGreeting);
     if (gPhoto) gPhoto.addEventListener("change", function () {
       var f = gPhoto.files && gPhoto.files[0];
@@ -1023,6 +1051,44 @@
       shareCanvas(gCanvas, "mana-videos-greeting.png", "Greetings from Mana Videos — manavideos.com");
     });
 
+    /* ---- English -> Telugu transliteration (phonetic, for names) ---- */
+    function toTelugu(input) {
+      if (/[\u0C00-\u0C7F]/.test(input)) return input;
+      var cons = { kh: "ఖ", gh: "ఘ", ch: "చ", jh: "ఝ", th: "థ", dh: "ధ", ph: "ఫ",
+        bh: "భ", sh: "ష", zh: "ళ",
+        k: "క", g: "గ", c: "చ", j: "జ", t: "ట", d: "ద", n: "న", p: "ప", b: "బ",
+        m: "మ", y: "య", r: "ర", l: "ల", v: "వ", w: "వ", s: "స", h: "హ",
+        f: "ఫ", z: "జ", q: "క", x: "క్స" };
+      var vSign = { aa: "ా", ee: "ీ", ii: "ీ", oo: "ూ", uu: "ూ", ai: "ై", au: "ౌ",
+        a: "", e: "ే", i: "ి", o: "ో", u: "ు" };
+      var vInd = { aa: "ఆ", ee: "ఈ", ii: "ఈ", oo: "ఊ", uu: "ఊ", ai: "ఐ", au: "ఔ",
+        a: "అ", e: "ఏ", i: "ఇ", o: "ఓ", u: "ఉ" };
+      return input.split(/(\s+)/).map(function (word) {
+        if (!word.trim()) return word;
+        var w = word.toLowerCase().replace(/[^a-z]/g, ""), out = "", i = 0;
+        while (i < w.length) {
+          var two = w.substr(i, 2);
+          if (cons[two] || cons[w[i]]) {
+            var c = cons[two] ? two : w[i];
+            i += c.length;
+            var v2 = w.substr(i, 2);
+            if (vSign[v2] !== undefined && v2.length === 2) { out += cons[c] + vSign[v2]; i += 2; }
+            else if (w[i] === "y" && w[i + 1] && !"aeiou".includes(w[i + 1])) {
+              out += cons[c] + "ై"; i += 1;
+            } else if (vSign[w[i]] !== undefined) {
+              var v = w[i];
+              out += cons[c] + (v === "a" && i === w.length - 1 && out ? "ా" : vSign[v]);
+              i += 1;
+            } else out += cons[c] + "్";
+          } else if (vInd[two] || vInd[w[i]]) {
+            var vv = vInd[two] ? two : w[i];
+            out += vInd[vv]; i += vv.length;
+          } else i += 1;
+        }
+        return out;
+      }).join("");
+    }
+
     /* ---- name card ---- */
     var nCanvas = $("#name-canvas"), nName = $("#name-input"), nStyle = $("#name-style");
     function drawName() {
@@ -1039,7 +1105,11 @@
       ctx.strokeStyle = s[2]; ctx.lineWidth = 5; ctx.strokeRect(34, 34, W - 68, H - 68);
       ctx.strokeRect(52, 52, W - 104, H - 104);
       ctx.textAlign = "center";
-      var name = (nName.value || "").trim() || "మీ పేరు";
+      var raw = (nName.value || "").trim();
+      var name = raw ? toTelugu(raw) : "మీ పేరు";
+      var preview = $("#name-preview");
+      if (preview) preview.textContent = raw && name !== raw
+        ? "In Telugu: " + name + "  (type in Telugu to override)" : "";
       ctx.fillStyle = "#ffffff";
       var size = 150;
       ctx.font = "900 " + size + "px 'Noto Sans Telugu', system-ui, sans-serif";
@@ -1048,6 +1118,10 @@
         ctx.font = "900 " + size + "px 'Noto Sans Telugu', system-ui, sans-serif";
       }
       ctx.fillText(name, W / 2, H / 2 + size * 0.36);
+      if (raw && name !== raw) {
+        ctx.fillStyle = s[2]; ctx.font = "600 46px system-ui, sans-serif";
+        ctx.fillText(raw, W / 2, H / 2 + size * 0.36 + 84);
+      }
       ctx.fillStyle = s[2]; ctx.font = "700 40px system-ui, sans-serif";
       ctx.fillText("M A N A   V I D E O S", W / 2, H - 110);
       ctx.font = "400 34px system-ui, sans-serif";
