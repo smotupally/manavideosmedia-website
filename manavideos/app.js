@@ -139,7 +139,23 @@
         '<span style="color:var(--muted)">' + esc(ph[1]) + " — " + esc(ph[2]) +
         " · tap to hear 🔊</span></span></button>";
       festWrap.parentNode.insertBefore(pdiv, festWrap.nextSibling);
+      var phraseIdx = dayNum % window.MV_PHRASES.length;
       pdiv.querySelector("#phrase-card").addEventListener("click", function () {
+        var playPhrase = function () {
+          var src = window.MV_PHRASE_AUDIO && window.MV_PHRASE_AUDIO[phraseIdx];
+          if (!src) return false;
+          if (window.__phAudio) window.__phAudio.pause();
+          window.__phAudio = new Audio(src);
+          window.__phAudio.play().catch(function () {});
+          return true;
+        };
+        if (playPhrase()) return;
+        var sc = document.createElement("script");
+        sc.src = "phrase-audio.js?v=20261221zn";
+        sc.onload = function () { if (!playPhrase()) fallbackPhrase(); };
+        sc.onerror = fallbackPhrase;
+        document.body.appendChild(sc);
+        function fallbackPhrase() {
         try {
           var u = new SpeechSynthesisUtterance(ph[0]);
           u.lang = "te-IN"; u.rate = 0.85;
@@ -149,6 +165,7 @@
           if (v) u.voice = v;
           speechSynthesis.cancel(); speechSynthesis.speak(u);
         } catch (e) {}
+        }
       });
     }
     function favList() {
@@ -309,8 +326,8 @@
         '<button class="btn ghost" id="cal-wa" type="button">Share on WhatsApp</button>' +
         '<button class="btn ghost" id="cal-copy" type="button">Copy as text</button></div>' +
         '<div class="btn-row" style="margin:0 0 14px">' +
-        '<button class="btn small gold" id="cal-view-list" type="button">List view</button>' +
-        '<button class="btn small ghost" id="cal-view-grid" type="button">Month grid</button>' +
+        '<button class="btn small ghost" id="cal-view-list" type="button">List view</button>' +
+        '<button class="btn small gold" id="cal-view-grid" type="button">Month grid</button>' +
         '<button class="btn small ghost" id="cal-major" type="button" aria-pressed="false">Major festivals only</button></div>' +
         '<div id="cal-grid" style="display:none"></div>' +
         '<div class="field"><label for="cal-search">Search festival</label>' +
@@ -492,6 +509,7 @@
         gridBtn.classList.add("gold"); gridBtn.classList.remove("ghost");
         listBtn.classList.add("ghost"); listBtn.classList.remove("gold");
       });
+      if (gridBtn) gridBtn.click();
       if (listBtn) listBtn.addEventListener("click", function () {
         gridBox.style.display = "none";
         $$(".cal-month", cbox).forEach(function (s) { s.style.display = ""; });
@@ -780,11 +798,19 @@
   }
 
   if (page === "kids") {
-    function speakTelugu(text, card) {
+    function speakTelugu(text, card, key) {
       document.querySelectorAll(".alpha-card.speaking").forEach(function (c) { c.classList.remove("speaking"); });
       if (card) card.classList.add("speaking");
       if (!("speechSynthesis" in window)) {
         setTimeout(function () { if (card) card.classList.remove("speaking"); }, 900);
+        return;
+      }
+      var src = key && window.MV_KIDS_AUDIO && window.MV_KIDS_AUDIO[key];
+      if (src) {
+        if (window.__kidAudio) window.__kidAudio.pause();
+        window.__kidAudio = new Audio(src);
+        window.__kidAudio.onended = function () { if (card) card.classList.remove("speaking"); };
+        window.__kidAudio.play().catch(function () {});
         return;
       }
       speechSynthesis.cancel();
@@ -797,7 +823,7 @@
       speechSynthesis.speak(u);
     }
     if ("speechSynthesis" in window) speechSynthesis.getVoices();
-    function renderLetters(el, list) {
+    function renderLetters(el, list, prefix) {
       if (!el || !list) return;
       el.innerHTML = list.map(function (a, i) {
         return '<button type="button" class="alpha-card" data-i="' + i + '" aria-label="Hear ' + esc(a[1]) + '">' +
@@ -808,24 +834,24 @@
       el.addEventListener("click", function (e) {
         var card = e.target.closest(".alpha-card"); if (!card) return;
         var a = list[+card.getAttribute("data-i")];
-        speakTelugu(a[0] + ". " + a[1], card);
+        speakTelugu(a[0] + ". " + a[1], card, prefix ? prefix + card.getAttribute("data-i") : null);
       });
     }
-    renderLetters($("#alpha-grid"), window.MV_ALPHABET);
-    renderLetters($("#cons-grid"), window.MV_CONSONANTS);
+    renderLetters($("#alpha-grid"), window.MV_ALPHABET, "v");
+    renderLetters($("#cons-grid"), window.MV_CONSONANTS, "c");
     var NUMBERS = [["1","ఒకటి","okati"],["2","రెండు","rendu"],["3","మూడు","moodu"],
       ["4","నాలుగు","naalugu"],["5","ఐదు","aidu"],["6","ఆరు","aaru"],["7","ఏడు","edu"],
       ["8","ఎనిమిది","enimidi"],["9","తొమ్మిది","tommidi"],["10","పది","padi"]];
     var numGrid = $("#num-grid");
     if (numGrid) {
-      numGrid.innerHTML = NUMBERS.map(function (n) {
-        return '<button type="button" class="alpha-card" data-say="' + esc(n[1]) + '">' +
+      numGrid.innerHTML = NUMBERS.map(function (n, ni) {
+        return '<button type="button" class="alpha-card" data-key="n' + ni + '" data-say="' + esc(n[1]) + '">' +
           '<span class="alpha-letter">' + n[0] + '</span><span class="alpha-word te">' + esc(n[1]) +
           '</span><span class="alpha-mean">' + esc(n[2]) + ' 🔊</span></button>';
       }).join("");
       numGrid.addEventListener("click", function (e) {
         var card = e.target.closest(".alpha-card"); if (!card) return;
-        speakTelugu(card.getAttribute("data-say"), card);
+        speakTelugu(card.getAttribute("data-say"), card, card.getAttribute("data-key"));
       });
     }
     var SIGNS = [["","a"],["ా","aa"],["ి","i"],["ీ","ee"],["ు","u"],["ూ","oo"],["ృ","ru"],
@@ -847,7 +873,7 @@
       gunBase.addEventListener("change", renderGun);
       gunGrid.addEventListener("click", function (e) {
         var card = e.target.closest(".alpha-card"); if (!card) return;
-        speakTelugu(card.getAttribute("data-say"), card);
+        speakTelugu(card.getAttribute("data-say"), card, card.getAttribute("data-key"));
       });
       renderGun();
     }
