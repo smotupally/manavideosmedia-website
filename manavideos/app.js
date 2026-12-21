@@ -1313,6 +1313,13 @@
         if (twRes) twRes.textContent = "";
       });
       $("#twister-hear").addEventListener("click", function () {
+        var src = window.MV_TWISTER_AUDIO && window.MV_TWISTER_AUDIO[twIdx];
+        if (src) {
+          if (window.__twAudio) window.__twAudio.pause();
+          window.__twAudio = new Audio(src);
+          window.__twAudio.play().catch(function () {});
+          return;
+        }
         if (!("speechSynthesis" in window)) return;
         speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(MV_TWISTERS[twIdx][0]);
