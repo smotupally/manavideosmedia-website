@@ -27,6 +27,7 @@ window.MV_CHANNELS = [
     tagline: "Telugu rhymes & stories for kids",
     color: "#e8590c",
     videos: [
+      { reel: "DhAsukmv_Xg", title: "అట్లతద్దోయ్ ఆరట్లోయ్" },
       { reel: "Dg-HImEutal", title: "చెట్టు మీద కాకమ్మ" },
       { reel: "Dg7iWZyM_zY", title: "తప్పట్లోయ్ తాళాలోయ్" },
       { reel: "Dg49j5cvWz5", title: "బావ బావ పన్నీరు" },
@@ -41,12 +42,18 @@ window.MV_CHANNELS = [
     tagline: "Great stories from our past",
     color: "#b8860b",
     videos: [
-      { reel: "DeFCzGSRM72", title: "రాణి రుద్రమదేవి — The Warrior Queen" },
-      { reel: "DeNoivEN3A-", title: "1857: తొలి స్వాతంత్ర్య సంగ్రామం" },
-      { reel: "Dekx9_MN7pJ", title: "తంజావూరు బృహదీశ్వర ఆలయం" },
-      { reel: "DeCLpi-RQa2", title: "సింధు నాగరికత ఎందుకు అంతరించింది?" },
-      { reel: "Dd-gk1QN1Ih", title: "కోహినూర్ వజ్రం ప్రయాణం" },
-      { reel: "DdxOVerRceQ", title: "Who Ruled India" }
+      { reel: "DhO-5mgO0lu", title: "బాజీరావు — ఓడిపోని పేష్వా" },
+      { reel: "DhHQdZnTXg9", title: "రాణి దుర్గావతి — అక్బర్‌ను ఎదిరించిన గోండ్ రాణి" },
+      { reel: "DhCMjoUOXEz", title: "అహల్యాబాయి హోల్కర్ — కాశీని పునర్నిర్మించిన రాణి" },
+      { reel: "Dg89DDYBdaN", title: "రాణి అబ్బక్క — పోర్చుగీసువారిని ఎదిరించిన రాణి" },
+      { reel: "Dg5Rgf-PSy1", title: "సముద్రగుప్తుడు — భారతదేశపు నెపోలియన్" },
+      { reel: "DgxjREVTyS6", title: "మాయా నాగరికత అదృశ్యం — ఒక నాగరికత ఎలా మాయమైంది?" },
+      { reel: "Dgq732fMuCO", title: "టెర్రకోటా సైన్యం — మట్టి సైనికుల రహస్యం" },
+      { reel: "DgjXFI_Pdu3", title: "అలెగ్జాండ్రియా గ్రంథాలయం — కాలిపోయిన జ్ఞాన భాండాగారం" },
+      { reel: "DgeDgKNzfPK", title: "సింధు లిపి రహస్యం — ఇంకా చదవలేని 4000 ఏళ్ల లిపి" },
+      { reel: "DgMNPKHTatV", title: "కిట్టూరు రాణి చెన్నమ్మ — బ్రిటిష్ వారిని ఓడించిన తొలి రాణి" },
+      { reel: "DgK8E5NPt28", title: "నిజాం — ప్రపంచంలోనే ధనవంతుడైన హైదరాబాద్ రాజు" },
+      { reel: "Df_OwzCDz6q", title: "కోణార్క్ సూర్య దేవాలయం — రథంలా కట్టిన ఆలయం" }
     ]
   },
   {
@@ -127,9 +134,18 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
-      { reel: "DeO43MSj7YU", title: "Monitoring in 60 Seconds" },
-      { reel: "DeMUyJ3Dkuv", title: "Helm Charts in 60 Seconds" },
-      { reel: "DeJv41pDlJR", title: "Networking for DevOps" }
+      { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
+      { reel: "DhK9_A1uB-H", title: "Bad deploy broke checkout? Roll back first — in 60 seconds" },
+      { reel: "DhIZQu7uapW", title: "502 Bad Gateway? Nginx is up, your app is not — in 60 seconds" },
+      { reel: "DhF0q-4MNm2", title: "Terraform destroy can delete prod — plan it first, in 60 seconds" },
+      { reel: "DhDPjJYTsWR", title: "Bad commit pushed? Undo it safely — in 60 seconds" },
+      { reel: "DhAq1uvO67o", title: "Containers running but can't talk? Check the network — in 60 seconds" },
+      { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" },
+      { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" },
+      { reel: "Dg48PnDT_r5", title: "Blame fixes nothing. A blameless postmortem fixes the system — in 60 seconds" },
+      { reel: "Dg2XSPhvNjN", title: "\"Connection refused\" does not mean the network is down — fix it in 60 seconds" },
+      { reel: "DgzypXROGFk", title: "One leaked key with admin access — IAM least privilege fixes that, in 60 seconds" },
+      { reel: "DgxN3_xOHWQ", title: "Who changed this line — and why? git log and git blame find the answer, in 60 seconds" }
     ]
   },
   {
