@@ -1632,13 +1632,14 @@
       });}
 
     /* ---- word search ---- */
-    var WS_POOL=["KATHA","MUSIC","HOROSCOPE","KITCHEN","HISTORY","DEVOPS","BEAUTY","TELUGU","MANA","VIDEO","FESTIVAL","CALENDAR","SANKRANTI","UGADI","DEEPAVALI","DASARA","PONGAL","BONALU","BATHUKAMMA","GUNINTHALU","SAMETHALU","KATHALU","JATHAKAM","MUHURTHAM","PANCHANGAM","ANTARCTIC","HYDERABAD","VIJAYAWADA","TIRUPATI","AMARAVATI","GODAVARI","KRISHNA","KAVERI","TUNGABHADRA","CHARMINAR","GOLCONDA","WARANGAL","NELLORE","GUNTUR","KAKINADA","RAJAMAHENDRI"];
+    var WS_POOL=[["PREMA", "ప్రేమ", "Love"], ["SNEHAM", "స్నేహం", "Friendship"], ["KATHA", "కథ", "Story"], ["PAATA", "పాట", "Song"], ["NIRU", "నీరు", "Water"], ["ANNAM", "అన్నం", "Rice / food"], ["ILLU", "ఇల్లు", "House"], ["OORU", "ఊరు", "Village / town"], ["AMMA", "అమ్మ", "Mother"], ["NANNA", "నాన్న", "Father"], ["ANNA", "అన్న", "Elder brother"], ["AKKA", "అక్క", "Elder sister"], ["CHELLI", "చెల్లి", "Younger sister"], ["PILLALU", "పిల్లలు", "Children"], ["PUSTHAKAM", "పుస్తకం", "Book"], ["VIDYA", "విద్య", "Education"], ["GNANAM", "జ్ఞానం", "Knowledge"], ["DHARMAM", "ధర్మం", "Righteousness"], ["KARMAM", "కర్మం", "Action / fate"], ["SATHYAM", "సత్యం", "Truth"], ["SHANTHI", "శాంతి", "Peace"], ["SANTHOSHAM", "సంతోషం", "Happiness"], ["BHAYAM", "భయం", "Fear"], ["KOPAM", "కోపం", "Anger"], ["NAVVU", "నవ్వు", "Smile / laugh"], ["EDUPU", "ఏడుపు", "Crying"], ["AATA", "ఆట", "Game / play"], ["PANI", "పని", "Work"], ["DABBULU", "డబ్బులు", "Money"], ["SAMAYAM", "సమయం", "Time"], ["ROJU", "రోజు", "Day"], ["NELA", "నెల", "Month"], ["SAMVATSARAM", "సంవత్సరం", "Year"], ["UDHAYAM", "ఉదయం", "Morning"], ["SAYANTRAM", "సాయంత్రం", "Evening"], ["RATHRI", "రాత్రి", "Night"], ["VELUGU", "వెలుగు", "Light"], ["CHEEKATI", "చీకటి", "Darkness"], ["SURYA", "సూర్యుడు", "Sun"], ["CHANDRA", "చంద్రుడు", "Moon"], ["NAKSHATRAM", "నక్షత్రం", "Star"], ["AAKASHAM", "ఆకాశం", "Sky"], ["BHUMI", "భూమి", "Earth"], ["SAMUDRAM", "సముద్రం", "Ocean"], ["NADHI", "నది", "River"], ["KONDA", "కొండ", "Hill"], ["CHETTU", "చెట్టు", "Tree"], ["PUVVU", "పువ్వు", "Flower"], ["PANDU", "పండు", "Fruit"], ["KAYAGURALU", "కాయగూరలు", "Vegetables"], ["VANTA", "వంట", "Cooking"], ["RUCHI", "రుచి", "Taste"], ["MADHURAM", "మధురం", "Sweetness"], ["TEEPI", "తీపి", "Sweet"], ["KARAM", "కారం", "Spicy / chilli"], ["UPPU", "ఉప్పు", "Salt"], ["PULUPU", "పులుపు", "Sour"], ["CHEDU", "చేదు", "Bitter"], ["TELANGANA", "తెలంగాణ", "Telangana state"], ["ANDHRA", "ఆంధ్ర", "Andhra Pradesh"], ["KERALA", "కేరళ", "Kerala state"], ["KARNATAKA", "కర్ణాటక", "Karnataka state"], ["TAMILNADU", "తమిళనాడు", "Tamil Nadu"], ["MAHARASHTRA", "మహారాష్ట్ర", "Maharashtra"], ["GUJARAT", "గుజరాత్", "Gujarat state"], ["RAJASTHAN", "రాజస్థాన్", "Rajasthan"], ["PUNJAB", "పంజాబ్", "Punjab state"], ["HARYANA", "హర్యానా", "Haryana state"], ["BIHAR", "బీహార్", "Bihar state"], ["ODISHA", "ఒడిశా", "Odisha state"], ["ASSAM", "అస్సాం", "Assam state"], ["GOA", "గోవా", "Goa state"], ["DELHI", "ఢిల్లీ", "Capital of India"], ["MUMBAI", "ముంబై", "Maharashtra capital"], ["CHENNAI", "చెన్నై", "Tamil Nadu capital"], ["KOLKATA", "కోల్‌కతా", "West Bengal capital"], ["BENGALURU", "బెంగళూరు", "Karnataka capital"], ["HYDERABAD", "హైదరాబాద్", "Telangana capital"], ["AMARAVATI", "అమరావతి", "Andhra capital"], ["VIJAYAWADA", "విజయవాడ", "City on Krishna river"], ["TIRUPATI", "తిరుపతి", "Venkateswara temple town"], ["WARANGAL", "వరంగల్", "Kakatiya capital"], ["GODAVARI", "గోదావరి", "River Godavari"], ["KRISHNA", "కృష్ణ", "River Krishna / Lord Krishna"], ["KAVERI", "కావేరి", "River Kaveri"], ["GANGA", "గంగ", "River Ganga"], ["YAMUNA", "యమున", "River Yamuna"], ["KAKATIYA", "కాకతీయ", "Kakatiya dynasty"], ["VIJAYANAGARA", "విజయనగర", "Vijayanagara empire"], ["MUGHAL", "మొఘల్", "Mughal empire"], ["MARATHA", "మరాఠా", "Maratha empire"], ["CHOLA", "చోళ", "Chola dynasty"], ["PANDYA", "పాండ్య", "Pandya dynasty"], ["SATAVAHANA", "శాతవాహన", "Satavahana dynasty"], ["ASHOKA", "అశోకుడు", "Emperor Ashoka"], ["AKBAR", "అక్బర్", "Mughal emperor"], ["SHIVAJI", "శివాజీ", "Chhatrapati Shivaji"], ["GANDHI", "గాంధీ", "Mahatma Gandhi"], ["NEHRU", "నెహ్రూ", "First PM of India"], ["BOSE", "బోస్", "Subhas Chandra Bose"], ["BHAGAT", "భగత్", "Bhagat Singh"], ["RANI", "రాణి", "Queen; Rani Lakshmibai"], ["JHANSI", "ఝాన్సీ", "Jhansi Rani's kingdom"], ["CHARMINAR", "చార్మినార్", "Hyderabad landmark"], ["GOLCONDA", "గోల్కొండ", "Golconda fort"], ["TAJMAHAL", "తాజ్ మహల్", "Taj Mahal"], ["REDFORT", "ఎర్రకోట", "Red Fort, Delhi"], ["QUTUB", "కుతుబ్", "Qutub Minar"], ["HAMPI", "హంపి", "Vijayanagara capital"], ["LEPAKSHI", "లేపాక్షి", "Lepakshi temple"], ["SRISAILAM", "శ్రీశైలం", "Srisailam temple"], ["BHADRACHALAM", "భద్రాచలం", "Rama temple town"], ["KALAMKARI", "కలంకారి", "Kalamkari art"], ["KUCHIPUDI", "కూచిపూడి", "Telugu classical dance"], ["BURRAKATHA", "బుర్రకథ", "Telugu folk storytelling"], ["OGGU", "ఒగ్గు", "Oggu Katha folk art"], ["BONALU", "బోనాలు", "Telangana festival"], ["BATHUKAMMA", "బతుకమ్మ", "Flower festival"], ["SANKRANTI", "సంక్రాంతి", "Harvest festival"], ["UGADI", "ఉగాది", "Telugu new year"], ["DEEPAVALI", "దీపావళి", "Festival of lights"], ["DASARA", "దసరా", "Victory of good"], ["PONGAL", "పొంగల్", "Harvest festival"], ["HOLI", "హోలీ", "Festival of colours"], ["DIWALI", "దీపావళి", "Festival of lights"]];
     var wsWords=[],wsSel=[],wsFound=[];
     var wsBuild=function(){
       var grid=$("#ws-grid");if(!grid)return;
-      wsWords=WS_POOL.filter(function(w){return w.length<=8;}).sort(function(){return Math.random()-.5;}).slice(0,4);
+      wsWords=WS_POOL.filter(function(w){return w[0].length<=8;}).sort(function(){return Math.random()-.5;}).slice(0,4);
       var rows=8,cols=8,cells=Array(rows*cols).fill("");
-      wsWords.forEach(function(w,i){
+      wsWords.forEach(function(entry,i){
+        var w=entry[0];
         var r=i*2,start=Math.floor(Math.random()*(cols-w.length+1));
         for(var k=0;k<w.length;k++)cells[r*cols+start+k]=w[k];
       });
@@ -1647,9 +1648,9 @@
       wsSel=[];wsFound=[];
       grid.innerHTML=cells.map(function(c,i){
         return '<button type="button" data-i="'+i+'">'+c+'</button>';}).join("");
-      $("#ws-words").innerHTML=wsWords.map(function(w){
-        return '<span class="muh-chip" data-w="'+w+'">'+w+'</span>';}).join("");
-      $("#ws-status").textContent="Find: "+wsWords.join(", ");
+      $("#ws-words").innerHTML=wsWords.map(function(entry){
+        return '<span class="muh-chip" data-w="'+entry[0]+'">'+entry[0]+' · '+entry[1]+' ('+entry[2]+')</span>';}).join("");
+      $("#ws-status").textContent="Find the words — learn Telugu, states & history as you play!";
       grid.querySelectorAll("button").forEach(function(btn){
         btn.addEventListener("click",function(){
           if(btn.classList.contains("found"))return;
@@ -1657,14 +1658,14 @@
           var i=Number(btn.getAttribute("data-i"));
           wsSel=wsSel.includes(i)?wsSel.filter(function(x){return x!==i;}):wsSel.concat(i);
           var spelled=wsSel.map(function(x){return cells[x];}).join("");
-          var hit=wsWords.filter(function(w){return w===spelled&&!wsFound.includes(w);})[0];
+          var hitEntry=wsWords.filter(function(e){return e[0]===spelled&&!wsFound.includes(e[0]);})[0];var hit=hitEntry?hitEntry[0]:null;
           if(hit){wsFound.push(hit);
             wsSel.forEach(function(x){grid.children[x].classList.remove("sel");grid.children[x].classList.add("found");});
             wsSel=[];
             var chip=document.querySelector('[data-w="'+hit+'"]');
             if(chip){chip.style.textDecoration="line-through";chip.style.opacity=".55";}
             $("#ws-status").textContent=wsFound.length===wsWords.length?
-              "🎉 All words found! Great job!":"✅ "+hit+" found! "+(wsWords.length-wsFound.length)+" to go";
+              "🎉 All words found! Great job!":"✅ "+hit+" = "+hitEntry[1]+" ("+hitEntry[2]+") — "+(wsWords.length-wsFound.length)+" to go";
           }else if(spelled.length>=8){wsSel=[];grid.querySelectorAll(".sel").forEach(function(b){b.classList.remove("sel");});}
         });});
     };
