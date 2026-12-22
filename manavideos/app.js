@@ -1636,12 +1636,21 @@
     var wsWords=[],wsSel=[],wsFound=[];
     var wsBuild=function(){
       var grid=$("#ws-grid");if(!grid)return;
-      wsWords=WS_POOL.filter(function(w){return w[0].length<=8;}).sort(function(){return Math.random()-.5;}).slice(0,4);
+      var wsLevel=(document.querySelector("#ws-level")||{}).value||"easy";var wsCount=wsLevel==="hard"?6:4;wsWords=WS_POOL.filter(function(w){return w[0].length<=8;}).sort(function(){return Math.random()-.5;}).slice(0,wsCount);window.__wsStart=Date.now();
       var rows=8,cols=8,cells=Array(rows*cols).fill("");
-      wsWords.forEach(function(entry,i){
-        var w=entry[0];
-        var r=i*2,start=Math.floor(Math.random()*(cols-w.length+1));
-        for(var k=0;k<w.length;k++)cells[r*cols+start+k]=w[k];
+      wsWords.forEach(function(entry){
+        var w=entry[0],placed=false,tries=0;
+        while(!placed&&tries<200){tries++;
+          var dirs=wsLevel==="hard"?[[0,1],[1,0],[1,1]]:[[0,1]];
+          var d=dirs[Math.floor(Math.random()*dirs.length)];
+          var r=Math.floor(Math.random()*(rows-d[0]*(w.length-1)));
+          var c=Math.floor(Math.random()*(cols-d[1]*(w.length-1)));
+          var ok=true;
+          for(var k=0;k<w.length;k++){var cell=cells[(r+d[0]*k)*cols+(c+d[1]*k)];if(cell&&cell!==w[k]){ok=false;break;}}
+          if(!ok)continue;
+          for(var k2=0;k2<w.length;k2++)cells[(r+d[0]*k2)*cols+(c+d[1]*k2)]=w[k2];
+          placed=true;
+        }
       });
       var alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       cells=cells.map(function(c){return c||alpha[Math.floor(Math.random()*26)];});
@@ -1665,7 +1674,7 @@
             var chip=document.querySelector('[data-w="'+hit+'"]');
             if(chip){chip.style.textDecoration="line-through";chip.style.opacity=".55";}
             $("#ws-status").textContent=wsFound.length===wsWords.length?
-              "🎉 All words found! Great job!":"✅ "+hit+" = "+hitEntry[1]+" ("+hitEntry[2]+") — "+(wsWords.length-wsFound.length)+" to go";
+              "🎉 All words found in "+Math.round((Date.now()-window.__wsStart)/1000)+"s! Great job!":"✅ "+hit+" = "+hitEntry[1]+" ("+hitEntry[2]+") — "+(wsWords.length-wsFound.length)+" to go";
           }else if(spelled.length>=8){wsSel=[];grid.querySelectorAll(".sel").forEach(function(b){b.classList.remove("sel");});}
         });});
     };
@@ -2001,7 +2010,7 @@
         if (!q) { meaningResult.innerHTML = ""; return; }
         var hits = MV_NAMES.filter(function (n) {
           return n[0].toLowerCase().indexOf(q) === 0 || n[1].indexOf(meaningInput.value.trim()) === 0;
-        }).slice(0, 6);
+        }).slice(0, 30);
         meaningResult.innerHTML = hits.length ? hits.map(function (n) {
           return '<div class="phrase-card" style="cursor:default"><span style="font-size:1.6rem">✨</span>' +
             '<span><strong>' + esc(n[0]) + ' · ' + esc(n[1]) + '</strong><br>' +
@@ -2442,6 +2451,62 @@
     });
     document.addEventListener("click",function(e){
       if(!panel.hidden&&!e.target.closest("header.site")){panel.hidden=true;openKey=null;}});
+  })();
+
+  /* ---- enhancements Dec 22: ws level, name A-Z, typing suggestions, Sankranti ---- */
+  (function(){
+    var wsGrid=document.querySelector("#ws-grid");
+    if(wsGrid&&!document.querySelector("#ws-level")){
+      var sel=document.createElement("select");sel.id="ws-level";
+      sel.innerHTML='<option value="easy">Easy · 4 words</option><option value="hard">Hard · 6 words, vertical + diagonal</option>';
+      sel.style.cssText="margin:0 0 12px;min-height:48px";
+      wsGrid.parentNode.insertBefore(sel,document.querySelector("#ws-words"));
+      sel.addEventListener("change",function(){document.querySelector("#ws-new").click();});
+    }
+    var meaningInput=document.querySelector("#meaning-input");
+    if(meaningInput&&window.__mvNamesBrowse!==true){
+      window.__mvNamesBrowse=true;
+      var bar=document.createElement("div");bar.className="btn-row";bar.style.margin="10px 0";
+      bar.innerHTML="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function(L){
+        return '<button type="button" class="chip" data-letter="'+L+'">'+L+'</button>';}).join("");
+      meaningInput.parentNode.insertBefore(bar,meaningInput.nextSibling);
+      bar.addEventListener("click",function(e){
+        var L=e.target.getAttribute&&e.target.getAttribute("data-letter");if(!L)return;
+        meaningInput.value=L;meaningInput.dispatchEvent(new Event("input",{bubbles:true}));
+      });
+    }
+    var typeIn=document.querySelector("#type-input");
+    if(typeIn&&!document.querySelector("#type-suggest")){
+      var PHRASES=[["good morning","శుభోదయం"],["good afternoon","శుభ మధ్యాహ్నం"],["good evening","శుభ సాయంత్రం"],["good night","శుభ రాత్రి"],["how are you","మీరు ఎలా ఉన్నారు"],["thank you very much","చాలా ధన్యవాదాలు"],["happy birthday","పుట్టినరోజు శుభాకాంక్షలు"],["happy sankranti","సంక్రాంతి శుభాకాంక్షలు"],["happy new year","నూతన సంవత్సర శుభాకాంక్షలు"],["i love you","నేను నిన్ను ప్రేమిస్తున్నాను"],["see you tomorrow","రేపు కలుద్దాం"],["take care","జాగ్రత్తగా ఉండండి"],["all the best","అన్నీ శుభాలే కలగాలి"],["congratulations","అభినందనలు"],["welcome home","ఇంటికి స్వాగతం"],["where are you","మీరు ఎక్కడ ఉన్నారు"],["what is your name","మీ పేరు ఏమిటి"],["my name is","నా పేరు"],["please help me","దయచేసి నాకు సహాయం చేయండి"],["i am fine","నేను బాగున్నాను"]];
+      var box=document.createElement("div");box.id="type-suggest";box.className="btn-row";box.style.margin="10px 0";
+      typeIn.parentNode.insertBefore(box,typeIn.nextSibling);
+      var renderSug=function(){
+        var q=typeIn.value.trim().toLowerCase();
+        var hits=q?PHRASES.filter(function(p){return p[0].indexOf(q)===0||p[0].split(" ").some(function(w){return w.indexOf(q)===0;});}):PHRASES.slice(0,6);
+        box.innerHTML=hits.slice(0,6).map(function(p){
+          return '<button type="button" class="chip" data-phrase="'+p[0]+'">'+p[0]+' · '+p[1]+'</button>';}).join("");
+      };
+      typeIn.addEventListener("input",renderSug);renderSug();
+      box.addEventListener("click",function(e){
+        var p=e.target.getAttribute&&e.target.getAttribute("data-phrase");if(!p)return;
+        var hit=PHRASES.filter(function(x){return x[0]===p;})[0];
+        typeIn.value=p;typeIn.dispatchEvent(new Event("input",{bubbles:true}));
+        var out=document.querySelector("#type-output");if(out&&hit)out.textContent=hit[1];
+      });
+    }
+    if(document.body.getAttribute("data-page")==="home"){
+      var now=new Date(),target=new Date("2027-01-15T00:00:00"),end=new Date("2027-01-17T00:00:00");
+      if(now<end&&!document.querySelector("#sankranti-special")){
+        var days=Math.max(0,Math.ceil((target-now)/86400000));
+        var strip=document.createElement("div");strip.id="sankranti-special";
+        strip.style.cssText="margin:14px auto;max-width:1100px;padding:16px 20px;border:1px solid rgba(212,175,55,.5);border-radius:16px;background:linear-gradient(135deg,#3a1408,#7a1e12);color:#fff;text-align:center";
+        strip.innerHTML='<strong style="font-size:1.15rem">🪁 Makara Sankranti · మకర సంక్రాంతి</strong><br>'+
+          (days>0?days+" days to go (Bhogi Jan 14 · Sankranti Jan 15 · Kanuma Jan 16)":"Festival days are here!")+
+          '<br><a href="/play#greeting-tool" style="color:#ffd97a;font-weight:700">Make a Sankranti greeting card →</a> · <a href="/calendar" style="color:#ffd97a;font-weight:700">2027 Calendar →</a>';
+        var main=document.querySelector("main");
+        if(main)main.insertBefore(strip,main.children[1]||null);
+      }
+    }
   })();
     var ICONS={
       gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
