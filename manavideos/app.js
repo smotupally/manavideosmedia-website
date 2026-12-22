@@ -1843,11 +1843,19 @@
         if(!shift)break;
         target=new Date(target.getTime()+shift);
       }
+      var offMin=function(tz){
+        var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hour12:false,year:"numeric",
+          month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(target);
+        var g=function(t){return Number(p.filter(function(x){return x.type===t;})[0].value);};
+        return (Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"))-target.getTime())/60000;};
+      var fromOff=offMin(from.value);
       out.innerHTML='<p class="desc" style="margin-bottom:10px">That call time in each place:</p>'+
         TC_ZONES.map(function(z){
         var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",hour12:true,
-          timeZone:z[1],weekday:"short"}).format(target);
-        return tcCard(z[0]+(z[1]===from.value?" — your time":""),t,z[1]===from.value);
+          timeZone:z[1],weekday:"short",month:"short",day:"numeric"}).format(target);
+        var diff=(offMin(z[1])-fromOff)/60;
+        var note=z[1]===from.value?"":(" ("+(diff>0?"+":"")+diff+" hrs vs your time)");
+        return tcCard(z[0]+(z[1]===from.value?" — your time":""),t+note,z[1]===from.value);
       }).join("");
     };
     if($("#tc-result")){
