@@ -2407,38 +2407,33 @@
       wrap.appendChild(menu);
     });
   })();
-  /* ---- mobile menu with dropdowns ---- */
+  /* ---- mobile top-nav dropdown panels (Media-site way) ---- */
   (function(){
-    var header=document.querySelector(".header-in");if(!header)return;
-    var btn=document.createElement("button");btn.id="mobile-menu-btn";btn.type="button";
-    btn.setAttribute("aria-label","Open menu");btn.textContent="\u2630 Menu";
-    header.appendChild(btn);
-    var panel=document.createElement("div");panel.id="mobile-menu";panel.hidden=true;
-    var DD2=[
-      ["Home","/",[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]]],
-      ["Watch","/watch",[["All Reels","/watch"],["Kathalu","/kathalu"],["History","/history"],["Horoscope","/horoscope"],["Music","/music"],["Kitchen","/kitchen"],["Beauty","/beauty"],["Automotive","/automotive"],["DevOps","/devops"],["DJ","/dj"]]],
-      ["Kids","/kids",[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]]],
-      ["Learn","/learn",[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]]],
-      ["Play","/play",[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]]],
-      ["Studio","/studio",[["About / Channels","/studio"],["Media Kit","/studio"],["Horoscope Reading","/horoscope#compatibility"],["Contact","/studio"]]]
-    ];
-    panel.innerHTML=DD2.map(function(g){
-      return '<div class="mm-group"><div class="mm-head"><a href="'+g[1]+'">'+g[0]+
-        '</a><button type="button" class="mm-toggle" aria-label="Show '+g[0]+' options">\u25be</button></div>'+
-        '<div class="mm-sub" hidden>'+g[2].map(function(it){
-          return '<a href="'+it[1]+'">'+it[0]+"</a>";}).join("")+"</div></div>";
-    }).join("");
+    var DD2={
+      home:["Home","/",[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]]],
+      watch:["Watch","/watch",[["All Reels","/watch"],["Kathalu","/kathalu"],["History","/history"],["Horoscope","/horoscope"],["Music","/music"],["Kitchen","/kitchen"],["Beauty","/beauty"],["Automotive","/automotive"],["DevOps","/devops"],["DJ","/dj"]]],
+      kids:["Kids","/kids",[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]]],
+      learn:["Learn","/learn",[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]]],
+      play:["Play","/play",[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]]],
+      studio:["Studio","/studio",[["About / Channels","/studio"],["Media Kit","/studio"],["Horoscope Reading","/horoscope#compatibility"],["Contact","/studio"]]]
+    };
+    var panel=document.createElement("div");panel.id="mnav-panel";panel.hidden=true;
     document.querySelector("header.site").appendChild(panel);
-    btn.addEventListener("click",function(){
-      panel.hidden=!panel.hidden;
-      btn.textContent=panel.hidden?"\u2630 Menu":"\u2715 Close";});
-    panel.querySelectorAll(".mm-toggle").forEach(function(t){
-      t.addEventListener("click",function(){
-        var sub=t.closest(".mm-group").querySelector(".mm-sub");
-        var open=sub.hidden;
-        panel.querySelectorAll(".mm-sub").forEach(function(s){s.hidden=true;});
-        panel.querySelectorAll(".mm-toggle").forEach(function(x){x.textContent="\u25be";});
-        sub.hidden=!open;t.textContent=open?"\u25b4":"\u25be";});});
+    var openKey=null;
+    document.querySelectorAll("nav.main a[data-nav]").forEach(function(link){
+      link.addEventListener("click",function(e){
+        if(window.innerWidth>768)return; /* desktop: hover dropdown, click navigates */
+        e.preventDefault();
+        var key=link.getAttribute("data-nav"),g=DD2[key];if(!g)return;
+        if(openKey===key){panel.hidden=true;openKey=null;return;}
+        openKey=key;
+        panel.innerHTML='<a class="mnav-open-page" href="'+g[1]+'">Open '+g[0]+' page \u2192</a>'+
+          g[2].map(function(it){return '<a href="'+it[1]+'">'+it[0]+"</a>";}).join("");
+        panel.hidden=false;
+      });
+    });
+    document.addEventListener("click",function(e){
+      if(!panel.hidden&&!e.target.closest("header.site")){panel.hidden=true;openKey=null;}});
   })();
     var ICONS={
       gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',

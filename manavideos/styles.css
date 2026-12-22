@@ -643,3 +643,20 @@ body[data-page="home"] .utility-bar{top:63px;padding-left:112px}
 .mm-sub{display:flex;flex-direction:column;padding:4px 0 10px 14px}
 .mm-sub a{color:var(--muted);padding:9px 4px;font-weight:600}
 @media(max-width:768px){#mobile-menu-btn{display:block}}
+
+/* Media-style mobile top nav: bar visible, tap opens panel below */
+#mnav-panel{background:#0c1a30;border-top:1px solid rgba(212,175,55,.35);border-bottom:2px solid var(--gold);padding:6px 0;box-shadow:0 12px 24px rgba(0,0,0,.45)}
+#mnav-panel a{display:block;padding:13px 22px;color:var(--text);font-weight:600;font-size:1rem}
+#mnav-panel a:hover{background:rgba(212,175,55,.12);text-decoration:none}
+#mnav-panel .mnav-open-page{color:var(--gold)}
+@media(max-width:768px){
+  nav.main{display:flex!important;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-left:0;padding:2px 0 6px}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{white-space:nowrap}
+  .header-in{flex-wrap:wrap}
+  #mobile-menu-btn{display:none!important}
+}
+@media(min-width:769px){#mnav-panel{display:none!important}}
+@media(max-width:768px){
+  body[data-page="home"] nav.main{margin-left:104px;width:calc(100% - 104px)}
+}
