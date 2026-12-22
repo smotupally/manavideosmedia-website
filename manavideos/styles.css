@@ -626,3 +626,11 @@ body[data-page="home"] .utility-bar{top:63px;padding-left:112px}
 .tool-day strong{color:#fff}
 .tool-day span{color:var(--muted)}
 .tool-day:hover{text-decoration:none;border-color:var(--gold)}
+
+.dd-wrap{position:relative;display:inline-block}
+.dd-arrow{font-size:.7em;opacity:.8}
+.dd-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:210px;background:#0e1e38;border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:2px;z-index:80;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.dd-wrap:last-child .dd-menu{left:auto;right:0}
+.dd-menu a{padding:9px 12px;border-radius:9px;color:var(--text);font-weight:600;font-size:.92rem;white-space:nowrap}
+.dd-menu a:hover{background:rgba(212,175,55,.14);color:#fff;text-decoration:none}
+@media(hover:hover) and (min-width:769px){.dd-wrap:hover .dd-menu,.dd-wrap:focus-within .dd-menu{display:flex}}

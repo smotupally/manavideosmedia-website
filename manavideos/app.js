@@ -2365,6 +2365,48 @@
     });
 
     /* ---- professional icon set (gold line icons, no emoji UI) ---- */
+  /* ---- homepage share + tool of the day ---- */
+  if(page==="home"){
+    var hero=document.querySelector(".hero .cta");
+    if(hero&&!document.getElementById("share-wa")){
+      var wa=document.createElement("a");wa.id="share-wa";wa.className="btn ghost";
+      wa.target="_blank";wa.rel="noopener";
+      wa.href="https://wa.me/?text="+encodeURIComponent("Watch Mana Videos reels + free Telugu tools (2027 calendar, greeting maker, kids learning): https://manavideos.com");
+      wa.textContent="Share on WhatsApp";hero.appendChild(wa);
+    }
+    var tools=[["2027 Telugu Calendar","Festivals, muhurtham dates & holidays","/calendar"],
+      ["Festival Greeting Maker","Cards with your photo, free","/play#greeting-tool"],
+      ["Kids Telugu Zone","Letters, guninthalu & voice","/kids"],
+      ["Horoscope & Compatibility","Your rasi, your year","/horoscope"],
+      ["Daily Slokam","A slokam with meaning & voice","/play#slokam-tool"],
+      ["Name Meaning Finder","578 Telugu names & meanings","/play#meaning-tool"]];
+    var day=Math.floor(Date.now()/86400000),t=tools[day%tools.length];
+    var strip=document.createElement("a");strip.className="tool-day";strip.href=t[2];
+    strip.innerHTML="<small>TOOL OF THE DAY</small><strong>"+t[0]+"</strong><span>"+t[1]+" \u2192</span>";
+    var news=document.querySelector(".news-strip");
+    if(news&&news.parentNode)news.parentNode.insertBefore(strip,news.nextSibling);
+  }
+  /* ---- menu dropdowns (all items) ---- */
+  (function(){
+    var DD={
+      home:[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]],
+      watch:[["All Reels","/watch"],["Kathalu","/kathalu"],["History","/history"],["Horoscope","/horoscope"],["Music","/music"],["Kitchen","/kitchen"],["Beauty","/beauty"],["Automotive","/automotive"],["DevOps","/devops"],["DJ","/dj"]],
+      kids:[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]],
+      learn:[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]],
+      play:[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]],
+      studio:[["About / Channels","/studio"],["Media Kit","/studio"],["Horoscope Reading","/horoscope#compatibility"],["Contact","/studio"]]
+    };
+    document.querySelectorAll("nav.main a[data-nav]").forEach(function(link){
+      var items=DD[link.getAttribute("data-nav")];if(!items)return;
+      var wrap=document.createElement("span");wrap.className="dd-wrap";
+      link.parentNode.insertBefore(wrap,link);wrap.appendChild(link);
+      link.innerHTML=link.textContent+' <span class="dd-arrow">\u25be</span>';
+      var menu=document.createElement("span");menu.className="dd-menu";
+      menu.innerHTML=items.map(function(it){
+        return '<a href="'+it[1]+'">'+it[0]+"</a>";}).join("");
+      wrap.appendChild(menu);
+    });
+  })();
     var ICONS={
       gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
       flame:'<path d="M12 3c2 3.5 5 5.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.2 1.2 2 2 2.5C10.8 7 11 5 12 3z"/><path d="M5 21h14"/>',
