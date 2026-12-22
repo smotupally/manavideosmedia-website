@@ -2407,6 +2407,39 @@
       wrap.appendChild(menu);
     });
   })();
+  /* ---- mobile menu with dropdowns ---- */
+  (function(){
+    var header=document.querySelector(".header-in");if(!header)return;
+    var btn=document.createElement("button");btn.id="mobile-menu-btn";btn.type="button";
+    btn.setAttribute("aria-label","Open menu");btn.textContent="\u2630 Menu";
+    header.appendChild(btn);
+    var panel=document.createElement("div");panel.id="mobile-menu";panel.hidden=true;
+    var DD2=[
+      ["Home","/",[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]]],
+      ["Watch","/watch",[["All Reels","/watch"],["Kathalu","/kathalu"],["History","/history"],["Horoscope","/horoscope"],["Music","/music"],["Kitchen","/kitchen"],["Beauty","/beauty"],["Automotive","/automotive"],["DevOps","/devops"],["DJ","/dj"]]],
+      ["Kids","/kids",[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]]],
+      ["Learn","/learn",[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]]],
+      ["Play","/play",[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]]],
+      ["Studio","/studio",[["About / Channels","/studio"],["Media Kit","/studio"],["Horoscope Reading","/horoscope#compatibility"],["Contact","/studio"]]]
+    ];
+    panel.innerHTML=DD2.map(function(g){
+      return '<div class="mm-group"><div class="mm-head"><a href="'+g[1]+'">'+g[0]+
+        '</a><button type="button" class="mm-toggle" aria-label="Show '+g[0]+' options">\u25be</button></div>'+
+        '<div class="mm-sub" hidden>'+g[2].map(function(it){
+          return '<a href="'+it[1]+'">'+it[0]+"</a>";}).join("")+"</div></div>";
+    }).join("");
+    document.querySelector("header.site").appendChild(panel);
+    btn.addEventListener("click",function(){
+      panel.hidden=!panel.hidden;
+      btn.textContent=panel.hidden?"\u2630 Menu":"\u2715 Close";});
+    panel.querySelectorAll(".mm-toggle").forEach(function(t){
+      t.addEventListener("click",function(){
+        var sub=t.closest(".mm-group").querySelector(".mm-sub");
+        var open=sub.hidden;
+        panel.querySelectorAll(".mm-sub").forEach(function(s){s.hidden=true;});
+        panel.querySelectorAll(".mm-toggle").forEach(function(x){x.textContent="\u25be";});
+        sub.hidden=!open;t.textContent=open?"\u25b4":"\u25be";});});
+  })();
     var ICONS={
       gift:'<rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
       flame:'<path d="M12 3c2 3.5 5 5.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.2 1.2 2 2 2.5C10.8 7 11 5 12 3z"/><path d="M5 21h14"/>',
