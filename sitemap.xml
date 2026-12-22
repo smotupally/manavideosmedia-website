@@ -2478,4 +2478,11 @@
     <priority>0.8</priority>
       <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/telangana-voter-list-67-91-lakh-fewer-names-in-final-roll.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
 </urlset>
