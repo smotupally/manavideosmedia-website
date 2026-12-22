@@ -1315,32 +1315,62 @@
     /* ---- English -> Telugu transliteration (phonetic, for names) ---- */
     function toTelugu(input) {
       if (/[\u0C00-\u0C7F]/.test(input)) return input;
-      var cons = { kh: "ఖ", gh: "ఘ", ch: "చ", jh: "ఝ", th: "థ", dh: "ధ", ph: "ఫ",
-        bh: "భ", sh: "ష", zh: "ళ",
-        k: "క", g: "గ", c: "చ", j: "జ", t: "ట", d: "ద", n: "న", p: "ప", b: "బ",
-        m: "మ", y: "య", r: "ర", l: "ల", v: "వ", w: "వ", s: "స", h: "హ",
-        f: "ఫ", z: "జ", q: "క", x: "క్స" };
-      var vSign = { aa: "ా", ee: "ీ", ii: "ీ", oo: "ూ", uu: "ూ", ai: "ై", au: "ౌ",
-        a: "", e: "ే", i: "ి", o: "ో", u: "ు" };
-      var vInd = { aa: "ఆ", ee: "ఈ", ii: "ఈ", oo: "ఊ", uu: "ఊ", ai: "ఐ", au: "ఔ",
-        a: "అ", e: "ఏ", i: "ఇ", o: "ఓ", u: "ఉ" };
+      var dict = { namaste:"నమస్తే", namaskaram:"నమస్కారం", dhanyavadalu:"ధన్యవాదాలు",
+        meeru:"మీరు", memu:"మేము", nenu:"నేను", ela:"ఎలా", unnaru:"ఉన్నారు", unnavu:"ఉన్నావు",
+        bagunnanu:"బాగున్నాను", bagunnava:"బాగున్నావా", ekkada:"ఎక్కడ", eppudu:"ఎప్పుడు",
+        enduku:"ఎందుకు", enti:"ఏంటి", evaru:"ఎవరు", avunu:"అవును", kadu:"కాదు",
+        amma:"అమ్మ", nanna:"నాన్న", anna:"అన్న", akka:"అక్క", chelli:"చెల్లి", thammudu:"తమ్ముడు",
+        illu:"ఇల్లు", intiki:"ఇంటికి", ooriki:"ఊరికి", telugu:"తెలుగు", bhasha:"భాష",
+        prema:"ప్రేమ", snehithudu:"స్నేహితుడు", vidya:"విద్య", pusthakam:"పుస్తకం",
+        annam:"అన్నం", neellu:"నీళ్ళు", coffee:"కాఫీ", chaaya:"చాయా", tiffin:"టిఫిన్",
+        sankranti:"సంక్రాంతి", ugadi:"ఉగాది", deepavali:"దీపావళి", dasara:"దసరా",
+        pelli:"పెళ్ళి", puttinaroju:"పుట్టినరోజు", subhakankshalu:"శుభాకాంక్షలు",
+        hyderabad:"హైదరాబాద్", vijayawada:"విజయవాడ", vizag:"వైజాగ్", tirupati:"తిరుపతి",
+        somesh:"సోమేష్", srinivas:"శ్రీనివాస్", venkatesh:"వెంకటేష్", ramesh:"రమేష్",
+        suresh:"సురేష్", mahesh:"మహేష్", ganesh:"గణేష్", krishna:"కృష్ణ", rama:"రామ",
+        lakshmi:"లక్ష్మి", saraswathi:"సరస్వతి", durga:"దుర్గ", shiva:"శివ", vishnu:"విష్ణు",
+        hanuman:"హనుమాన్", satyanarayana:"సత్యనారాయణ", anjaneya:"ఆంజనేయ",
+        andhra:"ఆంధ్ర", telangana:"తెలంగాణ", bharat:"భారత్", india:"ఇండియా",
+        america:"అమెరికా", chicago:"చికాగో", dallas:"డల్లాస్", houston:"హ్యూస్టన్",
+        devops:"డెవాప్స్", computer:"కంప్యూటర్", phone:"ఫోన్", school:"స్కూల్",
+        college:"కాలేజీ", office:"ఆఫీసు", cinema:"సినిమా", paata:"పాట", katha:"కథ",
+        kathalu:"కథలు", charitra:"చరిత్ర", horoscope:"హోరోస్కోప్", jathakam:"జాతకం",
+        rasi:"రాశి", nakshatram:"నక్షత్రం", muhurtham:"ముహూర్తం", panchangam:"పంచాంగం",
+        vanta:"వంట", vantalu:"వంటలు", curry:"కూర", biryani:"బిర్యానీ", dosa:"దోస",
+        idli:"ఇడ్లీ", sambar:"సాంబార్", rasam:"రసం", perugu:"పెరుగు", pappu:"పప్పు" };
+      var cons = { ksh:"క్ష", kh:"ఖ", gh:"ఘ", ch:"చ", chh:"ఛ", jh:"ఝ", th:"త", dh:"ధ",
+        ph:"ఫ", bh:"భ", sh:"శ", zh:"ళ", gn:"జ్ఞ",
+        k:"క", g:"గ", c:"చ", j:"జ", t:"త", d:"ద", n:"న", p:"ప", b:"బ",
+        m:"మ", y:"య", r:"ర", l:"ల", v:"వ", w:"వ", s:"స", h:"హ",
+        f:"ఫ", z:"జ", q:"క", x:"క్స" };
+      var vSign = { aa:"ా", ee:"ీ", ii:"ీ", oo:"ూ", uu:"ూ", ai:"ై", au:"ౌ", ou:"ౌ",
+        a:"", e:"ె", i:"ి", o:"ొ", u:"ు" };
+      var vInd = { aa:"ఆ", ee:"ఈ", ii:"ఈ", oo:"ఊ", uu:"ఊ", ai:"ఐ", au:"ఔ", ou:"ఔ",
+        a:"అ", e:"ఎ", i:"ఇ", o:"ఒ", u:"ఉ" };
       return input.split(/(\s+)/).map(function (word) {
         if (!word.trim()) return word;
-        var w = word.toLowerCase().replace(/[^a-z]/g, ""), out = "", i = 0;
+        var w = word.toLowerCase().replace(/[^a-z]/g, "");
+        if (dict[w]) return dict[w];
+        var out = "", i = 0;
         while (i < w.length) {
-          var two = w.substr(i, 2);
-          if (cons[two] || cons[w[i]]) {
-            var c = cons[two] ? two : w[i];
+          /* anusvara: n/m before a consonant -> ం (sankranti, amba) */
+          if ((w[i]==="n"||w[i]==="m") && w[i+1] && !"aeiouyrlvh".includes(w[i+1]) &&
+              w[i+1]!==w[i] && out) { out += "ం"; i += 1; continue; }
+          var three = w.substr(i,3), two = w.substr(i,2);
+          var c = cons[three] ? three : (cons[two] ? two : (cons[w[i]] ? w[i] : null));
+          if (c) {
             i += c.length;
-            var v2 = w.substr(i, 2);
-            if (vSign[v2] !== undefined && v2.length === 2) { out += cons[c] + vSign[v2]; i += 2; }
-            else if (w[i] === "y" && w[i + 1] && !"aeiou".includes(w[i + 1])) {
-              out += cons[c] + "ై"; i += 1;
-            } else if (vSign[w[i]] !== undefined) {
-              var v = w[i];
-              out += cons[c] + (v === "a" && i === w.length - 1 && out ? "ా" : vSign[v]);
-              i += 1;
-            } else out += cons[c] + "్";
+            var v2 = w.substr(i,2);
+            if (v2.length===2 && vSign[v2]!==undefined) { out += cons[c]+vSign[v2]; i+=2; }
+            else if (w[i]==="y" && w[i+1] && !"aeiou".includes(w[i+1])) { out += cons[c]+"ై"; i+=1; }
+            else if (w[i]!==undefined && vSign[w[i]]!==undefined) {
+              var v=w[i];
+              /* word-final -a is short (rama -> రామ), -e/-o lengthen at end */
+              var sign = vSign[v];
+              if (i===w.length-1 && v==="e") sign="ే";
+              if (i===w.length-1 && v==="o") sign="ో";
+              out += cons[c]+sign; i+=1;
+            } else out += cons[c]+"్";
           } else if (vInd[two] || vInd[w[i]]) {
             var vv = vInd[two] ? two : w[i];
             out += vInd[vv]; i += vv.length;
