@@ -1884,6 +1884,8 @@
         if(navigator.clipboard)navigator.clipboard.writeText(t);
         this.textContent="Copied ✓";var b=this;
         setTimeout(function(){b.textContent="Copy Telugu";},1600);});
+      $("#type-clear").addEventListener("click",function(){
+        $("#type-input").value="";typeRun();$("#type-input").focus();});
       $("#type-wa").addEventListener("click",function(){
         window.open("https://wa.me/?text="+encodeURIComponent($("#type-output").textContent),
           "_blank","noopener");});}
