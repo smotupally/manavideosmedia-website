@@ -82,6 +82,7 @@ window.MV_CHANNELS = [
     tagline: "Evergreen Telugu songs & quotes",
     color: "#7048b6",
     videos: [
+      { reel: "DhQTGBvOJ3o", title: "Some tunes flow forever 🌊" },
       { reel: "DhOBSwDOzTj", title: "Childhood still swings here 🌳" },
       { reel: "DhOAu36uXVQ", title: "Hills still echo our songs ⛰️" },
       { reel: "DhOAWohuxgq", title: "Waves still sing the old days 🌊" },
@@ -134,6 +135,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "DhQHfY9sxJw", title: "OOMKilled at 512Mi? Requests vs limits — in 60 seconds" },
       { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
       { reel: "DhK9_A1uB-H", title: "Bad deploy broke checkout? Roll back first — in 60 seconds" },
       { reel: "DhIZQu7uapW", title: "502 Bad Gateway? Nginx is up, your app is not — in 60 seconds" },
@@ -144,8 +146,7 @@ window.MV_CHANNELS = [
       { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" },
       { reel: "Dg48PnDT_r5", title: "Blame fixes nothing. A blameless postmortem fixes the system — in 60 seconds" },
       { reel: "Dg2XSPhvNjN", title: "\"Connection refused\" does not mean the network is down — fix it in 60 seconds" },
-      { reel: "DgzypXROGFk", title: "One leaked key with admin access — IAM least privilege fixes that, in 60 seconds" },
-      { reel: "DgxN3_xOHWQ", title: "Who changed this line — and why? git log and git blame find the answer, in 60 seconds" }
+      { reel: "DgzypXROGFk", title: "One leaked key with admin access — IAM least privilege fixes that, in 60 seconds" }
     ]
   },
   {
