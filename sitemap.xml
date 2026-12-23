@@ -2286,7 +2286,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/politics</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2529,6 +2529,13 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-23-morning.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/end-green-card-country-quotas-thanedar-to-next-congress.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
