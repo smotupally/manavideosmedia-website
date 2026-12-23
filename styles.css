@@ -767,14 +767,24 @@ body { padding-bottom: 64px; }
   max-width: 360px !important;
 }
 @media (max-width: 900px) {
-  .article-with-reel {
-    grid-template-columns: 1fr;
+  /* Specificity must match the desktop rule above (.article-page
+     .container .article-with-reel with !important) or the 360px
+     sidebar column survives on phones and pushes article text
+     off-screen (user-reported overlap, 2026-12-23). */
+  .article-page .container .article-with-reel {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
   }
+  .article-with-reel > * { min-width: 0; }
   .reel-sidebar {
     order: -1;
   }
   .reel-sidebar-sticky {
     position: static;
+  }
+  .reel-sidebar .instagram-media {
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 }
 
