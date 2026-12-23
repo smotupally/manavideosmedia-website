@@ -3,12 +3,12 @@
 // shell, network-first with cache fallback for pages. Cross-origin
 // requests — Instagram embeds, Google Fonts, analytics — are never
 // intercepted, and nothing here touches the hourly sync.
-var CACHE = 'mvm-shell-v10';
+var CACHE = 'mvm-shell-v11';
 var SAVED_CACHE = 'mvm-saved-v1'; // offline saved articles (cap 50, set by saved.js)
 var SHELL = [
   '/',
   '/index.html',
-  '/styles.css?v=20261221a',
+  '/styles.css?v=20261223a',
   '/navfix.js',
   '/track.js?v=20261221a',
   '/chrome.js?v=20261221b',

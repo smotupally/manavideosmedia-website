@@ -202,6 +202,13 @@ def test_mobile_css():
     # rule; the old always-visible in-flow block must be gone from the page)
     index_html = (SITE/"index.html").read_text()
     styles_css = (SITE/"styles.css").read_text()
+    # Regression (2026-12-23 user overlap report): the mobile single-column
+    # rule must match the desktop rule's specificity + !important, else the
+    # 360px sidebar column survives on phones and text clips off-screen.
+    if '.article-page .container .article-with-reel {\n    grid-template-columns: 1fr !important;' in styles_css:
+        result.ok("Article grid collapses to one column on mobile (specificity-safe)")
+    else:
+        result.fail("Article mobile grid", "single-column rule missing or loses specificity to desktop 1fr 360px !important rule")
     if 'styles.css?v=' in index_html:
         result.ok("Stylesheet link is versioned (forces fresh CSS on phones)")
     else:
@@ -643,7 +650,7 @@ def test_consolidated_chrome():
         ("__mvChrome" in chrome and "aria-haspopup" in chrome, "double-init guards for existing articles"),
         (not dupes, f"no duplicated inline scripts in root pages {dupes}"),
         ('"chrome.js"' in sync and "teDays" not in sync, "sync.py templates clean + pushes chrome.js"),
-        ("mvm-shell-v10" in sw and "styles.css?v=20261221a" in sw and "chrome.js" in sw,
+        ("mvm-shell-v11" in sw and "styles.css?v=20261223a" in sw and "chrome.js" in sw,
          "SW shell refreshed (cache v2, current CSS/JS)"),
         ("9 AM and 6 PM" in llms and ".html" not in llms, "llms.txt times + clean URLs"),
     ]
@@ -811,7 +818,7 @@ def test_mobile_nav_single_row():
          "language toggle moves to topbar on phones, nav on desktop"),
         ("/a11y.js?v=20261219a" in nav and "/lang.js?v=20261221b" in nav,
          "navfix loads bumped a11y/lang versions"),
-        ("mvm-shell-v10" in sw and "a11y.js?v=20261219a" in sw
+        ("mvm-shell-v11" in sw and "a11y.js?v=20261219a" in sw
          and "lang.js?v=20261221b" in sw,
          "service worker shell v10 precaches bumped scripts"),
         (".section-head h2 { min-width: 0; flex-wrap: wrap; }" in a11y
@@ -859,7 +866,7 @@ def test_enhancements_20261221():
     ok = "mv-chip" in search and "mv-search-sort" in search and "activeCat" in search
     (result.ok if ok else result.fail)("search category chips + sort")
     sw = (SITE / "sw.js").read_text()
-    (result.ok if "mvm-shell-v10" in sw and "recent.js" in sw else result.fail)(
+    (result.ok if "mvm-shell-v11" in sw and "recent.js" in sw else result.fail)(
         "service worker shell v10 includes recent.js")
 
 
@@ -920,7 +927,7 @@ def test_enhancements_batch3_20261221():
     ok = ("mvThemeChoice" in theme and "mvThemeChoice" in index
           and "prefers-color-scheme" not in index
           and "dataset.theme" in index and 'html[data-theme="light"]' in styles
-          and "styles.css?v=20261221a" in index and "theme.js" in navfix)
+          and "styles.css?v=20261223a" in index and "theme.js" in navfix)
     (result.ok if ok else result.fail)("dark/light toggle + early script + light CSS")
     ok = ("mvLite" in theme and "mv-lite" in theme and "mv-lite" in index)
     (result.ok if ok else result.fail)("lite text-only mode persisted")
@@ -944,13 +951,13 @@ def test_enhancements_batch3_20261221():
           and "https://api.open-meteo.com" in headers)
     (result.ok if ok else result.fail)("weather strip + CSP connect-src")
     sw = (SITE / "sw.js").read_text()
-    ok = ("mvm-shell-v10" in sw and "theme.js" in sw and "article.js" in sw
+    ok = ("mvm-shell-v11" in sw and "theme.js" in sw and "article.js" in sw
           and "weather.js" in sw)
     (result.ok if ok else result.fail)("SW shell v10 precaches batch-3 JS")
     sync = (SITE / "sync.py").read_text()
     ok = ("rss-{cat}.xml" in sync and "mvThemeChoice" in sync
           and "prefers-color-scheme" not in sync
-          and "styles.css?v=20261221a" in sync)
+          and "styles.css?v=20261223a" in sync)
     (result.ok if ok else result.fail)("batch-3 folded into sync.py")
 
 def test_enhancements_batch4_20261221():
@@ -1001,7 +1008,7 @@ def test_enhancements_batch4_20261221():
         faq_ok = faq_ok and found
     (result.ok if faq_ok else result.fail)("FAQ visible + FAQPage schema visa-help/corrections")
     sw = (SITE / "sw.js").read_text()
-    ok = ("mvm-shell-v10" in sw and "track.js" in sw and "digest.js" in sw)
+    ok = ("mvm-shell-v11" in sw and "track.js" in sw and "digest.js" in sw)
     (result.ok if ok else result.fail)("SW shell v10 precaches batch-4 JS")
     sync = (SITE / "sync.py").read_text()
     ok = ("rebuild_sitemap_images" in sync and "FAQPage" in sync

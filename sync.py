@@ -456,7 +456,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
             date_lbl = date_obj.strftime("%b %d").replace(" 0", " ")
         else:
             edition, date_lbl = "Edition", date_str
-        article_body_section = f"""<style>@media (max-width: 768px) {{ .article-with-reel {{ grid-template-columns: 1fr !important; }} .reel-sidebar-sticky {{ position: static !important; max-height: none !important; }} }}</style><div class="article-with-reel" style="display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;width:100%;">
+        article_body_section = f"""<style>@media (max-width: 900px) {{ .article-page .container .article-with-reel {{ grid-template-columns: 1fr !important; }} .reel-sidebar-sticky {{ position: static !important; max-height: none !important; }} }}</style><div class="article-with-reel" style="display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;width:100%;">
         <div class="article-body">
 {body_paras}
 {extra_html}
@@ -519,7 +519,7 @@ def article_template(slug, headline, te_sub, date_str, read_min, category, body_
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <script>try{{var _t=localStorage.getItem('mvThemeChoice');document.documentElement.dataset.theme=(_t==='light'?'light':'dark');if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
-  <link rel="stylesheet" href="../styles.css?v=20261221a">
+  <link rel="stylesheet" href="../styles.css?v=20261223a">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0a1628">
@@ -1257,7 +1257,7 @@ _TODAY_PAGE = """<!DOCTYPE html>
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
  <script>try{{var _t=localStorage.getItem('mvThemeChoice');document.documentElement.dataset.theme=(_t==='light'?'light':'dark');if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
- <link rel="stylesheet" href="styles.css?v=20261221a">
+ <link rel="stylesheet" href="styles.css?v=20261223a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
  <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -1958,7 +1958,7 @@ def build_category_pages():
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
  <script>try{{var _t=localStorage.getItem('mvThemeChoice');document.documentElement.dataset.theme=(_t==='light'?'light':'dark');if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
- <link rel="stylesheet" href="/styles.css?v=20261221a">
+ <link rel="stylesheet" href="/styles.css?v=20261223a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media — {esc(label)} RSS" href="/rss-{cat}.xml">
@@ -2159,7 +2159,7 @@ def _page_shell(slug, title, description, h1, te_sub, intro, body_html, schema):
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
  <script>try{{var _t=localStorage.getItem('mvThemeChoice');document.documentElement.dataset.theme=(_t==='light'?'light':'dark');if(localStorage.getItem('mvLite')==='1')document.documentElement.classList.add('mv-lite');}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
- <link rel="stylesheet" href="/styles.css?v=20261221a">
+ <link rel="stylesheet" href="/styles.css?v=20261223a">
  <script defer src="https://cloud.umami.is/script.js" data-website-id="057a8fb0-a6cb-489c-868d-18291b14028d"></script>
  <link rel="alternate" type="application/rss+xml" title="Mana Videos Media RSS" href="/rss.xml">
  <link rel="icon" type="image/x-icon" href="/favicon.ico">
