@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-24-morning</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/24/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-23-morning</loc>
     <news:news>
       <news:publication>
@@ -120,83 +131,6 @@
       </news:publication>
       <news:publication_date>2026-12-22</news:publication_date>
       <news:title>BREAKING SpaceX has caught both stages of its Starship rocket from the same flight for the first time, the Associated P</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-21-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/21/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-21-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/21/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/twelve-people-were-killed-and-31-others-injured-when-a-loade</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>Twelve people were killed and 31 others injured when a loaded truck veered from its lane and hit a bus on Emirates Road</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-the-us-house-voted-331-0-on-monday-to-pass-legislat</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>BREAKING The US House voted 331-0 on Monday to pass legislation tightening export controls on advanced AI chips, sendin</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-indian-professionals-in-the-us-on-h-1b-visas-could-</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>BREAKING Indian professionals in the US on H-1B visas could lose part of their federal tax refunds under final Treasury</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-heavy-snow-and-rain-in-the-pacific-northwest-brough</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>BREAKING Heavy snow and rain in the Pacific Northwest brought travel to a standstill at Seattle-Tacoma International Ai</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/ap-quantum-hardware-exports-begin-to-us-eu</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21</news:publication_date>
-      <news:title>AP Quantum Hardware Exports Begin to US, EU</news:title>
     </news:news>
   </url>
 </urlset>
