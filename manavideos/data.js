@@ -42,6 +42,7 @@ window.MV_CHANNELS = [
     tagline: "Great stories from our past",
     color: "#b8860b",
     videos: [
+      { reel: "DhUL_zVu91O", title: "సర్దార్ వల్లభభాయ్ పటేల్ — భారతాన్ని ఏకం చేసిన ఉక్కు మనిషి" },
       { reel: "DhO-5mgO0lu", title: "బాజీరావు — ఓడిపోని పేష్వా" },
       { reel: "DhHQdZnTXg9", title: "రాణి దుర్గావతి — అక్బర్‌ను ఎదిరించిన గోండ్ రాణి" },
       { reel: "DhCMjoUOXEz", title: "అహల్యాబాయి హోల్కర్ — కాశీని పునర్నిర్మించిన రాణి" },
@@ -52,8 +53,7 @@ window.MV_CHANNELS = [
       { reel: "DgjXFI_Pdu3", title: "అలెగ్జాండ్రియా గ్రంథాలయం — కాలిపోయిన జ్ఞాన భాండాగారం" },
       { reel: "DgeDgKNzfPK", title: "సింధు లిపి రహస్యం — ఇంకా చదవలేని 4000 ఏళ్ల లిపి" },
       { reel: "DgMNPKHTatV", title: "కిట్టూరు రాణి చెన్నమ్మ — బ్రిటిష్ వారిని ఓడించిన తొలి రాణి" },
-      { reel: "DgK8E5NPt28", title: "నిజాం — ప్రపంచంలోనే ధనవంతుడైన హైదరాబాద్ రాజు" },
-      { reel: "Df_OwzCDz6q", title: "కోణార్క్ సూర్య దేవాలయం — రథంలా కట్టిన ఆలయం" }
+      { reel: "DgK8E5NPt28", title: "నిజాం — ప్రపంచంలోనే ధనవంతుడైన హైదరాబాద్ రాజు" }
     ]
   },
   {
@@ -135,6 +135,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "DhSsGJfpKrr", title: "Docker build cache ate 23GB? Clean it safely — in 60 seconds" },
       { reel: "DhQHfY9sxJw", title: "OOMKilled at 512Mi? Requests vs limits — in 60 seconds" },
       { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
       { reel: "DhK9_A1uB-H", title: "Bad deploy broke checkout? Roll back first — in 60 seconds" },
@@ -146,7 +147,6 @@ window.MV_CHANNELS = [
       { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" },
       { reel: "Dg48PnDT_r5", title: "Blame fixes nothing. A blameless postmortem fixes the system — in 60 seconds" },
       { reel: "Dg2XSPhvNjN", title: "\"Connection refused\" does not mean the network is down — fix it in 60 seconds" },
-      { reel: "DgzypXROGFk", title: "One leaked key with admin access — IAM least privilege fixes that, in 60 seconds" }
     ]
   },
   {
