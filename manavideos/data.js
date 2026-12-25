@@ -135,6 +135,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "DhVRFVsvcFF", title: "CI reinstalls everything every run? Cache it — in 60 seconds" },
       { reel: "DhSsGJfpKrr", title: "Docker build cache ate 23GB? Clean it safely — in 60 seconds" },
       { reel: "DhQHfY9sxJw", title: "OOMKilled at 512Mi? Requests vs limits — in 60 seconds" },
       { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
@@ -145,8 +146,7 @@ window.MV_CHANNELS = [
       { reel: "DhAq1uvO67o", title: "Containers running but can't talk? Check the network — in 60 seconds" },
       { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" },
       { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" },
-      { reel: "Dg48PnDT_r5", title: "Blame fixes nothing. A blameless postmortem fixes the system — in 60 seconds" },
-      { reel: "Dg2XSPhvNjN", title: "\"Connection refused\" does not mean the network is down — fix it in 60 seconds" },
+      { reel: "Dg48PnDT_r5", title: "Blame fixes nothing. A blameless postmortem fixes the system — in 60 seconds" }
     ]
   },
   {
