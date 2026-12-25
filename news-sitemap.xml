@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-25-morning</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/25/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-24-morning</loc>
     <news:news>
       <news:publication>
@@ -87,72 +98,6 @@
       </news:publication>
       <news:publication_date>2026-12-23</news:publication_date>
       <news:title>BREAKING Russia launched missiles and drones at Kyiv and other Ukrainian cities on Wednesday, hours before a Christmas</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-22-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/22/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-22-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/22/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/update-1023-pm-cst-family-spokesperson-susie-arons-says-east</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>UPDATE (1023 PM CST) Family spokesperson Susie Arons says Eastwood died peacefully of natural causes at his Carmel ran</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/telangana-voter-list-67-91-lakh-fewer-names-in-final-roll</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>Telangana Voter List 67.91 Lakh Fewer Names in Final Roll</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/clint-eastwood-the-hollywood-legend-whose-career-spanned-sev</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>Clint Eastwood, the Hollywood legend whose career spanned seven decades, has died at 96, the Associated Press reported.</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-spacex-has-caught-both-stages-of-its-starship-rocke</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>BREAKING SpaceX has caught both stages of its Starship rocket from the same flight for the first time, the Associated P</news:title>
     </news:news>
   </url>
 </urlset>

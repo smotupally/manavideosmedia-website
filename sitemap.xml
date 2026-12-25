@@ -2434,7 +2434,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/reels</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2564,6 +2564,13 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-24-evening.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-25-morning.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
