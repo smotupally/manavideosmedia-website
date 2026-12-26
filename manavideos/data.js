@@ -82,6 +82,8 @@ window.MV_CHANNELS = [
     tagline: "Evergreen Telugu songs & quotes",
     color: "#7048b6",
     videos: [
+      { reel: "DhYSpW5OP0h", title: "Golden fields still remember songs 🌻" },
+      { reel: "DhYR4gKO_IH", title: "This BGM 🎶" },
       { reel: "DhQTGBvOJ3o", title: "Some tunes flow forever 🌊" },
       { reel: "DhOBSwDOzTj", title: "Childhood still swings here 🌳" },
       { reel: "DhOAu36uXVQ", title: "Hills still echo our songs ⛰️" },
@@ -135,6 +137,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "DhX1vRMOGnW", title: "S3 bill climbing? Old versions cost money — in 60 seconds" },
       { reel: "DhVRFVsvcFF", title: "CI reinstalls everything every run? Cache it — in 60 seconds" },
       { reel: "DhSsGJfpKrr", title: "Docker build cache ate 23GB? Clean it safely — in 60 seconds" },
       { reel: "DhQHfY9sxJw", title: "OOMKilled at 512Mi? Requests vs limits — in 60 seconds" },
@@ -145,8 +148,7 @@ window.MV_CHANNELS = [
       { reel: "DhDPjJYTsWR", title: "Bad commit pushed? Undo it safely — in 60 seconds" },
       { reel: "DhAq1uvO67o", title: "Containers running but can't talk? Check the network — in 60 seconds" },
       { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" },
-      { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" },
-      { reel: "Dg48PnDT_r5", title: "Blame fixes nothing. A blameless postmortem fixes the system — in 60 seconds" }
+      { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" }
     ]
   },
   {
