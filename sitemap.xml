@@ -2280,7 +2280,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/community</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2434,7 +2434,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/reels</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2579,6 +2579,13 @@
   <url>
     <loc>https://manavideosmedia.com/articles/mickey-j-meyer-bids-farewell-to-tollywood.html</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-25-evening.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
       <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
