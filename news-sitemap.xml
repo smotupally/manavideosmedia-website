@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-27-morning</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/27/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-26-morning</loc>
     <news:news>
       <news:publication>
@@ -76,39 +87,6 @@
       </news:publication>
       <news:publication_date>2026-12-25</news:publication_date>
       <news:title>Mickey J Meyer Bids Farewell to Tollywood</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-24-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/24/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-24-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/24/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/hyderabad-vijayawada-highway-to-get-six-lanes</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24</news:publication_date>
-      <news:title>Hyderabad–Vijayawada Highway to Get Six Lanes</news:title>
     </news:news>
   </url>
 </urlset>
