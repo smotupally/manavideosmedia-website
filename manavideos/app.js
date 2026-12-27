@@ -708,7 +708,7 @@
 
     var SHORTCUTS={horoscope:["Rashi Compatibility","/horoscope#compatibility"],
       devops:["DevOps Interview Q&A deck","/learn"],
-      history:["Daily Quiz — history & cinema","/play#quiz-tool"],
+      history:["History Timeline — 5000 years in one scroll","/timeline"],
       automotive:["India ↔ USA Converter","/play#converter-tool"]};
     function paintPanel(){
       var panel=$("#watch-panel");if(!panel||!items[idx])return;
@@ -2335,10 +2335,10 @@
 
     /* ---- channel page related tool ---- */
     if(page==="channel"){
-      var REL={kitchen:["Spice Names in Telugu","/play#spice-tool"],
+      var REL={
         devops:["Learn decks — Docker, Kubernetes, Interview Q&A","/learn"],
-        history:["Daily Quiz — history & cinema","/play#quiz-tool"],
-        automotive:["India ↔ USA Converter","/play#converter-tool"],
+        history:["History Timeline — 5000 years in one scroll","/timeline"],
+        automotive:["Car EMI & Fuel Calculators","/play#emi-tool"],
         horoscope:["2027 Telugu Calendar & Muhurtham","/calendar"]};
       var rel=REL[document.body.getAttribute("data-channel")];
       var chanBox=$("#channel-page");
@@ -2398,10 +2398,10 @@
   (function(){
     var DD={
       home:[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]],
-      watch:[["All Reels","/watch"],["History","/history"],["Horoscope","/horoscope"],["Automotive","/automotive"],["DevOps","/devops"]],
+      watch:[["All Reels","/watch"],["History","/history"],["History Timeline","/timeline"],["Horoscope","/horoscope"],["Automotive","/automotive"],["DevOps","/devops"]],
       kids:[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]],
-      learn:[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]],
-      play:[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]],
+      learn:[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"],["DevOps Cheat Sheets","/cheatsheets"]],
+      play:[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["Car EMI Calculator","/play#emi-tool"],["2027 Calendar","/calendar"]],
       studio:[["About / Channels","/studio"],["Media Kit","/studio"],["Horoscope Reading","/horoscope#compatibility"],["Contact","/studio"]]
     };
     document.querySelectorAll("nav.main a[data-nav]").forEach(function(link){
@@ -2419,10 +2419,10 @@
   (function(){
     var DD2={
       home:["Home","/",[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]]],
-      watch:["Watch","/watch",[["All Reels","/watch"],["History","/history"],["Horoscope","/horoscope"],["Automotive","/automotive"],["DevOps","/devops"]]],
+      watch:["Watch","/watch",[["All Reels","/watch"],["History","/history"],["History Timeline","/timeline"],["Horoscope","/horoscope"],["Automotive","/automotive"],["DevOps","/devops"]]],
       kids:["Kids","/kids",[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]]],
-      learn:["Learn","/learn",[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]]],
-      play:["Play","/play",[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]]],
+      learn:["Learn","/learn",[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"],["DevOps Cheat Sheets","/cheatsheets"]]],
+      play:["Play","/play",[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["Car EMI Calculator","/play#emi-tool"],["2027 Calendar","/calendar"]]],
       studio:["Studio","/studio",[["About / Channels","/studio"],["Media Kit","/studio"],["Horoscope Reading","/horoscope#compatibility"],["Contact","/studio"]]]
     };
     var panel=document.createElement("div");panel.id="mnav-panel";panel.hidden=true;
@@ -2497,6 +2497,94 @@
         var main=document.querySelector("main");
         if(main)main.insertBefore(strip,main.children[1]||null);
       }
+    }
+  })();
+
+  /* ---- Dec 26 additions: EMI/fuel, cheat sheets, word of the day ---- */
+  (function(){
+    var fmt=function(n){return n.toLocaleString("en-IN",{maximumFractionDigits:2});};
+    var emiRun=function(){
+      var amt=parseFloat((document.querySelector("#emi-amount")||{}).value);
+      var rate=parseFloat((document.querySelector("#emi-rate")||{}).value);
+      var yrs=parseFloat((document.querySelector("#emi-years")||{}).value);
+      var out=document.querySelector("#emi-result");if(!out)return;
+      if(!(amt>0&&rate>=0&&yrs>0)){out.innerHTML="";return;}
+      var r=rate/1200,n=Math.round(yrs*12);
+      var emi=r===0?amt/n:amt*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+      out.innerHTML='<div class="phrase-card" style="cursor:default"><span><strong>Monthly EMI: '+fmt(emi)+'</strong><br>'+
+        '<span style="color:var(--muted)">Total interest: '+fmt(emi*n-amt)+' · Total payable: '+fmt(emi*n)+' over '+n+' months</span></span></div>';
+    };
+    ["#emi-amount","#emi-rate","#emi-years"].forEach(function(s){
+      var el=document.querySelector(s);if(el)el.addEventListener("input",emiRun);});
+    var fuelRun=function(){
+      var dist=parseFloat((document.querySelector("#fuel-dist")||{}).value);
+      var mil=parseFloat((document.querySelector("#fuel-mileage")||{}).value);
+      var price=parseFloat((document.querySelector("#fuel-price")||{}).value);
+      var unit=(document.querySelector("#fuel-unit")||{}).value||"km";
+      var out=document.querySelector("#fuel-result");if(!out)return;
+      if(!(dist>0&&mil>0&&price>=0)){out.innerHTML="";return;}
+      var qty=dist/mil;
+      out.innerHTML='<div class="phrase-card" style="cursor:default"><span><strong>Fuel needed: '+fmt(qty)+' '+(unit==="km"?"litres":"gallons")+'</strong><br>'+
+        '<span style="color:var(--muted)">Trip cost: '+fmt(qty*price)+' · Cost per '+(unit==="km"?"km":"mile")+': '+fmt(qty*price/dist)+'</span></span></div>';
+    };
+    ["#fuel-dist","#fuel-mileage","#fuel-price","#fuel-unit"].forEach(function(s){
+      var el=document.querySelector(s);if(el){el.addEventListener("input",fuelRun);el.addEventListener("change",fuelRun);}});
+    var csSearch=document.querySelector("#cs-search");
+    if(csSearch){
+      csSearch.addEventListener("input",function(){
+        var q=csSearch.value.trim().toLowerCase();
+        document.querySelectorAll(".cs-row").forEach(function(row){
+          row.style.display=(!q||row.textContent.toLowerCase().indexOf(q)>-1)?"":"none";});
+        document.querySelectorAll(".cs-section").forEach(function(sec){
+          var any=[].some.call(sec.querySelectorAll(".cs-row"),function(r){return r.style.display!=="none";});
+          sec.style.display=any?"":"none";});
+      });
+      document.querySelectorAll(".cs-row").forEach(function(row){
+        row.addEventListener("click",function(){
+          var cmd=row.getAttribute("data-cmd");
+          var done=function(){var st=document.querySelector("#cs-status");if(st)st.textContent="Copied: "+cmd;};
+          if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(cmd).then(done,done);
+          else done();
+        });});
+    }
+    var wd=document.querySelector("#word-day");
+    if(wd){
+      var WORDS=[["prema", "ప్రేమ", "love", "నాకు నీపై ప్రేమ ఉంది — I have love for you"], ["sneham", "స్నేహం", "friendship", "మన స్నేహం గొప్పది — Our friendship is great"], ["katha", "కథ", "story", "ఒక కథ చెప్పు — Tell a story"], ["paata", "పాట", "song", "ఈ పాట బాగుంది — This song is good"], ["neeru", "నీరు", "water", "నీరు తాగండి — Drink water"], ["annam", "అన్నం", "rice / food", "అన్నం తిన్నావా? — Did you eat?"], ["illu", "ఇల్లు", "house", "మా ఇల్లు ఇక్కడే — Our house is here"], ["ooru", "ఊరు", "village / town", "మీ ఊరు ఏది? — Which is your town?"], ["amma", "అమ్మ", "mother", "అమ్మ ఇంట్లో ఉంది — Mother is at home"], ["nanna", "నాన్న", "father", "నాన్న ఆఫీసుకు వెళ్ళారు — Father went to office"], ["anna", "అన్న", "elder brother", "అన్న వచ్చాడు — Brother has come"], ["akka", "అక్క", "elder sister", "అక్క నవ్వింది — Sister smiled"], ["chelli", "చెల్లి", "younger sister", "చెల్లి చదువుతోంది — Sister is studying"], ["pillalu", "పిల్లలు", "children", "పిల్లలు ఆడుతున్నారు — Children are playing"], ["pusthakam", "పుస్తకం", "book", "పుస్తకం చదువు — Read the book"], ["vidya", "విద్య", "education", "విద్య గొప్పది — Education is great"], ["gnanam", "జ్ఞానం", "knowledge", "జ్ఞానం శక్తి — Knowledge is power"], ["dharmam", "ధర్మం", "righteousness", "ధర్మం గెలుస్తుంది — Righteousness wins"], ["sathyam", "సత్యం", "truth", "సత్యం చెప్పు — Tell the truth"], ["shanthi", "శాంతి", "peace", "శాంతి కావాలి — We need peace"], ["santhosham", "సంతోషం", "happiness", "నాకు సంతోషంగా ఉంది — I am happy"], ["navvu", "నవ్వు", "smile", "నవ్వు అందం — A smile is beauty"], ["aata", "ఆట", "game", "ఆట మొదలైంది — The game has started"], ["pani", "పని", "work", "పని అయిపోయింది — Work is done"], ["dabbulu", "డబ్బులు", "money", "డబ్బులు జాగ్రత్త — Be careful with money"], ["samayam", "సమయం", "time", "సమయం విలువైనది — Time is precious"], ["roju", "రోజు", "day", "ప్రతి రోజు కొత్తది — Every day is new"], ["nela", "నెల", "month", "ఈ నెల పండుగ — Festival this month"], ["udhayam", "ఉదయం", "morning", "శుభోదయం — Good morning"], ["sayantram", "సాయంత్రం", "evening", "సాయంత్రం కలుద్దాం — Let us meet in the evening"], ["rathri", "రాత్రి", "night", "శుభ రాత్రి — Good night"], ["velugu", "వెలుగు", "light", "వెలుగు వచ్చింది — Light has come"], ["cheekati", "చీకటి", "darkness", "చీకటిలో దీపం — A lamp in darkness"], ["suryudu", "సూర్యుడు", "sun", "సూర్యుడు ఉదయించాడు — The sun has risen"], ["chandrudu", "చంద్రుడు", "moon", "చంద్రుడు అందంగా ఉన్నాడు — The moon looks beautiful"], ["nakshatram", "నక్షత్రం", "star", "నక్షత్రం మెరుస్తోంది — The star is shining"], ["aakasham", "ఆకాశం", "sky", "ఆకాశం నీలంగా ఉంది — The sky is blue"], ["bhumi", "భూమి", "earth", "భూమి మన తల్లి — Earth is our mother"], ["samudram", "సముద్రం", "ocean", "సముద్రం పెద్దది — The ocean is vast"], ["nadhi", "నది", "river", "నది ప్రవహిస్తోంది — The river is flowing"], ["konda", "కొండ", "hill", "కొండ ఎత్తుగా ఉంది — The hill is tall"], ["chettu", "చెట్టు", "tree", "చెట్టు నీడ ఇస్తుంది — The tree gives shade"], ["puvvu", "పువ్వు", "flower", "పువ్వు వికసించింది — The flower bloomed"], ["pandu", "పండు", "fruit", "పండు తీపిగా ఉంది — The fruit is sweet"], ["vanta", "వంట", "cooking", "వంట రుచిగా ఉంది — The food is tasty"], ["ruchi", "రుచి", "taste", "రుచి బాగుంది — The taste is good"], ["teepi", "తీపి", "sweet", "తీపి ఎక్కువైంది — It became too sweet"], ["karam", "కారం", "spicy", "కారం ఘాటుగా ఉంది — It is very spicy"], ["uppu", "ఉప్పు", "salt", "ఉప్పు తక్కువైంది — Salt is less"], ["dhairyam", "ధైర్యం", "courage", "ధైర్యం ఉండాలి — One must have courage"], ["orpu", "ఓర్పు", "patience", "ఓర్పు గొప్ప గుణం — Patience is a great quality"], ["daya", "దయ", "kindness", "దయ చూపించు — Show kindness"], ["kshama", "క్షమ", "forgiveness", "క్షమ గొప్పది — Forgiveness is great"], ["namaskaram", "నమస్కారం", "greetings", "అందరికీ నమస్కారం — Greetings to all"], ["dhanyavadalu", "ధన్యవాదాలు", "thank you", "మీకు ధన్యవాదాలు — Thank you"], ["subhakankshalu", "శుభాకాంక్షలు", "best wishes", "జన్మదిన శుభాకాంక్షలు — Birthday wishes"], ["vijayam", "విజయం", "victory", "విజయం మనదే — Victory is ours"], ["prayatnam", "ప్రయత్నం", "effort", "ప్రయత్నం ఫలిస్తుంది — Effort bears fruit"], ["swapnam", "స్వప్నం", "dream", "నా స్వప్నం నెరవేరింది — My dream came true"], ["aasha", "ఆశ", "hope", "ఆశ ఉండాలి — There must be hope"], ["nammmakam", "నమ్మకం", "trust", "నమ్మకం ముఖ్యం — Trust is important"], ["bhaasha", "భాష", "language", "తెలుగు మన భాష — Telugu is our language"], ["samskruthi", "సంస్కృతి", "culture", "మన సంస్కృతి గొప్పది — Our culture is great"], ["panduga", "పండుగ", "festival", "పండుగ వచ్చింది — The festival has come"], ["pelli", "పెళ్ళి", "wedding", "పెళ్ళి శుభాకాంక్షలు — Wedding wishes"], ["puttinaroju", "పుట్టినరోజు", "birthday", "పుట్టినరోజు శుభాకాంక్షలు — Happy birthday"]];
+      var now=new Date();
+      var dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+      var idx=((dayNum%WORDS.length)+WORDS.length)%WORDS.length;
+      var w=WORDS[idx];
+      var opts=[w[2],WORDS[(idx+7)%WORDS.length][2],WORDS[(idx+19)%WORDS.length][2],WORDS[(idx+31)%WORDS.length][2]]
+        .sort(function(x,y){return ((x.charCodeAt(0)+dayNum)%5)-((y.charCodeAt(0)+dayNum)%5);});
+      var streak={count:0,last:""};
+      try{streak=JSON.parse(localStorage.getItem("mv-word-streak")||'{"count":0,"last":""}');}catch(e){}
+      var today=now.toISOString().slice(0,10);
+      wd.innerHTML='<section class="block word-day-card"><div class="sec-head"><h2>Telugu Word of the Day</h2><span class="te">రోజుకో పదం</span></div>'+
+        '<div class="wd-main"><div><div class="wd-word te">'+w[1]+'</div><div class="wd-trans">'+w[0]+' · '+w[2]+'</div>'+
+        '<p class="prose">'+w[3]+'</p></div>'+
+        '<button class="btn gold" type="button" id="wd-hear">Hear it</button></div>'+
+        '<p class="desc" style="margin-top:14px">Quiz: what does <strong class="te">'+w[1]+'</strong> mean?'+
+        (streak.count?' <span class="wd-streak">Streak: '+streak.count+' day'+(streak.count>1?"s":"")+'</span>':'')+'</p>'+
+        '<div class="btn-row" id="wd-opts">'+opts.map(function(o){
+          return '<button type="button" class="btn ghost" data-opt="'+o+'">'+o+'</button>';}).join("")+'</div>'+
+        '<p class="desc" id="wd-status" role="status"></p></section>';
+      document.querySelector("#wd-hear").addEventListener("click",function(){
+        try{var u=new SpeechSynthesisUtterance(w[1]);u.lang="te-IN";speechSynthesis.speak(u);}catch(e){}
+      });
+      document.querySelector("#wd-opts").addEventListener("click",function(e){
+        var pick=e.target.getAttribute&&e.target.getAttribute("data-opt");if(!pick)return;
+        var st=document.querySelector("#wd-status");
+        if(pick===w[2]){
+          if(streak.last!==today){
+            var yest=new Date(now.getTime()-86400000).toISOString().slice(0,10);
+            streak.count=(streak.last===yest)?streak.count+1:1;streak.last=today;
+            try{localStorage.setItem("mv-word-streak",JSON.stringify(streak));}catch(err){}
+          }
+          st.textContent="Correct! "+w[1]+" = "+w[2]+". Streak: "+streak.count+" day"+(streak.count>1?"s":"")+". Come back tomorrow for a new word.";
+        }else{
+          st.textContent="Not quite — try again.";
+        }
+      });
     }
   })();
     var ICONS={
@@ -2577,7 +2665,7 @@
         "antakshari-tool":"games","twister-tool":"games",
         "meaning-tool":"telugu","proverb-tool":"telugu","typing-tool":"telugu","slokam-tool":"telugu",
         "converter-tool":"useful","timeconv-tool":"useful","spice-tool":"useful",
-        "numerology-tool":"useful","birthday-tool":"useful"},
+        "numerology-tool":"useful","birthday-tool":"useful","emi-tool":"useful","fuel-tool":"useful"},
         labels:{create:["palette","Create"],games:["gamepad","Games"],telugu:["letters","Telugu"],useful:["calculator","Useful"]}},
       kids:{cats:[["all","grid","All"],["letters","letters","Letters"],["numbers","numbers","Numbers"],["words","globe","Words"]],
         map:{vowels:"letters",consonants:"letters",guninthalu:"letters",worksheet:"letters",

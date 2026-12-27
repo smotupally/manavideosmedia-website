@@ -1,8 +1,8 @@
 /* Mana Videos service worker — offline shell, always fresh when online */
-var CACHE = "manavideos-v9";
+var CACHE = "manavideos-v10";
 var SHELL = [
   "/", "/watch", "/kids", "/learn", "/play", "/studio",
-  "/history", "/automotive", "/devops", "/horoscope", "/calendar",
+  "/history", "/automotive", "/devops", "/horoscope", "/calendar", "/timeline", "/cheatsheets",
   "/styles.css", "/app.js", "/data.js", "/sd.js",
   "/kids-audio.js", "/phrase-audio.js", "/twister-audio.js", "/proverb-audio.js", "/family-audio.js", "/words-audio.js",
   "/favicon.svg", "/icon-192.png", "/icon-512.png", "/manifest.json"

@@ -660,3 +660,20 @@ body[data-page="home"] .utility-bar{top:63px;padding-left:112px}
 @media(max-width:768px){
   body[data-page="home"] nav.main{margin-left:104px;width:calc(100% - 104px)}
 }
+
+/* Dec 26: timeline, cheat sheets, word of day */
+.tl-wrap{border-left:3px solid rgba(212,175,55,.45);margin-left:10px;padding-left:22px;display:grid;gap:18px}
+.tl-card{background:var(--card,#10203c);border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:18px 20px;position:relative}
+.tl-card::before{content:"";position:absolute;left:-31px;top:24px;width:13px;height:13px;border-radius:50%;background:var(--gold,#d4af37)}
+.tl-year{color:var(--gold,#d4af37);font-weight:800;letter-spacing:.04em}
+.tl-card h3{margin:6px 0}.tl-card p{color:var(--muted);margin:0 0 10px}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cs-row{text-align:left;background:var(--card,#10203c);border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:14px 16px;color:var(--text);cursor:pointer;min-height:56px}
+.cs-row code{display:block;font-size:.98rem;color:var(--gold,#d4af37);word-break:break-all;margin-bottom:4px}
+.cs-row span{color:var(--muted);font-size:.92rem}
+.word-day-card{background:linear-gradient(135deg,#132a4d,#0a1628);border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:20px}
+.wd-main{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wd-word{font-size:2.6rem;font-weight:800;color:var(--gold,#d4af37);line-height:1.2}
+.wd-trans{font-weight:700;margin:4px 0 8px}
+.wd-streak{color:var(--gold,#d4af37);font-weight:700}
+@media print{.cs-row{break-inside:avoid}header.site,footer.site,nav.bottom{display:none!important}}
