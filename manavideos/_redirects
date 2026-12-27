@@ -3,4 +3,9 @@
 # NOTE: Pages auto-serves clean URLs (/watch from watch.html) and
 # 308-redirects .html -> clean. Do NOT add clean-URL 200 rewrites
 # here — they loop (verified live 2026-12-21).
-# Channel URLs (/devops, /kathalu, ...) are real pages now — no redirects for them.
+# Removed channels (deleted 2026-12-26) redirect home.
+/kathalu / 301
+/music / 301
+/kitchen / 301
+/beauty / 301
+/dj / 301

@@ -3,15 +3,10 @@
 > Free website: https://manavideos.com/
 
 ## Channels
-- Kathalu (kids stories): https://manavideos.com/kathalu
 - History: https://manavideos.com/history
 - Horoscope (daily rasi reels, compatibility): https://manavideos.com/horoscope
-- Music: https://manavideos.com/music
-- Kitchen: https://manavideos.com/kitchen
-- Beauty: https://manavideos.com/beauty
 - Automotive: https://manavideos.com/automotive
 - DevOps: https://manavideos.com/devops
-- DJ: https://manavideos.com/dj
 
 ## Tools (free, no login)
 - 2027 Telugu calendar, festivals, muhurtham dates: https://manavideos.com/calendar
@@ -24,3 +19,4 @@
 ## Notes
 - Sister site for USA Telugu news: https://manavideosmedia.com/
 - Contact/collaborations: https://manavideos.com/studio
+

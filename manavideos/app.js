@@ -243,7 +243,7 @@
         if (!q) { searchResults.style.display = "none"; searchResults.innerHTML = ""; return; }
         var SYN = { coffee: "కాఫీ", dosa: "దోసె", hair: "జుట్టు", skin: "చర్మం",
           car: "కార్లు suv", bike: "బైక్", song: "music", songs: "music",
-          story: "kathalu కథ", stories: "kathalu", kids: "kathalu",
+          story: "కథ", stories: "కథలు", kids: "kids",
           rasi: "horoscope", zodiac: "horoscope", astrology: "horoscope",
           aries: "మేష", taurus: "వృషభ", gemini: "మిథున", cancer: "కర్కాటక",
           leo: "సింహ", virgo: "కన్య", libra: "తులా", scorpio: "వృశ్చిక",
@@ -299,7 +299,7 @@
   }
 
 
-  /* ================= CHANNEL PAGE (/devops, /kathalu, ...) ================= */
+  /* ================= CHANNEL PAGE (/devops, /history, ...) ================= */
   if (page === "channel") {
     var chId = document.body.getAttribute("data-channel");
     var ch = channelById(chId);
@@ -707,14 +707,9 @@
     }
 
     var SHORTCUTS={horoscope:["Rashi Compatibility","/horoscope#compatibility"],
-      kathalu:["Kids Zone — letters & numbers","/kids"],
-      kitchen:["Spice Names in Telugu","/play#spice-tool"],
       devops:["DevOps Interview Q&A deck","/learn"],
       history:["Daily Quiz — history & cinema","/play#quiz-tool"],
-      music:["Festival Greeting Maker","/play#greeting-tool"],
-      beauty:["Name Meaning Finder","/play#meaning-tool"],
-      automotive:["India ↔ USA Converter","/play#converter-tool"],
-      dj:["Tambola Caller","/play#tambola-tool"]};
+      automotive:["India ↔ USA Converter","/play#converter-tool"]};
     function paintPanel(){
       var panel=$("#watch-panel");if(!panel||!items[idx])return;
       var it=items[idx];
@@ -2057,7 +2052,7 @@
           '<div class="quiz-q">You scored ' + score + " / " + questions.length + "</div>" +
           '<p style="color:var(--muted);margin-bottom:16px">' +
           (score >= 7 ? "Superb! You know your history and cinema." :
-           score >= 4 ? "Good try! Watch History & Kathalu and come back stronger." :
+           score >= 4 ? "Good try! Watch History and come back stronger." :
            "Every expert started somewhere — watch, learn, play again!") + "</p>" +
           '<div class="btn-row"><button class="btn gold" id="quiz-restart">Play again</button>' +
           '<button class="btn ghost" id="quiz-share">' + SHARE_SVG + " Share score</button></div>";
@@ -2341,13 +2336,9 @@
     /* ---- channel page related tool ---- */
     if(page==="channel"){
       var REL={kitchen:["Spice Names in Telugu","/play#spice-tool"],
-        kathalu:["Kids Zone — letters, numbers, shapes","/kids"],
         devops:["Learn decks — Docker, Kubernetes, Interview Q&A","/learn"],
         history:["Daily Quiz — history & cinema","/play#quiz-tool"],
-        music:["Festival Greeting Maker","/play#greeting-tool"],
-        beauty:["Name Meaning Finder","/play#meaning-tool"],
         automotive:["India ↔ USA Converter","/play#converter-tool"],
-        dj:["Tambola Caller","/play#tambola-tool"],
         horoscope:["2027 Telugu Calendar & Muhurtham","/calendar"]};
       var rel=REL[document.body.getAttribute("data-channel")];
       var chanBox=$("#channel-page");
@@ -2407,7 +2398,7 @@
   (function(){
     var DD={
       home:[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]],
-      watch:[["All Reels","/watch"],["Kathalu","/kathalu"],["History","/history"],["Horoscope","/horoscope"],["Music","/music"],["Kitchen","/kitchen"],["Beauty","/beauty"],["Automotive","/automotive"],["DevOps","/devops"],["DJ","/dj"]],
+      watch:[["All Reels","/watch"],["History","/history"],["Horoscope","/horoscope"],["Automotive","/automotive"],["DevOps","/devops"]],
       kids:[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]],
       learn:[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]],
       play:[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]],
@@ -2428,7 +2419,7 @@
   (function(){
     var DD2={
       home:["Home","/",[["2027 Calendar","/calendar"],["Tools & Fun","/play"],["Kids Zone","/kids"],["USA Telugu News","https://manavideosmedia.com"]]],
-      watch:["Watch","/watch",[["All Reels","/watch"],["Kathalu","/kathalu"],["History","/history"],["Horoscope","/horoscope"],["Music","/music"],["Kitchen","/kitchen"],["Beauty","/beauty"],["Automotive","/automotive"],["DevOps","/devops"],["DJ","/dj"]]],
+      watch:["Watch","/watch",[["All Reels","/watch"],["History","/history"],["Horoscope","/horoscope"],["Automotive","/automotive"],["DevOps","/devops"]]],
       kids:["Kids","/kids",[["Letters","/kids#vowels"],["Numbers","/kids#numbers"],["Guninthalu","/kids#guninthalu"],["Shapes","/kids#shapes"],["Family","/kids#family"],["Fruits & Vegetables","/kids#fruits"],["Colors","/kids#colors"],["Body Parts","/kids#body"],["Tables","/kids#tables"]]],
       learn:["Learn","/learn",[["All Decks","/learn"],["DevOps Basics","/learn"],["Docker Basics","/learn"],["Kubernetes Basics","/learn"],["Telugu Phrases","/learn"],["Interview Q&A","/learn"],["Months & Seasons","/learn"]]],
       play:["Play","/play",[["Greeting Maker","/play#greeting-tool"],["Quiz","/play#quiz-tool"],["Name Meanings","/play#meaning-tool"],["Typing Pad","/play#typing-tool"],["Daily Slokam","/play#slokam-tool"],["Tambola","/play#tambola-tool"],["Time Converter","/play#timeconv-tool"],["2027 Calendar","/calendar"]]],

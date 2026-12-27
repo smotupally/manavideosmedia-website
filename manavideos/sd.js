@@ -10,15 +10,10 @@
     "slogan": "Watch · Learn · Play",
     "sameAs": [
       "https://www.instagram.com/manavideos_official/",
-      "https://www.instagram.com/manavideos_kathalu/",
       "https://www.instagram.com/manavideos_history/",
       "https://www.instagram.com/manavideos_horoscope/",
-      "https://www.instagram.com/manavideos_music/",
-      "https://www.instagram.com/manavideos_kitchen/",
-      "https://www.instagram.com/manavideos_beauty/",
       "https://www.instagram.com/manavideos_automotive/",
       "https://www.instagram.com/manavideos_devops/",
-      "https://www.instagram.com/manavideos_dj/"
     ]
   };
   var graph = [org];

@@ -16,26 +16,11 @@
      Devotional is stopped — do not add it unless reopened.
 
    Reel ids below verified from workspace publish records:
-   Kathalu Dec 10-15 2026 runs, History Sep-Oct 2026 records,
+   History Sep-Oct 2026 records,
    DevOps Oct 6-8 2026 records.
    ============================================================ */
 
 window.MV_CHANNELS = [
-  {
-    id: "kathalu", name: "Kathalu", telugu: "కథలు",
-    handle: "manavideos_kathalu",
-    tagline: "Telugu rhymes & stories for kids",
-    color: "#e8590c",
-    videos: [
-      { reel: "DhAsukmv_Xg", title: "అట్లతద్దోయ్ ఆరట్లోయ్" },
-      { reel: "Dg-HImEutal", title: "చెట్టు మీద కాకమ్మ" },
-      { reel: "Dg7iWZyM_zY", title: "తప్పట్లోయ్ తాళాలోయ్" },
-      { reel: "Dg49j5cvWz5", title: "బావ బావ పన్నీరు" },
-      { reel: "Dg2Y3I1ODym", title: "చెమ్మ చెక్క" },
-      { reel: "Dgz00cxpqkn", title: "ఒప్పుల కుప్ప" },
-      { reel: "DgxPJJmT6gN", title: "బడాయి పిల్లి" }
-    ]
-  },
   {
     id: "history", name: "History", telugu: "చరిత్ర",
     handle: "manavideos_history",
@@ -77,49 +62,6 @@ window.MV_CHANNELS = [
     ]
   },
   {
-    id: "music", name: "Music", telugu: "సంగీతం",
-    handle: "manavideos_music",
-    tagline: "Evergreen Telugu songs & quotes",
-    color: "#7048b6",
-    videos: [
-      { reel: "DhYSpW5OP0h", title: "Golden fields still remember songs 🌻" },
-      { reel: "DhYR4gKO_IH", title: "This BGM 🎶" },
-      { reel: "DhQTGBvOJ3o", title: "Some tunes flow forever 🌊" },
-      { reel: "DhOBSwDOzTj", title: "Childhood still swings here 🌳" },
-      { reel: "DhOAu36uXVQ", title: "Hills still echo our songs ⛰️" },
-      { reel: "DhOAWohuxgq", title: "Waves still sing the old days 🌊" },
-      { reel: "DhN_lFvO7Be", title: "Every lamp remembers a song 🪔" },
-      { reel: "DhN-2Y_umdj", title: "Dawn still sings our yesterdays 🌅" },
-      { reel: "DhN-eTPOgY_", title: "Moonlight still hums that tune 🌙" },
-      { reel: "DhDbKt9OT18", title: "Rain remembers every old song 🌧️" },
-      { reel: "DhAwLGqOJcX", title: "Some songs never leave your heart 🎶" }
-    ]
-  },
-  {
-    id: "kitchen", name: "Kitchen", telugu: "వంటిల్లు",
-    handle: "manavideos_kitchen",
-    tagline: "Traditional cooking, made easy",
-    color: "#2b8a3e",
-    videos: [
-      { reel: "DfVj4CuCYgy", title: "ఫిల్టర్ కాఫీ ☕" },
-      { reel: "DeNqfqhDNfX", title: "మసాలా దోసె 🥞" }
-    ]
-  },
-  {
-    id: "beauty", name: "Beauty", telugu: "అందం",
-    handle: "manavideos_beauty",
-    tagline: "Simple beauty & care tips",
-    color: "#c2255c",
-    videos: [
-      { reel: "DeNud-PDxUE", title: "చిందరవందర జుట్టా? 🙆‍♀️" },
-      { reel: "DeLCbyDNjTn", title: "కళ్ల కింద నల్లటి వలయాలా? 👀" },
-      { reel: "DeFlXRXDN2T", title: "చలికాల చర్మ సంరక్షణ ❄️" },
-      { reel: "DeDz17WD6kO", title: "జిడ్డు చర్మం కోసం 5 చిట్కాలు ✨" },
-      { reel: "DeAsenDj_yF", title: "ఆరోగ్యమైన జుట్టు కోసం 5 చిట్కాలు ✨" },
-      { reel: "Dd96fV-E80r", title: "మెరిసే చర్మం కోసం 5 సులభమైన చిట్కాలు ✨" }
-    ]
-  },
-  {
     id: "automotive", name: "Automotive", telugu: "వాహనాలు",
     handle: "manavideos_automotive",
     tagline: "Cars, bikes & road stories",
@@ -149,15 +91,6 @@ window.MV_CHANNELS = [
       { reel: "DhDPjJYTsWR", title: "Bad commit pushed? Undo it safely — in 60 seconds" },
       { reel: "DhAq1uvO67o", title: "Containers running but can't talk? Check the network — in 60 seconds" },
       { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" }
-    ]
-  },
-  {
-    id: "dj", name: "DJ", telugu: "డీజే",
-    handle: "manavideos_dj",
-    tagline: "Beats, mixes & party energy",
-    color: "#a61e4d",
-    videos: [
-      { reel: "DeARkTFDk1z", title: "🎧 MANA VIDEOS DJ IS HERE! 🔥" }
     ]
   }
 ];
