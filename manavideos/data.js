@@ -137,6 +137,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "Dhaaz4pv33R", title: "Could not resolve host? DNS down, not your app — in 60 seconds" },
       { reel: "DhX1vRMOGnW", title: "S3 bill climbing? Old versions cost money — in 60 seconds" },
       { reel: "DhVRFVsvcFF", title: "CI reinstalls everything every run? Cache it — in 60 seconds" },
       { reel: "DhSsGJfpKrr", title: "Docker build cache ate 23GB? Clean it safely — in 60 seconds" },
@@ -147,8 +148,7 @@ window.MV_CHANNELS = [
       { reel: "DhF0q-4MNm2", title: "Terraform destroy can delete prod — plan it first, in 60 seconds" },
       { reel: "DhDPjJYTsWR", title: "Bad commit pushed? Undo it safely — in 60 seconds" },
       { reel: "DhAq1uvO67o", title: "Containers running but can't talk? Check the network — in 60 seconds" },
-      { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" },
-      { reel: "Dg7hFs0uVdj", title: "100% CPU and the server is frozen? Kill the runaway safely — in 60 seconds" }
+      { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" }
     ]
   },
   {
