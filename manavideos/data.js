@@ -27,6 +27,7 @@ window.MV_CHANNELS = [
     tagline: "Great stories from our past",
     color: "#b8860b",
     videos: [
+      { reel: "DhdWCS8OX1t", title: "డాక్టర్ బి.ఆర్. అంబేద్కర్ — రాజ్యాంగ నిర్మాత" },
       { reel: "DhUL_zVu91O", title: "సర్దార్ వల్లభభాయ్ పటేల్ — భారతాన్ని ఏకం చేసిన ఉక్కు మనిషి" },
       { reel: "DhO-5mgO0lu", title: "బాజీరావు — ఓడిపోని పేష్వా" },
       { reel: "DhHQdZnTXg9", title: "రాణి దుర్గావతి — అక్బర్‌ను ఎదిరించిన గోండ్ రాణి" },
@@ -37,8 +38,7 @@ window.MV_CHANNELS = [
       { reel: "Dgq732fMuCO", title: "టెర్రకోటా సైన్యం — మట్టి సైనికుల రహస్యం" },
       { reel: "DgjXFI_Pdu3", title: "అలెగ్జాండ్రియా గ్రంథాలయం — కాలిపోయిన జ్ఞాన భాండాగారం" },
       { reel: "DgeDgKNzfPK", title: "సింధు లిపి రహస్యం — ఇంకా చదవలేని 4000 ఏళ్ల లిపి" },
-      { reel: "DgMNPKHTatV", title: "కిట్టూరు రాణి చెన్నమ్మ — బ్రిటిష్ వారిని ఓడించిన తొలి రాణి" },
-      { reel: "DgK8E5NPt28", title: "నిజాం — ప్రపంచంలోనే ధనవంతుడైన హైదరాబాద్ రాజు" }
+      { reel: "DgMNPKHTatV", title: "కిట్టూరు రాణి చెన్నమ్మ — బ్రిటిష్ వారిని ఓడించిన తొలి రాణి" }
     ]
   },
   {
@@ -47,18 +47,18 @@ window.MV_CHANNELS = [
     tagline: "Monthly rasi phalalu in Telugu",
     color: "#9333ea",
     videos: [
-      { reel: "DgD3IH-E-5B", title: "♈ మేష రాశి — డిసెంబర్ 2026" },
-      { reel: "DgD3evTk_Fz", title: "♉ వృషభ రాశి — డిసెంబర్ 2026" },
-      { reel: "DgKsAIITEfD", title: "♊ మిథున రాశి — డిసెంబర్ 2026" },
-      { reel: "DgEGRBdjyqz", title: "♋ కర్కాటక రాశి — డిసెంబర్ 2026" },
-      { reel: "DgEGqV7j599", title: "♌ సింహ రాశి — డిసెంబర్ 2026" },
-      { reel: "DgEHC86j2UF", title: "♍ కన్య రాశి — డిసెంబర్ 2026" },
-      { reel: "DgELZyLD8rz", title: "♎ తులా రాశి — డిసెంబర్ 2026" },
-      { reel: "DgKuhsUTaVH", title: "♏ వృశ్చిక రాశి — డిసెంబర్ 2026" },
-      { reel: "DgKvlZ2vFhl", title: "♐ ధనుస్సు రాశి — డిసెంబర్ 2026" },
-      { reel: "DgKxcOMvbBf", title: "♑ మకర రాశి — డిసెంబర్ 2026" },
-      { reel: "DgKyMj_vv2U", title: "♒ కుంభ రాశి — డిసెంబర్ 2026" },
-      { reel: "DgKyo08TpoC", title: "♓ మీన రాశి — డిసెంబర్ 2026" }
+      { reel: "DheGTWzv7Sh", title: "♓ మీన రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheF9PWvAXt", title: "♒ కుంభ రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheFhTvB9Yt", title: "♑ మకర రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheFEQGvt5x", title: "♐ ధనుస్సు రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheEg1Xvr8L", title: "♏ వృశ్చిక రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheEKNWzEAI", title: "♎ తులా రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheD0TJvznr", title: "♍ కన్య రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheDbmlP74d", title: "♌ సింహ రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheC9rBPpyf", title: "♊ మిథున రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheB_jMP9Rs", title: "♉ వృషభ రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DheBlduvMAj", title: "♈ మేష రాశి వారికి 2027 వార్షిక ఫలితాలు" },
+      { reel: "DgD3IH-E-5B", title: "♈ మేష రాశి — డిసెంబర్ 2026" }
     ]
   },
   {
