@@ -2286,7 +2286,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/politics</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2634,6 +2634,41 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-27-evening.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-six-people-were-taken-to-a-hospital-after-a-shootin.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-president-donald-trump-said-early-monday-that-the-u.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/update-538-am-cst-cuba-s-president-miguel-d-az-canel-said-th.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-28-morning.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/update-1008-am-cst-india-called-the-developments-deeply-conc.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
