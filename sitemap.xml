@@ -2681,4 +2681,11 @@
     <priority>0.8</priority>
       <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/update-one-man-has-died-and-five-others-were-injured-after-s.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
 </urlset>
