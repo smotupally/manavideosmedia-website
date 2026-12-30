@@ -2274,7 +2274,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/visa</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2440,7 +2440,7 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/events</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2718,6 +2718,34 @@
   </url>
   <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-29-evening.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-marin-county-has-ordered-people-in-part-of-fairfax-.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/update-1245-am-cst-dec-30-marin-county-lifted-the-evacuation.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-30-morning.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/pv-narasimha-rao-s-daughter-dr-k-saraswathi-dies-at-78.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

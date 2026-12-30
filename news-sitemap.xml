@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-30-morning</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/30/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/pv-narasimha-rao-s-daughter-dr-k-saraswathi-dies-at-78</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30</news:publication_date>
+      <news:title>PV Narasimha Rao's Daughter Dr K. Saraswathi Dies at 78</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-29-morning</loc>
     <news:news>
       <news:publication>
@@ -24,6 +46,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://manavideosmedia.com/articles/update-1245-am-cst-dec-30-marin-county-lifted-the-evacuation</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29</news:publication_date>
+      <news:title>UPDATE (1245 AM CST, Dec. 30) Marin County lifted the evacuation order for residents near San Anselmo Creek in Ross, S</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/gst-officers-to-lose-arrest-power</loc>
     <news:news>
       <news:publication>
@@ -32,6 +65,17 @@
       </news:publication>
       <news:publication_date>2026-12-29</news:publication_date>
       <news:title>GST Officers to Lose Arrest Power</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-marin-county-has-ordered-people-in-part-of-fairfax-</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29</news:publication_date>
+      <news:title>BREAKING Marin County has ordered people in part of Fairfax, California, to leave immediately tonight because of floodi</news:title>
     </news:news>
   </url>
   <url>
@@ -120,50 +164,6 @@
       </news:publication>
       <news:publication_date>2026-12-28</news:publication_date>
       <news:title>BREAKING At least three people were killed Monday as a powerful nor'easter hit the US East Coast, the Associated Press</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-27-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/27/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-27-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/27/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/kazipet-coach-factory-first-coach-by-april-may-2027</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27</news:publication_date>
-      <news:title>Kazipet Coach Factory First Coach by April-May 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-six-people-were-taken-to-a-hospital-after-a-shootin</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-27</news:publication_date>
-      <news:title>BREAKING Six people were taken to a hospital after a shooting Sunday evening at a Sikh temple in Lathrop, California, a</news:title>
     </news:news>
   </url>
 </urlset>
