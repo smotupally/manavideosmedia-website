@@ -27,6 +27,7 @@ window.MV_CHANNELS = [
     tagline: "Great stories from our past",
     color: "#b8860b",
     videos: [
+      { reel: "DhhD2yKsUn4", title: "ఆర్యభటుడు — భూమిని కొలిచిన ఖగోళ శాస్త్రవేత్త" },
       { reel: "DhdWCS8OX1t", title: "డాక్టర్ బి.ఆర్. అంబేద్కర్ — రాజ్యాంగ నిర్మాత" },
       { reel: "DhUL_zVu91O", title: "సర్దార్ వల్లభభాయ్ పటేల్ — భారతాన్ని ఏకం చేసిన ఉక్కు మనిషి" },
       { reel: "DhO-5mgO0lu", title: "బాజీరావు — ఓడిపోని పేష్వా" },
@@ -37,8 +38,7 @@ window.MV_CHANNELS = [
       { reel: "DgxjREVTyS6", title: "మాయా నాగరికత అదృశ్యం — ఒక నాగరికత ఎలా మాయమైంది?" },
       { reel: "Dgq732fMuCO", title: "టెర్రకోటా సైన్యం — మట్టి సైనికుల రహస్యం" },
       { reel: "DgjXFI_Pdu3", title: "అలెగ్జాండ్రియా గ్రంథాలయం — కాలిపోయిన జ్ఞాన భాండాగారం" },
-      { reel: "DgeDgKNzfPK", title: "సింధు లిపి రహస్యం — ఇంకా చదవలేని 4000 ఏళ్ల లిపి" },
-      { reel: "DgMNPKHTatV", title: "కిట్టూరు రాణి చెన్నమ్మ — బ్రిటిష్ వారిని ఓడించిన తొలి రాణి" }
+      { reel: "DgeDgKNzfPK", title: "సింధు లిపి రహస్యం — ఇంకా చదవలేని 4000 ఏళ్ల లిపి" }
     ]
   },
   {
@@ -47,6 +47,7 @@ window.MV_CHANNELS = [
     tagline: "Monthly rasi phalalu in Telugu",
     color: "#9333ea",
     videos: [
+      { reel: "DheDC8vvPlP", title: "♋ కర్కాటక రాశి వారికి 2027 వార్షిక ఫలితాలు" },
       { reel: "DheGTWzv7Sh", title: "♓ మీన రాశి వారికి 2027 వార్షిక ఫలితాలు" },
       { reel: "DheF9PWvAXt", title: "♒ కుంభ రాశి వారికి 2027 వార్షిక ఫలితాలు" },
       { reel: "DheFhTvB9Yt", title: "♑ మకర రాశి వారికి 2027 వార్షిక ఫలితాలు" },
@@ -57,8 +58,7 @@ window.MV_CHANNELS = [
       { reel: "DheDbmlP74d", title: "♌ సింహ రాశి వారికి 2027 వార్షిక ఫలితాలు" },
       { reel: "DheC9rBPpyf", title: "♊ మిథున రాశి వారికి 2027 వార్షిక ఫలితాలు" },
       { reel: "DheB_jMP9Rs", title: "♉ వృషభ రాశి వారికి 2027 వార్షిక ఫలితాలు" },
-      { reel: "DheBlduvMAj", title: "♈ మేష రాశి వారికి 2027 వార్షిక ఫలితాలు" },
-      { reel: "DgD3IH-E-5B", title: "♈ మేష రాశి — డిసెంబర్ 2026" }
+      { reel: "DheBlduvMAj", title: "♈ మేష రాశి వారికి 2027 వార్షిక ఫలితాలు" }
     ]
   },
   {
@@ -79,6 +79,9 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "DhiI3FsspJu", title: "1 pod CrashLooping in 12 namespaces? Find it in 60 seconds" },
+      { reel: "DhfkNNIThFV", title: "Editing a config by hand? Sed vs awk — in 60 seconds" },
+      { reel: "Dhc_VyNO0VE", title: "Works in staging, fails in prod? Check parity — in 60 seconds" },
       { reel: "Dhaaz4pv33R", title: "Could not resolve host? DNS down, not your app — in 60 seconds" },
       { reel: "DhX1vRMOGnW", title: "S3 bill climbing? Old versions cost money — in 60 seconds" },
       { reel: "DhVRFVsvcFF", title: "CI reinstalls everything every run? Cache it — in 60 seconds" },
@@ -87,10 +90,7 @@ window.MV_CHANNELS = [
       { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
       { reel: "DhK9_A1uB-H", title: "Bad deploy broke checkout? Roll back first — in 60 seconds" },
       { reel: "DhIZQu7uapW", title: "502 Bad Gateway? Nginx is up, your app is not — in 60 seconds" },
-      { reel: "DhF0q-4MNm2", title: "Terraform destroy can delete prod — plan it first, in 60 seconds" },
-      { reel: "DhDPjJYTsWR", title: "Bad commit pushed? Undo it safely — in 60 seconds" },
-      { reel: "DhAq1uvO67o", title: "Containers running but can't talk? Check the network — in 60 seconds" },
-      { reel: "Dg-F7FoT_YW", title: "Password in a ConfigMap? Anyone can read it — in 60 seconds" }
+      { reel: "DhF0q-4MNm2", title: "Terraform destroy can delete prod — plan it first, in 60 seconds" }
     ]
   }
 ];
