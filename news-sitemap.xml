@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2026-12-31-morning</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31</news:publication_date>
+      <news:title>USA Telugu News Roundup — 12/31/2026 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-at-least-65-people-were-killed-after-an-avalanche-b</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31</news:publication_date>
+      <news:title>BREAKING At least 65 people were killed after an avalanche buried GG Sheikh village in the Gurez Valley of Indian-contr</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2026-12-30-morning</loc>
     <news:news>
       <news:publication>
@@ -98,94 +120,6 @@
       </news:publication>
       <news:publication_date>2026-12-29</news:publication_date>
       <news:title>BREAKING Marin County has ordered people in part of Fairfax, California, to leave immediately tonight because of floodi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-28-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/28/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-28-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/28/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/update-one-man-has-died-and-five-others-were-injured-after-s</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>UPDATE One man has died and five others were injured after Sunday evening's shooting at a Sikh temple in French Camp, C</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/update-538-am-cst-cuba-s-president-miguel-d-az-canel-said-th</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>UPDATE (538 AM CST) Cuba's President Miguel Díaz-Canel said the limited strike injured one person and caused a fire at</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/update-1008-am-cst-india-called-the-developments-deeply-conc</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>UPDATE (1008 AM CST) India called the developments "deeply concerning" and urged restraint, respect for sovereignty an</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/six-young-cricketers-killed-in-kurnool-road-crash</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>Six Young Cricketers Killed in Kurnool Road Crash</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-president-donald-trump-said-early-monday-that-the-u</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>BREAKING President Donald Trump said early Monday that the US military had launched a precision strike against Cuba, Re</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/breaking-at-least-three-people-were-killed-monday-as-a-power</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>BREAKING At least three people were killed Monday as a powerful nor'easter hit the US East Coast, the Associated Press</news:title>
     </news:news>
   </url>
 </urlset>
