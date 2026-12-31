@@ -79,6 +79,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "Dhktw8iOGzi", title: "Pushed :latest again? Which code is in prod? Tag the version in 60 seconds" },
       { reel: "DhiI3FsspJu", title: "1 pod CrashLooping in 12 namespaces? Find it in 60 seconds" },
       { reel: "DhfkNNIThFV", title: "Editing a config by hand? Sed vs awk — in 60 seconds" },
       { reel: "Dhc_VyNO0VE", title: "Works in staging, fails in prod? Check parity — in 60 seconds" },
@@ -89,8 +90,7 @@ window.MV_CHANNELS = [
       { reel: "DhQHfY9sxJw", title: "OOMKilled at 512Mi? Requests vs limits — in 60 seconds" },
       { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
       { reel: "DhK9_A1uB-H", title: "Bad deploy broke checkout? Roll back first — in 60 seconds" },
-      { reel: "DhIZQu7uapW", title: "502 Bad Gateway? Nginx is up, your app is not — in 60 seconds" },
-      { reel: "DhF0q-4MNm2", title: "Terraform destroy can delete prod — plan it first, in 60 seconds" }
+      { reel: "DhIZQu7uapW", title: "502 Bad Gateway? Nginx is up, your app is not — in 60 seconds" }
     ]
   }
 ];
