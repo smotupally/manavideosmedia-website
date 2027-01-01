@@ -2793,4 +2793,11 @@
     <priority>0.8</priority>
       <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/roundup-2027-01-01-morning.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
 </urlset>
