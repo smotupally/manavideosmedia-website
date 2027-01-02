@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/whatsapp-sim-check-starts-in-india</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02</news:publication_date>
+      <news:title>WhatsApp SIM Check Starts in India</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2027-01-02-morning</loc>
     <news:news>
       <news:publication>
@@ -10,6 +21,17 @@
       </news:publication>
       <news:publication_date>2027-01-02</news:publication_date>
       <news:title>USA Telugu News Roundup — 01/02/2027 (Morning)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-president-donald-trump-said-saturday-that-iran-s-su</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02</news:publication_date>
+      <news:title>BREAKING President Donald Trump said Saturday that Iran's Supreme Leader Ayatollah Mojtaba Khamenei is dead, Reuters re</news:title>
     </news:news>
   </url>
   <url>
