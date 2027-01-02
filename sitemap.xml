@@ -2814,4 +2814,25 @@
     <priority>0.8</priority>
       <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-the-us-and-israel-launched-new-joint-strikes-agains.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/update-1153-pm-cst-jan-1-india-s-embassies-in-israel-and-ira.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-an-indian-national-has-died-in-dubai-and-two-others.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+      <image:image><image:loc>https://manavideosmedia.com/og-image.png</image:loc></image:image>
+  </url>
 </urlset>

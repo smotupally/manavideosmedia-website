@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://manavideosmedia.com/articles/breaking-an-indian-national-has-died-in-dubai-and-two-others</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02</news:publication_date>
+      <news:title>BREAKING An Indian national has died in Dubai and two others were injured after debris from an air defence interception</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/roundup-2027-01-01-morning</loc>
     <news:news>
       <news:publication>
@@ -24,6 +35,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://manavideosmedia.com/articles/update-1153-pm-cst-jan-1-india-s-embassies-in-israel-and-ira</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01</news:publication_date>
+      <news:title>UPDATE (1153 PM CST, Jan. 1) India's embassies in Israel and Iran advised Indian nationals to exercise utmost caution</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://manavideosmedia.com/articles/green-card-dates-move-4-months-for-india</loc>
     <news:news>
       <news:publication>
@@ -32,6 +54,17 @@
       </news:publication>
       <news:publication_date>2027-01-01</news:publication_date>
       <news:title>Green Card Dates Move 4 Months for India</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://manavideosmedia.com/articles/breaking-the-us-and-israel-launched-new-joint-strikes-agains</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Mana Videos Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01</news:publication_date>
+      <news:title>BREAKING The US and Israel launched new joint strikes against Iran on Friday night, marking a return to major operation</news:title>
     </news:news>
   </url>
   <url>
@@ -76,50 +109,6 @@
       </news:publication>
       <news:publication_date>2026-12-31</news:publication_date>
       <news:title>BREAKING At least 65 people were killed after an avalanche buried GG Sheikh village in the Gurez Valley of Indian-contr</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-30-morning</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/30/2026 (Morning)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/roundup-2026-12-30-evening</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30</news:publication_date>
-      <news:title>USA Telugu News Roundup — 12/30/2026 (Evening)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/telangana-assembly-rejects-delimitation-amendment</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30</news:publication_date>
-      <news:title>Telangana Assembly Rejects Delimitation Amendment</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://manavideosmedia.com/articles/pv-narasimha-rao-s-daughter-dr-k-saraswathi-dies-at-78</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Mana Videos Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30</news:publication_date>
-      <news:title>PV Narasimha Rao's Daughter Dr K. Saraswathi Dies at 78</news:title>
     </news:news>
   </url>
 </urlset>
