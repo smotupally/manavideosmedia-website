@@ -79,6 +79,7 @@ window.MV_CHANNELS = [
     tagline: "Tech skills in 60 seconds",
     color: "#0b7285",
     videos: [
+      { reel: "Dhp3XuQvBje", title: "Apply done, but what IP did Terraform create? Read outputs clean in 60 seconds" },
       { reel: "DhnShF0uhM2", title: "CI failed on 1 flaky test? Rerun failed jobs only in 60 seconds" },
       { reel: "Dhktw8iOGzi", title: "Pushed :latest again? Which code is in prod? Tag the version in 60 seconds" },
       { reel: "DhiI3FsspJu", title: "1 pod CrashLooping in 12 namespaces? Find it in 60 seconds" },
@@ -89,8 +90,7 @@ window.MV_CHANNELS = [
       { reel: "DhVRFVsvcFF", title: "CI reinstalls everything every run? Cache it — in 60 seconds" },
       { reel: "DhSsGJfpKrr", title: "Docker build cache ate 23GB? Clean it safely — in 60 seconds" },
       { reel: "DhQHfY9sxJw", title: "OOMKilled at 512Mi? Requests vs limits — in 60 seconds" },
-      { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" },
-      { reel: "DhK9_A1uB-H", title: "Bad deploy broke checkout? Roll back first — in 60 seconds" }
+      { reel: "DhNivFoOEWo", title: "Permission denied? chmod 777 is the wrong fix — in 60 seconds" }
     ]
   }
 ];
